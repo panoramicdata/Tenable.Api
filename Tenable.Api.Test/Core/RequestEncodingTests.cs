@@ -53,6 +53,27 @@ public class RequestEncodingTests
 	public async Task PathValues_AreOneEscapedSegment_UnderTheBasePrefix(string id, string path)
 		=> (await SendAsync((p, ct) => p.GetAsync(id, ct))).Uri.AbsolutePath.Should().Be(path);
 
+	[Theory]
+	[InlineData("..")]
+	[InlineData(".")]
+	public async Task DotSegmentValues_AreRefused_SinceTheUriWouldResolveThemToAnotherEndpoint(string id)
+	{
+		var stub = new StubHandler();
+		using var client = TestClient.Create<TenableAsmClient>(stub);
+
+		var act = () => client.For<IProbe>().GetAsync(id, Ct);
+
+		await act.Should().ThrowAsync<ArgumentException>().WithMessage("*another endpoint*");
+		stub.Calls.Should().BeEmpty();
+	}
+
+	[Theory]
+	[InlineData("...", "/api/1.0/probe/...")]
+	[InlineData("..a", "/api/1.0/probe/..a")]
+	[InlineData("a/..", "/api/1.0/probe/a%2F..")]
+	public async Task OtherDottedValues_AreSent(string id, string path)
+		=> (await SendAsync((p, ct) => p.GetAsync(id, ct))).Uri.AbsolutePath.Should().Be(path);
+
 	[Fact]
 	public async Task Body_IsSentAsJson()
 	{
