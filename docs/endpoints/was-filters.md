@@ -4,8 +4,8 @@ Client: `TenableCloudClient.WebAppScanning`. Source: the `web-app-scanning.json`
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `was/v2/configs/{config_id}/scans/filters` | | |
-| GET | `was/v2/configs/filters` | | |
-| GET | `was/v2/scans/{scan_id}/vulnerabilities/filters` | | |
-| GET | `was/v2/user-templates/filters` | | |
-| GET | `was/v2/vulnerabilities/filters` | | |
+| GET | `was/v2/configs/{config_id}/scans/filters` | `IWasFilters.ListScanFiltersAsync` | `WasFiltersTests.ListScanFilters_GetsFiltersOfConfiguration` |
+| GET | `was/v2/configs/filters` | `IWasFilters.ListConfigFiltersAsync` | `WasFiltersTests.ListConfigFilters_ReadsFilters` |
+| GET | `was/v2/scans/{scan_id}/vulnerabilities/filters` | `IWasFilters.ListScanVulnerabilityFiltersAsync` | `WasFiltersTests.ListScanVulnerabilityFilters_GetsFiltersOfScan` |
+| GET | `was/v2/user-templates/filters` | `IWasFilters.ListUserTemplateFiltersAsync` | `WasFiltersTests.ListUserTemplateFilters_GetsFilters` |
+| GET | `was/v2/vulnerabilities/filters` | `IWasFilters.ListVulnerabilityFiltersAsync` | `WasFiltersTests.ListVulnerabilityFilters_GetsFilters` |

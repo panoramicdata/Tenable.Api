@@ -4,4 +4,4 @@ Client: `TenableCloudClient.Mssp`. Source: the `mssp.json` OpenAPI definition at
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `mssp/dashboard` | | |
+| GET | `mssp/dashboard` | `IMsspPortal.GetDashboardWidgetAsync` | `MsspPortalTests.GetDashboardWidget_SendsWidgetAndReadsLicensingData`, `MsspPortalTests.GetDashboardWidget_ReadsScanResults` |

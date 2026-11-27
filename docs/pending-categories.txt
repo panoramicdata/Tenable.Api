@@ -1,12 +1,5 @@
 # Categories not yet implemented: one docs/endpoints file name (without .md) per line.
 # Remove a line once every non-deprecated row in that file is filled.
-em-attack-path
-em-attack-path-exports
-em-connectors
-em-exposure-view
-em-inventory
-em-inventory-exports
-em-tags
 enclave-exports
 enclave-global-settings
 enclave-images
@@ -17,18 +10,6 @@ enclave-queries
 enclave-scanners
 enclave-scans
 enclave-vulnerabilities
-mssp-account-groups
-mssp-accounts
-mssp-child-containers
-mssp-dashboards
-mssp-domains
-mssp-filters
-mssp-license
-mssp-logos
-mssp-partners
-mssp-resource-links
-pci-attestations
-pci-scans
 platform-access-control-api
 platform-access-control-groups
 platform-access-control-permissions
@@ -85,13 +66,3 @@ vm-scans
 vm-shared-collections
 vm-vulnerabilities
 vm-workbenches
-was-applications
-was-attachments
-was-configurations
-was-exports
-was-filters
-was-folders
-was-plugins
-was-scans
-was-templates
-was-vulnerabilities

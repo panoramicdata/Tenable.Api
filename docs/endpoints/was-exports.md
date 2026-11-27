@@ -4,8 +4,8 @@ Client: `TenableCloudClient.WebAppScanning`. Source: the `web-app-scanning.json`
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `was/v1/export/vulns` | | |
-| POST | `was/v1/export/vulns/{export_uuid}/cancel` | | |
-| GET | `was/v1/export/vulns/{export_uuid}/chunks/{chunk_id}` | | |
-| GET | `was/v1/export/vulns/{export_uuid}/status` | | |
-| GET | `was/v1/export/vulns/status` | | |
+| POST | `was/v1/export/vulns` | `IWasExports.ExportFindingsAsync` | `WasExportsTests.ExportFindings_PostsEveryFilterAndIsAllowedWhenReadOnly` |
+| POST | `was/v1/export/vulns/{export_uuid}/cancel` | `IWasExports.CancelAsync` | `WasExportsTests.Cancel_PostsAndIsRefusedWhenReadOnly` |
+| GET | `was/v1/export/vulns/{export_uuid}/chunks/{chunk_id}` | `IWasExports.DownloadChunkAsync` | `WasExportsTests.DownloadChunk_ReturnsTheChunk` |
+| GET | `was/v1/export/vulns/{export_uuid}/status` | `IWasExports.GetStatusAsync` | `WasExportsTests.GetStatus_ReadsChunks` |
+| GET | `was/v1/export/vulns/status` | `IWasExports.ListAsync` | `WasExportsTests.List_ReadsJobs` |
