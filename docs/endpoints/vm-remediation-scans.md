@@ -4,5 +4,5 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scans/remediation` | | |
-| POST | `scans/remediation` | | |
+| GET | `scans/remediation` | `IVmRemediationScans.ListAsync` | `VmRemediationScansTests.List_SendsPagingAndMapsEveryField` |
+| POST | `scans/remediation` | `IVmRemediationScans.CreateAsync` | `VmRemediationScansTests.Create_PostsSettingsAndPluginsAndMapsEveryField` |

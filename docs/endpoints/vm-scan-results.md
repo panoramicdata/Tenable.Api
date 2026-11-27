@@ -4,6 +4,6 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scans/{scan_id}/attachments/{attachment_id}` | | |
-| GET | `scans/{scan_uuid}/hosts/{host_id}` | | |
+| GET | `scans/{scan_id}/attachments/{attachment_id}` | `IVmScanResults.GetAttachmentAsync` | `VmScanResultsTests.GetAttachment_DownloadsFileWithKey` |
+| GET | `scans/{scan_uuid}/hosts/{host_id}` | `IVmScanResults.GetHostAsync` | `VmScanResultsTests.GetHost_SendsRunAndMapsEveryField` |
 | GET | `scans/{scan_uuid}/hosts/{host_id}/plugins/{plugin_id} (deprecated)` | | |

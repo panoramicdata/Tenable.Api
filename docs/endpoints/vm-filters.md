@@ -4,13 +4,13 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `exposure-response/combinations/allowed/filters` | | |
-| GET | `filters/credentials` | | |
-| GET | `filters/reports/export` | | |
-| GET | `filters/scans/agents` | | |
-| GET | `filters/scans/reports` | | |
-| GET | `filters/scans/reports/history` | | |
-| GET | `filters/workbenches/assets` | | |
+| GET | `exposure-response/combinations/allowed/filters` | `IVmFilters.ListCombinationFiltersAsync` | `VmFiltersTests.ListCombinationFilters_GetsFiltersAndMapsEveryField` |
+| GET | `filters/credentials` | `IVmFilters.ListCredentialFiltersAsync` | `VmFiltersTests.ListCredentialFilters_GetsFilters` |
+| GET | `filters/reports/export` | `IVmFilters.ListReportFiltersAsync` | `VmFiltersTests.ListReportFilters_GetsFiltersAndMapsEveryField` |
+| GET | `filters/scans/agents` | `IVmFilters.ListAgentFiltersAsync` | `VmFiltersTests.ListAgentFilters_GetsFiltersAndMapsEveryField` |
+| GET | `filters/scans/reports` | `IVmFilters.ListScanFiltersAsync` | `VmFiltersTests.ListScanFilters_GetsFilters` |
+| GET | `filters/scans/reports/history` | `IVmFilters.ListScanHistoryFiltersAsync` | `VmFiltersTests.ListScanHistoryFilters_GetsFilters` |
+| GET | `filters/workbenches/assets` | `IVmFilters.ListWorkbenchAssetFiltersAsync` | `VmFiltersTests.ListWorkbenchAssetFilters_GetsFilters` |
 | POST | `filters/workbenches/assets (deprecated)` | | |
-| GET | `filters/workbenches/vulnerabilities` | | |
+| GET | `filters/workbenches/vulnerabilities` | `IVmFilters.ListWorkbenchVulnerabilityFiltersAsync` | `VmFiltersTests.ListWorkbenchVulnerabilityFilters_GetsFilters` |
 | POST | `filters/workbenches/vulnerabilities (deprecated)` | | |

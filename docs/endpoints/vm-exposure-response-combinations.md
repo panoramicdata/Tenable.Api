@@ -4,9 +4,9 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/v3/combinations/timeline` | | |
-| GET | `exposure-response/combinations` | | |
-| POST | `exposure-response/combinations` | | |
-| GET | `exposure-response/combinations/{combination_id}` | | |
-| PUT | `exposure-response/combinations/{combination_id}` | | |
-| DELETE | `exposure-response/combinations/{combination_id}` | | |
+| GET | `api/v3/combinations/timeline` | `IVmExposureResponseCombinations.ListTimelineAsync` | `VmExposureResponseCombinationsTests.ListTimeline_GetsEventsAndMapsEveryField` |
+| GET | `exposure-response/combinations` | `IVmExposureResponseCombinations.ListAsync` | `VmExposureResponseCombinationsTests.List_SendsTypeAndMapsEveryField` |
+| POST | `exposure-response/combinations` | `IVmExposureResponseCombinations.CreateAsync` | `VmExposureResponseCombinationsTests.Create_PostsQueryAndReadsId` |
+| GET | `exposure-response/combinations/{combination_id}` | `IVmExposureResponseCombinations.GetAsync` | `VmExposureResponseCombinationsTests.Get_GetsCombinationAndMapsEveryField` |
+| PUT | `exposure-response/combinations/{combination_id}` | `IVmExposureResponseCombinations.UpdateAsync` | `VmExposureResponseCombinationsTests.Update_PutsQuery` |
+| DELETE | `exposure-response/combinations/{combination_id}` | `IVmExposureResponseCombinations.DeleteAsync` | `VmExposureResponseCombinationsTests.Delete_DeletesCombination` |

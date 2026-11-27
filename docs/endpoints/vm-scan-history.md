@@ -4,6 +4,6 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scans/{scan_id}/history` | | |
-| GET | `scans/{scan_id}/history/{history_uuid}` | | |
-| DELETE | `scans/{scan_id}/history/{history_uuid}` | | |
+| GET | `scans/{scan_id}/history` | `IVmScanHistory.ListAsync` | `VmScanHistoryTests.List_SendsRolloverFlagAndPagingAndMapsEveryField` |
+| GET | `scans/{scan_id}/history/{history_uuid}` | `IVmScanHistory.GetAsync` | `VmScanHistoryTests.Get_GetsRunAndMapsEveryField` |
+| DELETE | `scans/{scan_id}/history/{history_uuid}` | `IVmScanHistory.DeleteAsync` | `VmScanHistoryTests.Delete_DeletesRunWithRollovers` |

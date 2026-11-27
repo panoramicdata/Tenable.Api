@@ -1,29 +1,2 @@
 # Categories not yet implemented: one docs/endpoints file name (without .md) per line.
 # Remove a line once every non-deprecated row in that file is filled.
-vm-asset-attributes
-vm-assets
-vm-editor
-vm-exports-assets
-vm-exports-compliance-data
-vm-exports-vulnerabilities
-vm-exposure-response-combinations
-vm-exposure-response-initiatives
-vm-file
-vm-filters
-vm-folders
-vm-plugins
-vm-policies
-vm-remediation-goals
-vm-remediation-projects
-vm-remediation-scans
-vm-reports
-vm-scan-control
-vm-scan-exports
-vm-scan-history
-vm-scan-results
-vm-scan-status
-vm-scan-tasks
-vm-scans
-vm-shared-collections
-vm-vulnerabilities
-vm-workbenches

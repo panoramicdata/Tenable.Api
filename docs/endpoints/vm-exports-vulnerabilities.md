@@ -4,8 +4,8 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `vulns/export` | | |
-| POST | `vulns/export/{export_uuid}/cancel` | | |
-| GET | `vulns/export/{export_uuid}/chunks/{chunk_id}` | | |
-| GET | `vulns/export/{export_uuid}/status` | | |
-| GET | `vulns/export/status` | | |
+| POST | `vulns/export` | `IVmVulnerabilityExports.ExportAsync` | `VmVulnerabilityExportsTests.Export_PostsFiltersAndIsAllowedWhenReadOnly` |
+| POST | `vulns/export/{export_uuid}/cancel` | `IVmVulnerabilityExports.CancelAsync` | `VmVulnerabilityExportsTests.Cancel_PostsCancelAndIsRefusedWhenReadOnly` |
+| GET | `vulns/export/{export_uuid}/chunks/{chunk_id}` | `IVmVulnerabilityExports.DownloadChunkAsync` | `VmVulnerabilityExportsTests.DownloadChunk_GetsChunkAndMapsEveryField` |
+| GET | `vulns/export/{export_uuid}/status` | `IVmVulnerabilityExports.GetStatusAsync` | `VmVulnerabilityExportsTests.GetStatus_GetsStatusAndMapsEveryField` |
+| GET | `vulns/export/status` | `IVmVulnerabilityExports.ListJobsAsync` | `VmVulnerabilityExportsTests.ListJobs_GetsJobsAndMapsEveryField` |

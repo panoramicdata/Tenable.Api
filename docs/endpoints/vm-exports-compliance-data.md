@@ -4,8 +4,8 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `compliance/export` | | |
-| POST | `compliance/export/{export_uuid}/cancel` | | |
-| GET | `compliance/export/{export_uuid}/chunks/{chunk_id}` | | |
-| GET | `compliance/export/{export_uuid}/status` | | |
-| GET | `compliance/export/status` | | |
+| POST | `compliance/export` | `IVmComplianceExports.ExportAsync` | `VmComplianceExportsTests.Export_PostsFiltersAndIsAllowedWhenReadOnly` |
+| POST | `compliance/export/{export_uuid}/cancel` | `IVmComplianceExports.CancelAsync` | `VmComplianceExportsTests.Cancel_PostsCancelAndIsRefusedWhenReadOnly` |
+| GET | `compliance/export/{export_uuid}/chunks/{chunk_id}` | `IVmComplianceExports.DownloadChunkAsync` | `VmComplianceExportsTests.DownloadChunk_GetsChunkAndMapsEveryField` |
+| GET | `compliance/export/{export_uuid}/status` | `IVmComplianceExports.GetStatusAsync` | `VmComplianceExportsTests.GetStatus_GetsStatusAndMapsEveryField` |
+| GET | `compliance/export/status` | `IVmComplianceExports.ListJobsAsync` | `VmComplianceExportsTests.ListJobs_GetsJobsAndMapsEveryField` |

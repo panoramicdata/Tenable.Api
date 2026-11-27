@@ -4,5 +4,5 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `api/v2/vulnerabilities` | | |
+| POST | `api/v2/vulnerabilities` | `IVmVulnerabilities.ImportAsync` | `VmVulnerabilitiesTests.Import_PostsAssetsAndFindings` |
 | POST | `import/vulnerabilities (deprecated)` | | |

@@ -4,7 +4,7 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `folders` | | |
-| POST | `folders` | | |
-| PUT | `folders/{folder_id}` | | |
-| DELETE | `folders/{folder_id}` | | |
+| GET | `folders` | `IVmFolders.ListAsync` | `VmFoldersTests.List_GetsFoldersAndReadsThem` |
+| POST | `folders` | `IVmFolders.CreateAsync` | `VmFoldersTests.Create_PostsNameAndReadsId` |
+| PUT | `folders/{folder_id}` | `IVmFolders.UpdateAsync` | `VmFoldersTests.Update_PutsName` |
+| DELETE | `folders/{folder_id}` | `IVmFolders.DeleteAsync` | `VmFoldersTests.Delete_DeletesFolder` |

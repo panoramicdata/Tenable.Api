@@ -4,11 +4,11 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `policies` | | |
-| POST | `policies` | | |
-| GET | `policies/{policy_id}` | | |
-| PUT | `policies/{policy_id}` | | |
-| DELETE | `policies/{policy_id}` | | |
-| POST | `policies/{policy_id}/copy` | | |
-| GET | `policies/{policy_id}/export` | | |
-| POST | `policies/import` | | |
+| GET | `policies` | `IVmPolicies.ListAsync` | `VmPoliciesTests.List_GetsPoliciesAndMapsEveryField` |
+| POST | `policies` | `IVmPolicies.CreateAsync` | `VmPoliciesTests.Create_PostsTemplateAndSettingsAndMapsEveryField` |
+| GET | `policies/{policy_id}` | `IVmPolicies.GetAsync` | `VmPoliciesTests.Get_GetsPolicyAndMapsEveryField` |
+| PUT | `policies/{policy_id}` | `IVmPolicies.UpdateAsync` | `VmPoliciesTests.Update_PutsChanges` |
+| DELETE | `policies/{policy_id}` | `IVmPolicies.DeleteAsync` | `VmPoliciesTests.Delete_DeletesPolicy` |
+| POST | `policies/{policy_id}/copy` | `IVmPolicies.CopyAsync` | `VmPoliciesTests.Copy_PostsAndMapsEveryField` |
+| GET | `policies/{policy_id}/export` | `IVmPolicies.ExportAsync` | `VmPoliciesTests.Export_GetsNessusFile` |
+| POST | `policies/import` | `IVmPolicies.ImportAsync` | `VmPoliciesTests.Import_PostsFileAndMapsEveryField` |
