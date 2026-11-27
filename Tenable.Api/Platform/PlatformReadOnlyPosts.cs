@@ -6,9 +6,14 @@ namespace Tenable.Api.Platform;
 internal static partial class PlatformReadOnlyPosts
 {
 	/// <summary>Whether a POST to <paramref name="relativePath"/> (no leading or trailing slash) only reads.</summary>
-	public static bool IsMatch(string relativePath) => Pattern().IsMatch(relativePath);
+	public static bool IsMatch(string relativePath)
+		=> AccessAndAgents().IsMatch(relativePath) || ScannersAndConnectors().IsMatch(relativePath);
 
-	// One alternative per read-only POST path; placeholders as [^/]+.
+	// Access control, agents, credentials, exclusions, permissions and server. One alternative per path; placeholders as [^/]+.
 	[GeneratedRegex(@"^(?!)$", RegexOptions.CultureInvariant)]
-	private static partial Regex Pattern();
+	private static partial Regex AccessAndAgents();
+
+	// Scanners, networks, connectors, profiles, recast rules and tags. One alternative per path; placeholders as [^/]+.
+	[GeneratedRegex(@"^(?!)$", RegexOptions.CultureInvariant)]
+	private static partial Regex ScannersAndConnectors();
 }
