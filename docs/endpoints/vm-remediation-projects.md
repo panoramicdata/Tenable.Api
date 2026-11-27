@@ -4,8 +4,8 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `remediation` | | |
-| PATCH | `remediation` | | |
-| GET | `remediation/{projectUuid}` | | |
-| PUT | `remediation/{projectUuid}` | | |
-| POST | `remediation/search` | | |
+| POST | `remediation` | `IVmRemediationProjects.CreateAsync` | `VmRemediationProjectsTests.Create_PostsProject` |
+| PATCH | `remediation` | `IVmRemediationProjects.RemoveAsync` | `VmRemediationProjectsTests.Remove_PatchesRemoveOperation` |
+| GET | `remediation/{projectUuid}` | `IVmRemediationProjects.GetAsync` | `VmRemediationProjectsTests.Get_SendsFindingsTypeAndMapsEveryField` |
+| PUT | `remediation/{projectUuid}` | `IVmRemediationProjects.UpdateAsync` | `VmRemediationProjectsTests.Update_PutsProject` |
+| POST | `remediation/search` | `IVmRemediationProjects.SearchAsync` | `VmRemediationProjectsTests.Search_PostsCriteriaAndIsAllowedWhenReadOnly` |

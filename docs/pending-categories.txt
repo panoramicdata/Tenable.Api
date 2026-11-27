@@ -2,6 +2,4 @@
 # Remove a line once every non-deprecated row in that file is filled.
 vm-exposure-response-combinations
 vm-exposure-response-initiatives
-vm-remediation-goals
-vm-remediation-projects
 vm-shared-collections
