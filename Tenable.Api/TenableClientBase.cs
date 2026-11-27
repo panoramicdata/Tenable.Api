@@ -42,6 +42,10 @@ public abstract class TenableClientBase : IDisposable
 		// Interface paths are relative (no leading slash) so they append to a path-prefixed BaseUrl.
 		UrlResolution = UrlResolutionMode.Rfc3986,
 		UrlParameterFormatter = new TenableUrlParameterFormatter(),
+		// OpenAPI's default for a query array (style form, explode true) is one parameter per item (ids=1&ids=2), which is
+		// what the Tenable definitions declare; Refit's default joins the items with commas. An operation declaring
+		// explode false marks its property [Query(CollectionFormat.Csv)].
+		CollectionFormat = CollectionFormat.Multi,
 		FormUrlEncodedParameterFormatter = new TenableFormFormatter(),
 		// Unbuffered, Refit sends a serialized body as a read-once push stream, which cannot be retried.
 		Buffered = true,
