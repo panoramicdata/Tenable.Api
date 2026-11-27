@@ -4,4 +4,4 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/cloud-statistics` | | |
+| GET | `api/cloud-statistics` | `IIdentityExposureCloudStatistics.GetAsync` | `IdentityExposureCloudStatisticsTests.Get_SendsGetAndReadsStatistics` |

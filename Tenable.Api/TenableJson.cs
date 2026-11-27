@@ -46,6 +46,7 @@ public static class TenableJson
 		options.Converters.Add(new TolerantDoubleConverter());
 		options.Converters.Add(new TolerantNullableDoubleConverter());
 		options.Converters.Add(new TolerantDateTimeOffsetConverter());
+		options.Converters.Add(new TolerantNonNullableDateTimeOffsetConverter());
 		options.Converters.Add(new TolerantEnumConverterFactory());
 		// Shared and static: lock it so no caller can change serialization for every client.
 		options.MakeReadOnly();

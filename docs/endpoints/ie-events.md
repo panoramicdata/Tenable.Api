@@ -4,6 +4,6 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/directories/{directoryId}/events/{id}` | | |
-| POST | `api/events/search` | | |
-| GET | `api/infrastructures/{infrastructureId}/directories/{directoryId}/events/{id}` | | |
+| GET | `api/directories/{directoryId}/events/{id}` | `IIdentityExposureEvents.GetAsync` | `IdentityExposureEventsTests.Get_SendsDirectoryAndIdAndReadsEvent` |
+| POST | `api/events/search` | `IIdentityExposureEvents.SearchAsync` | `IdentityExposureEventsTests.Search_PostsFiltersAndIsAllowedWhenReadOnly` |
+| GET | `api/infrastructures/{infrastructureId}/directories/{directoryId}/events/{id}` | `IIdentityExposureEvents.GetByInfrastructureAsync` | `IdentityExposureEventsTests.GetByInfrastructure_SendsPath` |

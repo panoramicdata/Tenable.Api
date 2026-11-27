@@ -4,9 +4,9 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `exclusions` | | |
-| POST | `exclusions` | | |
-| GET | `exclusions/{exclusion_id}` | | |
-| PUT | `exclusions/{exclusion_id}` | | |
-| DELETE | `exclusions/{exclusion_id}` | | |
-| POST | `exclusions/import` | | |
+| GET | `exclusions` | `IPlatformExclusions.ListAsync` | `PlatformExclusionsTests.List_SendsPagingAndReadsExclusions` |
+| POST | `exclusions` | `IPlatformExclusions.CreateAsync` | `PlatformExclusionsTests.Create_PostsExclusion` |
+| GET | `exclusions/{exclusion_id}` | `IPlatformExclusions.GetAsync` | `PlatformExclusionsTests.Get_GetsExclusionByIdOrUuid` |
+| PUT | `exclusions/{exclusion_id}` | `IPlatformExclusions.UpdateAsync` | `PlatformExclusionsTests.Update_PutsExclusion` |
+| DELETE | `exclusions/{exclusion_id}` | `IPlatformExclusions.DeleteAsync` | `PlatformExclusionsTests.Delete_DeletesExclusion` |
+| POST | `exclusions/import` | `IPlatformExclusions.ImportAsync` | `PlatformExclusionsTests.Import_PostsFileAndReadsExclusions` |

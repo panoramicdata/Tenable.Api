@@ -4,7 +4,7 @@ Client: `TenableCloudClient.WebAppScanning`. Source: the `web-app-scanning.json`
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `was/v2/folders` | | |
-| POST | `was/v2/folders` | | |
-| PUT | `was/v2/folders/{folder_id}` | | |
-| DELETE | `was/v2/folders/{folder_id}` | | |
+| GET | `was/v2/folders` | `IWasFolders.ListAsync` | `WasFoldersTests.List_ReadsFolders` |
+| POST | `was/v2/folders` | `IWasFolders.CreateAsync` | `WasFoldersTests.Create_PostsName` |
+| PUT | `was/v2/folders/{folder_id}` | `IWasFolders.UpdateAsync` | `WasFoldersTests.Update_PutsName` |
+| DELETE | `was/v2/folders/{folder_id}` | `IWasFolders.DeleteAsync` | `WasFoldersTests.Delete_DeletesFolder` |

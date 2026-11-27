@@ -4,12 +4,12 @@ Client: `TenableAsmClient`. Source: the `asmcloudtenablecom-api-docs-oas3.json` 
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `smartfolder/{id}` | | |
-| POST | `smartfolder/{id}/delete` | | |
-| POST | `smartfolder/{id}/edit` | | |
-| GET | `smartfolder/{id}/history` | | |
-| GET | `smartfolder/{id}/recent` | | |
-| POST | `smartfolder/create` | | |
-| GET | `smartfolders` | | |
-| POST | `smartfolders/bulkdelete` | | |
-| POST | `smartfolders/bulkedit` | | |
+| GET | `smartfolder/{id}` | `IAsmSubscriptions.GetAssetsAsync` | `AsmSubscriptionsTests.GetAssets_ReadsPage` |
+| POST | `smartfolder/{id}/delete` | `IAsmSubscriptions.DeleteAsync` | `AsmSubscriptionsTests.Delete_PostsToSubscription` |
+| POST | `smartfolder/{id}/edit` | `IAsmSubscriptions.UpdateAsync` | `AsmSubscriptionsTests.Update_PostsChanges` |
+| GET | `smartfolder/{id}/history` | `IAsmSubscriptions.GetHistoryAsync` | `AsmSubscriptionsTests.GetHistory_ReadsDays` |
+| GET | `smartfolder/{id}/recent` | `IAsmSubscriptions.GetRecentAssetsAsync` | `AsmSubscriptionsTests.GetRecentAssets_SendsPaging` |
+| POST | `smartfolder/create` | `IAsmSubscriptions.CreateAsync` | `AsmSubscriptionsTests.Create_PostsSubscription` |
+| GET | `smartfolders` | `IAsmSubscriptions.ListAsync` | `AsmSubscriptionsTests.List_ReadsSubscriptions` |
+| POST | `smartfolders/bulkdelete` | `IAsmSubscriptions.DeleteManyAsync` | `AsmSubscriptionsTests.DeleteMany_PostsIds` |
+| POST | `smartfolders/bulkedit` | `IAsmSubscriptions.UpdateManyAsync` | `AsmSubscriptionsTests.UpdateMany_PostsNotifications` |

@@ -4,4 +4,4 @@ Client: `TenableCloudClient.PciAsv`. Source: the `pci-asv.json` OpenAPI definiti
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `pci-asv/scans/list` | | |
+| GET | `pci-asv/scans/list` | `IPciAsvScans.ListAsync` | `PciAsvScansTests.List_SendsPagingAndReadsScans` |

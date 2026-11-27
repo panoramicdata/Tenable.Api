@@ -4,4 +4,4 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/profiles/{profileId}/scores` | | |
+| GET | `api/profiles/{profileId}/scores` | `IIdentityExposureScores.ListAsync` | `IdentityExposureScoresTests.List_SendsRepeatedFiltersAndReadsScores` |

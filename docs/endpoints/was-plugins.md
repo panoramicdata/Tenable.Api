@@ -4,5 +4,5 @@ Client: `TenableCloudClient.WebAppScanning`. Source: the `web-app-scanning.json`
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `was/v2/plugins` | | |
-| GET | `was/v2/plugins/{plugin_id}` | | |
+| GET | `was/v2/plugins` | `IWasPlugins.ListAsync` | `WasPluginsTests.List_SendsPagingAndReadsPlugins` |
+| GET | `was/v2/plugins/{plugin_id}` | `IWasPlugins.GetAsync` | `WasPluginsTests.Get_ReadsEveryField` |

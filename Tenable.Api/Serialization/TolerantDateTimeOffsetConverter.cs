@@ -10,7 +10,8 @@ namespace Tenable.Api.Serialization;
 /// string, fractions kept to the millisecond). JSON <c>null</c>, an empty string and 0 read as <see langword="null"/>;
 /// unreadable text or a value outside the range of <see cref="DateTimeOffset"/> raises a <see cref="JsonException"/>.
 /// Writes UTC ISO 8601 text (see <see cref="TenableFormatting.FormatDate(DateTimeOffset)"/>). Registered in
-/// <see cref="TenableJson.Options"/> for every <c>DateTimeOffset?</c> property.
+/// <see cref="TenableJson.Options"/> for every <c>DateTimeOffset?</c> property (and, through
+/// <see cref="TolerantNonNullableDateTimeOffsetConverter"/>, every <c>DateTimeOffset</c> one).
 /// </summary>
 internal sealed class TolerantDateTimeOffsetConverter : JsonConverter<DateTimeOffset?>
 {
@@ -23,6 +24,10 @@ internal sealed class TolerantDateTimeOffsetConverter : JsonConverter<DateTimeOf
 
 	/// <inheritdoc />
 	public override DateTimeOffset? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+		=> ReadMoment(ref reader);
+
+	/// <summary>Reads a moment by the rules above; <see langword="null"/> for JSON null, an empty string or 0.</summary>
+	internal static DateTimeOffset? ReadMoment(ref Utf8JsonReader reader)
 	{
 		if (reader.TokenType == JsonTokenType.String
 			&& reader.GetString()!.Trim() is { Length: > 0 } text

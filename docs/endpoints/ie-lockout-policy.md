@@ -4,5 +4,5 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/lockout-policy` | | |
-| PATCH | `api/lockout-policy` | | |
+| GET | `api/lockout-policy` | `IIdentityExposureLockoutPolicy.GetAsync` | `IdentityExposureLockoutPolicyTests.Get_SendsGetAndReadsPolicy` |
+| PATCH | `api/lockout-policy` | `IIdentityExposureLockoutPolicy.UpdateAsync` | `IdentityExposureLockoutPolicyTests.Update_PatchesOnlyTheGivenFieldsAndIsRefusedWhenReadOnly` |

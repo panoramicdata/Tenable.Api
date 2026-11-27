@@ -4,6 +4,6 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/saml-configuration` | | |
-| PATCH | `api/saml-configuration` | | |
-| GET | `api/saml-configuration/generate-certificate` | | |
+| GET | `api/saml-configuration` | `IIdentityExposureSamlConfiguration.GetAsync` | `IdentityExposureSamlConfigurationTests.Get_SendsGetAndReadsSettings` |
+| PATCH | `api/saml-configuration` | `IIdentityExposureSamlConfiguration.UpdateAsync` | `IdentityExposureSamlConfigurationTests.Update_PatchesSettingsAndIsRefusedWhenReadOnly` |
+| GET | `api/saml-configuration/generate-certificate` | `IIdentityExposureSamlConfiguration.GenerateCertificateAsync` | `IdentityExposureSamlConfigurationTests.GenerateCertificate_SendsGetAndReadsCertificate` |

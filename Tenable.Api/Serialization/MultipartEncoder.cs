@@ -82,7 +82,10 @@ internal static class MultipartEncoder
 		return part;
 	}
 
-	private static string Quote(string value) => $"\"{value.Replace("\"", "\\\"", StringComparison.Ordinal)}\"";
+	// A quoted name or file name, escaped as browsers do (RFC 7578, WHATWG): a backslash-escaped quote is rejected by
+	// ContentDispositionHeaderValue, and a line break would break the header.
+	private static string Quote(string value)
+		=> $"\"{value.Replace("\"", "%22", StringComparison.Ordinal).Replace("\r", "%0D", StringComparison.Ordinal).Replace("\n", "%0A", StringComparison.Ordinal)}\"";
 
 	private static FormProperty[] DiscoverProperties(Type type)
 		=> [.. type.GetProperties(BindingFlags.Public | BindingFlags.Instance)

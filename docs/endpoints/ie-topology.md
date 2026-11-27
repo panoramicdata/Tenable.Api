@@ -4,4 +4,4 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/profiles/{profileId}/topology` | | |
+| GET | `api/profiles/{profileId}/topology` | `IIdentityExposureTopology.GetAsync` | `IdentityExposureTopologyTests.Get_SendsProfileAndReadsTopology` |

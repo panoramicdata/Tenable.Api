@@ -4,5 +4,5 @@ Client: `TenableCloudClient.ExposureManagement`. Source: the `exposure-managemen
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/v1/t1/tags/properties` | | |
-| POST | `api/v1/t1/tags/search` | | |
+| GET | `api/v1/t1/tags/properties` | `IExposureTags.ListPropertiesAsync` | `ExposureTagsTests.ListProperties_ReadsProperties` |
+| POST | `api/v1/t1/tags/search` | `IExposureTags.SearchAsync` | `ExposureTagsTests.Search_PostsQueryAndIsAllowedWhenReadOnly` |

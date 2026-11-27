@@ -4,5 +4,5 @@ Client: `TenableCloudClient.ExposureManagement`. Source: the `exposure-managemen
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/v1/t1/exposure-view/cards` | | |
-| GET | `api/v1/t1/exposure-view/cards/{card_id}` | | |
+| GET | `api/v1/t1/exposure-view/cards` | `IExposureView.ListCardsAsync` | `ExposureViewTests.ListCards_SendsOptionsAndReadsCards` |
+| GET | `api/v1/t1/exposure-view/cards/{card_id}` | `IExposureView.GetCardAsync` | `ExposureViewTests.GetCard_SendsOptionsAndReadsEveryField` |

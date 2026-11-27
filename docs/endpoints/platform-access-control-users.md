@@ -4,18 +4,18 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `access-control/v1/users/{user_uuid}/roles` | | |
-| PUT | `access-control/v1/users/{user_uuid}/roles` | | |
-| GET | `users` | | |
-| POST | `users` | | |
-| GET | `users/{user_id}` | | |
-| PUT | `users/{user_id}` | | |
-| DELETE | `users/{user_id}` | | |
-| GET | `users/{user_id}/authorizations` | | |
-| PUT | `users/{user_id}/authorizations` | | |
-| PUT | `users/{user_id}/enabled` | | |
-| PUT | `users/{user_id}/keys` | | |
-| PUT | `users/{user_id}/two-factor` | | |
-| POST | `users/{user_id}/two-factor/send-verification` | | |
-| POST | `users/{user_id}/two-factor/verify-code` | | |
-| PUT | `users/{user_uuid}/chpasswd` | | |
+| GET | `access-control/v1/users/{user_uuid}/roles` | `IPlatformUsers.GetRolesAsync` | `PlatformUsersTests.GetRoles_GetsAndReadsRole` |
+| PUT | `access-control/v1/users/{user_uuid}/roles` | `IPlatformUsers.UpdateRolesAsync` | `PlatformUsersTests.UpdateRoles_PutsRole` |
+| GET | `users` | `IPlatformUsers.ListAsync` | `PlatformUsersTests.List_SendsWithRolesAndReadsUsers` |
+| POST | `users` | `IPlatformUsers.CreateAsync` | `PlatformUsersTests.Create_PostsUser` |
+| GET | `users/{user_id}` | `IPlatformUsers.GetAsync` | `PlatformUsersTests.Get_GetsUser` |
+| PUT | `users/{user_id}` | `IPlatformUsers.UpdateAsync` | `PlatformUsersTests.Update_PutsOnlyTheValuesGiven` |
+| DELETE | `users/{user_id}` | `IPlatformUsers.DeleteAsync` | `PlatformUsersTests.Delete_SendsSuccessorWhenGiven` |
+| GET | `users/{user_id}/authorizations` | `IPlatformUsers.GetAuthorizationsAsync` | `PlatformUsersTests.GetAuthorizations_GetsAndReadsMethods` |
+| PUT | `users/{user_id}/authorizations` | `IPlatformUsers.UpdateAuthorizationsAsync` | `PlatformUsersTests.UpdateAuthorizations_PutsMethods` |
+| PUT | `users/{user_id}/enabled` | `IPlatformUsers.SetEnabledAsync` | `PlatformUsersTests.SetEnabled_PutsFlagAndReadsUser` |
+| PUT | `users/{user_id}/keys` | `IPlatformUsers.GenerateKeysAsync` | `PlatformUsersTests.GenerateKeys_PutsAndReadsKeys` |
+| PUT | `users/{user_id}/two-factor` | `IPlatformUsers.UpdateTwoFactorAsync` | `PlatformUsersTests.UpdateTwoFactor_PutsSettings` |
+| POST | `users/{user_id}/two-factor/send-verification` | `IPlatformUsers.SendVerificationAsync` | `PlatformUsersTests.SendVerification_PostsPhone` |
+| POST | `users/{user_id}/two-factor/verify-code` | `IPlatformUsers.VerifyCodeAsync` | `PlatformUsersTests.VerifyCode_PostsCode` |
+| PUT | `users/{user_uuid}/chpasswd` | `IPlatformUsers.ChangePasswordAsync` | `PlatformUsersTests.ChangePassword_PutsPassword` |

@@ -4,7 +4,7 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/alerts/{id}` | | |
-| PATCH | `api/alerts/{id}` | | |
-| GET | `api/profiles/{profileId}/alerts` | | |
-| PATCH | `api/profiles/{profileId}/alerts` | | |
+| GET | `api/alerts/{id}` | `IIdentityExposureAlerts.GetAsync` | `IdentityExposureAlertsTests.Get_SendsId` |
+| PATCH | `api/alerts/{id}` | `IIdentityExposureAlerts.UpdateAsync` | `IdentityExposureAlertsTests.Update_PatchesAlertAndReadsIt` |
+| GET | `api/profiles/{profileId}/alerts` | `IIdentityExposureAlerts.ListAsync` | `IdentityExposureAlertsTests.List_SendsFiltersAndPagingAndReadsAlerts` |
+| PATCH | `api/profiles/{profileId}/alerts` | `IIdentityExposureAlerts.UpdateAllAsync` | `IdentityExposureAlertsTests.UpdateAll_PatchesProfileAlerts` |

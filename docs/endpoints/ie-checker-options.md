@@ -4,5 +4,5 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/profiles/{profileId}/checkers/{checkerId}/checker-options` | | |
-| POST | `api/profiles/{profileId}/checkers/{checkerId}/checker-options` | | |
+| GET | `api/profiles/{profileId}/checkers/{checkerId}/checker-options` | `IIdentityExposureCheckerOptions.ListAsync` | `IdentityExposureCheckerOptionsTests.List_SendsStageAndReadsOptions` |
+| POST | `api/profiles/{profileId}/checkers/{checkerId}/checker-options` | `IIdentityExposureCheckerOptions.CreateAsync` | `IdentityExposureCheckerOptionsTests.Create_PostsOptionsAndIsRefusedWhenReadOnly` |

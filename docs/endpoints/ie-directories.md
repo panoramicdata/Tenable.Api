@@ -4,10 +4,10 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/directories` | | |
-| POST | `api/directories` | | |
-| GET | `api/directories/{id}` | | |
-| GET | `api/infrastructures/{infrastructureId}/directories` | | |
-| GET | `api/infrastructures/{infrastructureId}/directories/{id}` | | |
-| PATCH | `api/infrastructures/{infrastructureId}/directories/{id}` | | |
-| DELETE | `api/infrastructures/{infrastructureId}/directories/{id}` | | |
+| GET | `api/directories` | `IIdentityExposureDirectories.ListAsync` | `IdentityExposureDirectoriesTests.List_SendsGetAndReadsDirectories` |
+| POST | `api/directories` | `IIdentityExposureDirectories.CreateAsync` | `IdentityExposureDirectoriesTests.Create_PostsArrayOfDirectories` |
+| GET | `api/directories/{id}` | `IIdentityExposureDirectories.GetAsync` | `IdentityExposureDirectoriesTests.Get_SendsIdAndReadsDirectory` |
+| GET | `api/infrastructures/{infrastructureId}/directories` | `IIdentityExposureDirectories.ListByInfrastructureAsync` | `IdentityExposureDirectoriesTests.ListByInfrastructure_SendsPath` |
+| GET | `api/infrastructures/{infrastructureId}/directories/{id}` | `IIdentityExposureDirectories.GetByInfrastructureAsync` | `IdentityExposureDirectoriesTests.GetByInfrastructure_SendsPath` |
+| PATCH | `api/infrastructures/{infrastructureId}/directories/{id}` | `IIdentityExposureDirectories.UpdateAsync` | `IdentityExposureDirectoriesTests.Update_PatchesOnlyTheGivenFields` |
+| DELETE | `api/infrastructures/{infrastructureId}/directories/{id}` | `IIdentityExposureDirectories.DeleteAsync` | `IdentityExposureDirectoriesTests.Delete_SendsDelete` |
