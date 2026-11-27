@@ -67,26 +67,33 @@ internal static class TenableErrorMapper
 
 		foreach (var name in MessageProperties)
 		{
-			if (!element.TryGetProperty(name, out var property))
-			{
-				continue;
-			}
-
-			var text = property.ValueKind == JsonValueKind.String ? property.GetString()!.Trim() : string.Empty;
-			if (text.Length > 0)
-			{
-				return text;
-			}
-
 			// One level down: {"error": {"message": "..."}}.
-			if (depth == 0 && FindMessage(property, 1) is { } nested)
+			if (element.TryGetProperty(name, out var property)
+				&& (Text(property) ?? (depth == 0 ? FindMessage(property, 1) : null)) is { } found)
 			{
-				return nested;
+				return found;
 			}
 		}
 
-		return null;
+		return depth == 0 ? null : TitleOrDetail(element);
 	}
+
+	/// <summary>
+	/// Within an error object, Identity Exposure's <c>{"error": {"title": "...", "details": [{"message": "..."}]}}</c>: the
+	/// title, else the first detail's message.
+	/// </summary>
+	private static string? TitleOrDetail(JsonElement error)
+		=> (error.TryGetProperty("title", out var title) ? Text(title) : null)
+			?? (error.TryGetProperty("details", out var details) && details.ValueKind == JsonValueKind.Array
+				? details.EnumerateArray().Select(DetailMessage).FirstOrDefault(m => m is not null)
+				: null);
+
+	private static string? DetailMessage(JsonElement detail)
+		=> detail.ValueKind == JsonValueKind.Object && detail.TryGetProperty("message", out var message) ? Text(message) : null;
+
+	/// <summary>The trimmed text of a JSON string, or <see langword="null"/> when it is not a string or is blank.</summary>
+	private static string? Text(JsonElement value)
+		=> value.ValueKind == JsonValueKind.String && value.GetString()!.Trim() is { Length: > 0 } text ? text : null;
 
 	/// <summary>The wait the response asks for: a <c>Retry-After</c> delta, or the time until its date (never negative).</summary>
 	internal static TimeSpan? RetryAfter(HttpResponseMessage response)
