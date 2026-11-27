@@ -3,7 +3,7 @@ namespace Tenable.Api.ReadOnly;
 /// <summary>
 /// Every API's exceptions to the read-only rule (see <see cref="ReadOnlyRoutes"/> for the template syntax). Add a POST
 /// here only when it changes nothing (a search, a count, a list with a filter body, an export request), and a GET when
-/// it acts or may act (sends a message, regenerates or issues a credential).
+/// it acts (sends a message, or regenerates a certificate or key). A GET that only returns something the caller can already reach, credentials included, is a read.
 /// </summary>
 internal static class ReadOnlyRouteTable
 {
@@ -28,7 +28,7 @@ internal static class ReadOnlyRouteTable
 	/// <summary>Platform and Settings.</summary>
 	public static ReadOnlyRoutes Platform { get; } = new(
 		["v1/recast/rules/search", "settings/connectors/aws/cloudtrails"],
-		["settings/connectors/azure-fa/{connector_id}/arm-template"]);
+		[]);
 
 	/// <summary>Web App Scanning.</summary>
 	public static ReadOnlyRoutes WebAppScanning { get; } = new(
@@ -78,7 +78,7 @@ internal static class ReadOnlyRouteTable
 			"public/consec/api/v1/exports/vulns/layers", "public/consec/api/v1/exports/vulns/packages",
 			"public/consec/api/v1/exports/sbom"
 		],
-		["public/consec/api/v1/scanners/{scanner_id}/download"]);
+		[]);
 
 	/// <summary>The cloud.tenable.com products, which share one client.</summary>
 	public static IReadOnlyList<ReadOnlyRoutes> Cloud { get; } =

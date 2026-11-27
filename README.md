@@ -150,9 +150,8 @@ using var asm = new TenableAsmClient(new TenableAsmClientOptions { ApiKey = "<ke
 
 - Every PUT, PATCH and DELETE, and every POST except those that only read (searches, list queries with a filter body,
   counts and export requests), raises `TenableReadOnlyException`.
-- GETs that act are refused too: Identity Exposure's SAML certificate generation and its Syslog and email test messages,
-  and, because Tenable does not document whether they issue or renew credentials, the Azure ARM template and the
-  Enclave scanner download.
+- GETs that act are refused too: Identity Exposure's SAML certificate generation and its Syslog and email test
+  messages. Every other GET is sent, including those that return credentials the caller can already reach.
 
 Use a read-only Tenable user as well for a truly read-only identity.
 

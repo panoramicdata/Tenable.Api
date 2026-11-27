@@ -21,14 +21,14 @@ public class ActingGetTests
 			(c, ct) => c.EmailNotifiers.SendSavedTestAsync(4, ct), "GET", "api/email-notifiers/test-message/4");
 
 	[Fact]
-	public Task Platform_AzureArmTemplate_IsRefusedWhenReadOnly()
-		=> ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>(
-			(c, ct) => c.Platform.CloudConnectors.GetArmTemplateAsync("c1", ct), "GET", "settings/connectors/azure-fa/c1/arm-template");
+	public Task Platform_AzureArmTemplate_IsStillSentWhenReadOnly()
+		=> ReadWhenReadOnlyAsync<TenableCloudClient, System.Text.Json.JsonElement>(
+			(c, ct) => c.Platform.CloudConnectors.GetArmTemplateAsync("c1", ct), "{}");
 
 	[Fact]
-	public Task Enclave_ScannerDownload_IsRefusedWhenReadOnly()
-		=> ShouldBeRefusedWhenReadOnlyAsync<TenableEnclaveClient>(
-			(c, ct) => c.Scanners.DownloadAsync("s1", ct), "GET", "public/consec/api/v1/scanners/s1/download");
+	public Task Enclave_ScannerDownload_IsStillSentWhenReadOnly()
+		=> ReadWhenReadOnlyAsync<TenableEnclaveClient, HttpContent>(
+			(c, ct) => c.Scanners.DownloadAsync("s1", ct), "{}");
 
 	[Fact]
 	public async Task IdentityExposure_AGetThatOnlyReads_IsStillSentWhenReadOnly()

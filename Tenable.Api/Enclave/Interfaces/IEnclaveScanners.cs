@@ -52,8 +52,8 @@ public interface IEnclaveScanners
 	/// </summary>
 	/// <remarks>
 	/// Caution: for a deployment assessment scanner the download is the cluster configuration, which carries the scanner's
-	/// token. Tenable does not document whether producing it renews the token, so this GET may have a side effect, and a
-	/// read-only client refuses it.
+	/// token. Tenable does not document whether producing it renews the token; a read-only client still sends it, since it
+	/// reads what the caller can already reach.
 	/// </remarks>
 	/// <param name="scannerId">The scanner ID.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>

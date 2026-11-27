@@ -70,7 +70,7 @@ public interface IPlatformCloudConnectors
 	/// </summary>
 	/// <remarks>
 	/// Caution: Tenable does not document whether building the template issues or rotates the storage and automation keys it
-	/// contains, so this GET may have a side effect, and a read-only client refuses it.
+	/// contains; a read-only client still sends it, since it reads what the caller can already reach.
 	/// </remarks>
 	/// <param name="connectorId">The connector ID.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
