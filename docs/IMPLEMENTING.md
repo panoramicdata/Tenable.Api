@@ -20,7 +20,7 @@ categories are the worked example: `Asm/Interfaces/IAsmTags.cs`, `IAsmGlobal.cs`
 | Enclave (Container Security and platform) | `TenableEnclaveClient.<Group>` | `enclave-` | `IEnclave` | `Enclave` |
 | Downloads | `TenableDownloadsClient.<Group>` | `downloads-` | `IDownloads` | `Downloads` |
 
-All five clients share one core (`TenableClientBase`, `TenableClientOptionsBase`, `Handlers/`, `Serialization/`, the
+All five clients share one core (`TenableClientBase`, `TenableClientOptions`, `Handlers/`, `Serialization/`, the
 exceptions and the error mapper): authentication headers, retries, read-only mode and error mapping are already done.
 
 ## Source of truth
@@ -53,7 +53,10 @@ Each category agent works only in its own files:
   and Downloads, or `Tenable.Api/<Folder>/<Folder>Api.<Category>.cs` for a cloud product (new files)
 - your product's read-only allow-list, `Tenable.Api/<Folder>/<Folder>ReadOnlyPosts.cs` (and `TenableAsmClientOptions`'
   regex for ASM): add one alternative per POST that only reads (a search, a list or count with a filter body, an export
-  request). Agents sharing a product each add their own alternatives; the lead combines them when merging.
+  request). Agents sharing a product each add their own alternatives; the lead combines them when merging. In the same
+  file, list every **GET that changes something** (sends a test message, generates or replaces a certificate or key,
+  triggers a job) in `SideEffectGets` (`SideEffectGets()` in `TenableAsmClientOptions` for ASM): a read-only client
+  refuses those like writes, and lets every other GET through.
 - `Tenable.Api.Test/<Folder>/` and, if needed, `Tenable.Api.Test/Support/<Folder><Category>TestKit.cs`
 - `Tenable.Api.IntegrationTest/<Folder>/`
 - the rows of your `docs/endpoints` files, and their lines in `docs/pending-categories.txt`
@@ -89,6 +92,8 @@ exactly what and why.
   **no optional parameters** (Sonar S2360). Optional query parameters travel in one nullable options object
   (`[Query] XListOptions? options`, each property with `[AliasAs("wire_name")]`; callers pass `null`); optional body
   fields in the request model. A required scalar query parameter is a plain parameter with `[AliasAs("wire_name")]`.
+  A list in a query or form is sent one parameter per item (`ids=1&ids=2`), OpenAPI's default; where the definition
+  declares `explode: false`, mark the property `[Query(CollectionFormat.Csv)]` (`ids=1,2`).
 - Path IDs are the definition's type (`int`, `long`, `string`, `Guid`), named in camelCase in C# and matched to the
   attribute's braces (`[Get("scans/{scanId}")] ... (int scanId, ...)` with the row `scans/{scan_id}` is fine).
   Refit escapes a path value as one segment (`a/b` becomes `a%2Fb`).
@@ -148,7 +153,8 @@ exactly what and why.
 - Every response model has a mapping test asserting **every** modelled field, from the definition's example response
   (anonymise names, emails, IPs with RFC 5737 addresses, and keys). Use `TestClient.ReadAsync<TClient, T>`.
 - Each interface has at least one error test: `TestClient.ShouldFailAsync<TClient>(call, status, body, expectedMessage)`.
-- Each write is asserted refused by a read-only client (`ShouldBeRefusedWhenReadOnlyAsync<TClient>(call, method, path)`),
+- Each write, and each GET listed in `SideEffectGets`, is asserted refused by a read-only client
+  (`ShouldBeRefusedWhenReadOnlyAsync<TClient>(call, method, path)`),
   and each read-only POST you allow-listed is asserted sent (`ReadWhenReadOnlyAsync<TClient, T>`).
 - Shared JSON goes in constants or a `Support/<Folder><Category>TestKit.cs`, repeated assertions in helpers with
   group-specific names (never an extension named `ShouldBe`), so Codacy finds no duplication. No skipped tests

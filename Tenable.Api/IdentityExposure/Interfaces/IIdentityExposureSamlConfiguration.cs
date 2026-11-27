@@ -26,8 +26,8 @@ public interface IIdentityExposureSamlConfiguration
 	/// <returns>The new certificate.</returns>
 	/// <remarks>
 	/// Requires <c>edit:saml-configuration</c>. <b>Caution:</b> although a GET, this replaces the stored certificate, which
-	/// cannot be restored; update the identity provider with the new one. A read-only client does not refuse it, because
-	/// read-only mode lets every GET through.
+	/// cannot be restored; update the identity provider with the new one. A read-only client refuses it, like a
+	/// write.
 	/// </remarks>
 	[Get("api/saml-configuration/generate-certificate")]
 	Task<SamlCertificate> GenerateCertificateAsync(CancellationToken cancellationToken);

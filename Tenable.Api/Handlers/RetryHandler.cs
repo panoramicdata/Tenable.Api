@@ -5,10 +5,10 @@ namespace Tenable.Api.Handlers;
 
 /// <summary>
 /// Applies the per-attempt timeout and retries transient failures. A request is retried (up to
-/// <see cref="TenableClientOptionsBase.MaxRetries"/> times, honouring <c>Retry-After</c>, else exponential back-off) only
+/// <see cref="TenableClientOptions.MaxRetries"/> times, honouring <c>Retry-After</c>, else exponential back-off) only
 /// when its body is replayable and either the status is 429 or 503, the status is another 5xx and the verb is idempotent,
 /// or the connection could not be established (refused, reset during the TLS handshake, name not resolved), when nothing
-/// was sent. A <c>Retry-After</c> longer than <see cref="TenableClientOptionsBase.MaxRetryDelay"/> is not waited for: the
+/// was sent. A <c>Retry-After</c> longer than <see cref="TenableClientOptions.MaxRetryDelay"/> is not waited for: the
 /// response is returned at once, so the caller sees the 429 and its <c>RetryAfter</c>. Only the method and path are
 /// logged, never the query string. The settings are copied at construction.
 /// </summary>
@@ -32,7 +32,7 @@ internal sealed class RetryHandler(ILogger? logger, TimeSpan timeout, int maxRet
 
 	/// <summary>Creates a handler with the retry and timeout settings of <paramref name="options"/>.</summary>
 	/// <param name="options">The client options.</param>
-	public RetryHandler(TenableClientOptionsBase options)
+	public RetryHandler(TenableClientOptions options)
 		: this(options.Logger, options.Timeout, options.MaxRetries, options.RetryBaseDelay, options.MaxRetryDelay)
 	{
 	}

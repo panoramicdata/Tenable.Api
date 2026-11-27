@@ -18,7 +18,7 @@ public abstract class TenableClientBase : IDisposable
 	private readonly HttpMessageHandler _pipeline;
 	private readonly HttpClient _httpClient;
 
-	private protected TenableClientBase(TenableClientOptionsBase options, HttpMessageHandler innerHandler)
+	private protected TenableClientBase(TenableClientOptions options, HttpMessageHandler innerHandler)
 	{
 		ArgumentNullException.ThrowIfNull(innerHandler);
 		Validated(options);
@@ -42,6 +42,10 @@ public abstract class TenableClientBase : IDisposable
 		// Interface paths are relative (no leading slash) so they append to a path-prefixed BaseUrl.
 		UrlResolution = UrlResolutionMode.Rfc3986,
 		UrlParameterFormatter = new TenableUrlParameterFormatter(),
+		// OpenAPI's default for a query array (style form, explode true) is one parameter per item (ids=1&ids=2), which is
+		// what the Tenable definitions declare; Refit's default joins the items with commas. An operation declaring
+		// explode false marks its property [Query(CollectionFormat.Csv)].
+		CollectionFormat = CollectionFormat.Multi,
 		FormUrlEncodedParameterFormatter = new TenableFormFormatter(),
 		// Unbuffered, Refit sends a serialized body as a read-once push stream, which cannot be retried.
 		Buffered = true,
@@ -63,22 +67,27 @@ public abstract class TenableClientBase : IDisposable
 
 	// Validation comes before the transport is created, so invalid options do not leave an undisposed network handler.
 	private protected static TOptions Validated<TOptions>(TOptions options)
-		where TOptions : TenableClientOptionsBase
+		where TOptions : TenableClientOptions
 	{
 		ArgumentNullException.ThrowIfNull(options);
 		options.Validate();
 		return options;
 	}
 
-	private static Uri CreateBaseAddress(string baseUrl) => new(baseUrl.EndsWith('/') ? baseUrl : baseUrl + "/");
+	// Trimmed as validation parsed it: appending the slash to untrimmed text would put a %20 segment in every path.
+	private static Uri CreateBaseAddress(string baseUrl)
+	{
+		var trimmed = baseUrl.Trim();
+		return new(trimmed.EndsWith('/') ? trimmed : trimmed + "/");
+	}
 
-	private static HttpMessageHandler CreatePipeline(TenableClientOptionsBase options, Uri baseAddress, HttpMessageHandler innerHandler)
+	private static HttpMessageHandler CreatePipeline(TenableClientOptions options, Uri baseAddress, HttpMessageHandler innerHandler)
 	{
 		HttpMessageHandler handler = new RetryHandler(options) { InnerHandler = innerHandler };
 		handler = new AuthenticationHandler(options.AuthenticationHeaders()) { InnerHandler = handler };
 		if (options.IsReadOnly)
 		{
-			handler = new ReadOnlyHandler(baseAddress, options.IsReadOnlyPost) { InnerHandler = handler };
+			handler = new ReadOnlyHandler(baseAddress, options.IsReadOnlyPost, options.IsSideEffectGet) { InnerHandler = handler };
 		}
 
 		return handler;

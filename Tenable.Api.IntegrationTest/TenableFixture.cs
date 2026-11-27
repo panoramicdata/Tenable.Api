@@ -41,7 +41,7 @@ public sealed class TenableFixture : IDisposable
 	public TenableDownloadsClient Downloads => _downloads.Value;
 
 	private TOptions Common<TOptions>(TOptions options, string section)
-		where TOptions : TenableClientOptionsBase
+		where TOptions : TenableClientOptions
 	{
 		if (Configuration[$"Tenable:{section}:BaseUrl"] is { Length: > 0 } baseUrl)
 		{
