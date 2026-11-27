@@ -4,6 +4,6 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scans/{scan_id}/latest-status` | | |
-| GET | `scans/{scan_id}/progress` | | |
-| PUT | `scans/{scan_id}/status` | | |
+| GET | `scans/{scan_id}/latest-status` | `IVmScans.GetLatestStatusAsync` | `VmScansTests.GetLatestStatus_GetsStatus` |
+| GET | `scans/{scan_id}/progress` | `IVmScans.GetProgressAsync` | `VmScansTests.GetProgress_SendsRunAndReadsProgress` |
+| PUT | `scans/{scan_id}/status` | `IVmScans.SetReadStatusAsync` | `VmScansTests.SetReadStatus_PutsRead` |

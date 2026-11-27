@@ -121,11 +121,6 @@ vm-plugins
 vm-policies
 vm-remediation-goals
 vm-remediation-projects
-vm-remediation-scans
-vm-scan-control
-vm-scan-status
-vm-scan-tasks
-vm-scans
 vm-shared-collections
 vm-vulnerabilities
 was-applications

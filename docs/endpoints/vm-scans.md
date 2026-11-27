@@ -4,9 +4,9 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scan-configs/references/by-agent-group/{agent_group_uuid}` | | |
-| GET | `scans` | | |
-| POST | `scans` | | |
-| GET | `scans/{scan_id}` | | |
-| PUT | `scans/{scan_id}` | | |
-| DELETE | `scans/{scan_id}` | | |
+| GET | `scan-configs/references/by-agent-group/{agent_group_uuid}` | `IVmScans.ListByAgentGroupAsync` | `VmScansTests.ListByAgentGroup_GetsConfigsAndMapsEveryField` |
+| GET | `scans` | `IVmScans.ListAsync` | `VmScansTests.List_SendsFiltersAndMapsEveryField` |
+| POST | `scans` | `IVmScans.CreateAsync` | `VmScansTests.Create_PostsTemplateAndSettingsAndMapsEveryField` |
+| GET | `scans/{scan_id}` | `IVmScans.GetAsync` | `VmScansTests.Get_SendsHistoryAndMapsEveryField` |
+| PUT | `scans/{scan_id}` | `IVmScans.UpdateAsync` | `VmScansTests.Update_PutsTemplateAndSettings` |
+| DELETE | `scans/{scan_id}` | `IVmScans.DeleteAsync` | `VmScansTests.Delete_DeletesScan` |
