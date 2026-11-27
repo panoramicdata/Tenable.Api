@@ -108,11 +108,8 @@ platform-scanners
 platform-server
 platform-tags
 platform-target-groups
-vm-editor
 vm-exposure-response-combinations
 vm-exposure-response-initiatives
-vm-filters
-vm-plugins
 vm-policies
 vm-remediation-goals
 vm-remediation-projects

@@ -4,8 +4,8 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `editor/{type}/{id}` | | |
-| GET | `editor/{type}/{object_id}/audits/{file_id}` | | |
-| GET | `editor/{type}/templates` | | |
-| GET | `editor/{type}/templates/{wizard_uuid}` | | |
-| GET | `editor/policy/{policy_id}/families/{family_id}/plugins/{plugin_id}` | | |
+| GET | `editor/{type}/{id}` | `IVmEditor.GetAsync` | `VmEditorTests.Get_SendsTypeAndMapsEveryField` |
+| GET | `editor/{type}/{object_id}/audits/{file_id}` | `IVmEditor.DownloadAuditAsync` | `VmEditorTests.DownloadAudit_GetsFile` |
+| GET | `editor/{type}/templates` | `IVmEditor.ListTemplatesAsync` | `VmEditorTests.ListTemplates_SendsTypeAndMapsEveryField` |
+| GET | `editor/{type}/templates/{wizard_uuid}` | `IVmEditor.GetTemplateAsync` | `VmEditorTests.GetTemplate_GetsTemplateAndMapsEveryField` |
+| GET | `editor/policy/{policy_id}/families/{family_id}/plugins/{plugin_id}` | `IVmEditor.GetPluginDescriptionAsync` | `VmEditorTests.GetPluginDescription_GetsPluginAndMapsEveryField` |

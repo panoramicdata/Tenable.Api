@@ -4,8 +4,8 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `plugins/families` | | |
-| POST | `plugins/families/_byName` | | |
-| GET | `plugins/families/{id}` | | |
-| GET | `plugins/plugin` | | |
-| GET | `plugins/plugin/{id}` | | |
+| GET | `plugins/families` | `IVmPlugins.ListFamiliesAsync` | `VmPluginsTests.ListFamilies_SendsAllAndMapsEveryField` |
+| POST | `plugins/families/_byName` | `IVmPlugins.GetFamilyByNameAsync` | `VmPluginsTests.GetFamilyByName_PostsNameAndIsAllowedWhenReadOnly` |
+| GET | `plugins/families/{id}` | `IVmPlugins.GetFamilyAsync` | `VmPluginsTests.GetFamily_GetsFamilyAndMapsEveryField` |
+| GET | `plugins/plugin` | `IVmPlugins.ListAsync` | `VmPluginsTests.List_SendsDateAndPagingAndMapsEveryField` |
+| GET | `plugins/plugin/{id}` | `IVmPlugins.GetAsync` | `VmPluginsTests.Get_GetsPluginAndMapsEveryField` |
