@@ -7,19 +7,12 @@ namespace Tenable.Api;
 /// </summary>
 /// <remarks>
 /// Set <see cref="TenableClientOptions.BaseUrl"/> to the instance, such as <c>https://contoso.tenable.ad</c>, and
-/// authenticate with an API key (My Account, API Key), sent as the <c>x-api-key</c> header.
+/// authenticate with an API key (My Account, API Key; <see cref="TenableApiKeyClientOptions.ApiKey"/>), sent as the
+/// <c>x-api-key</c> header.
 /// </remarks>
-public sealed class TenableIdentityExposureClientOptions : TenableClientOptions
+public sealed class TenableIdentityExposureClientOptions : TenableApiKeyClientOptions
 {
-	/// <summary>The Identity Exposure API key.</summary>
-	public string? ApiKey { get; set; }
-
-	/// <inheritdoc />
-	private protected override string? DefaultBaseUrl => null;
-
-	internal override IReadOnlyList<KeyValuePair<string, string>> AuthenticationHeaders() => [new("x-api-key", ApiKey!)];
+	private protected override string ApiKeyHeader => "x-api-key";
 
 	internal override bool IsReadOnlyPost(string relativePath) => IdentityExposureReadOnlyPosts.IsMatch(relativePath);
-
-	private protected override void ValidateCredentials() => Require(ApiKey, nameof(ApiKey));
 }
