@@ -4,4 +4,4 @@ Client: `TenableCloudClient.WebAppScanning`. Source: the `web-app-scanning.json`
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `api/v2/was/applications` | | |
+| POST | `api/v2/was/applications` | `IWasApplications.AddAsync` | `WasApplicationsTests.Add_PostsArray` |

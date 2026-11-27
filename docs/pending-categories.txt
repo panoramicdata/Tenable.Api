@@ -116,13 +116,3 @@ vm-scans
 vm-shared-collections
 vm-vulnerabilities
 vm-workbenches
-was-applications
-was-attachments
-was-configurations
-was-exports
-was-filters
-was-folders
-was-plugins
-was-scans
-was-templates
-was-vulnerabilities

@@ -4,4 +4,4 @@ Client: `TenableCloudClient.WebAppScanning`. Source: the `web-app-scanning.json`
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `was/v2/attachments/{attachment_id}` | | |
+| GET | `was/v2/attachments/{attachment_id}` | `IWasVulnerabilities.DownloadAttachmentAsync` | `WasVulnerabilitiesTests.DownloadAttachment_ReturnsTheFile` |
