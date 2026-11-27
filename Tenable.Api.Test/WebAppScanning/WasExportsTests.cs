@@ -17,7 +17,7 @@ public class WasExportsTests
 		"created": 1772144078711
 		""";
 
-	private static WasExportJob ExpectedJob() => new()
+	private static VulnerabilityExportJob ExpectedJob() => new()
 	{
 		Uuid = ExportUuid,
 		Status = "FINISHED",

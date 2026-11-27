@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Tenable.Api.VulnerabilityManagement.Models;
 
 namespace Tenable.Api.WebAppScanning.Models;
 
@@ -7,5 +8,5 @@ public sealed class WasExportJobList
 {
 	/// <summary>The jobs (<c>exports</c>).</summary>
 	[JsonPropertyName("exports")]
-	public IReadOnlyList<WasExportJob> Exports { get; init; } = [];
+	public IReadOnlyList<VulnerabilityExportJob> Exports { get; init; } = [];
 }
