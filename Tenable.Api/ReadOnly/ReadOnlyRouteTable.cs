@@ -20,7 +20,8 @@ internal static class ReadOnlyRouteTable
 	public static ReadOnlyRoutes VulnerabilityManagement { get; } = new(
 		[
 			"reports/export", "scans/{scan_id}/export", "scans/check-auto-targets", "vulns/export", "assets/export",
-			"assets/v2/export", "compliance/export", "plugins/families/_byName", "remediation/search", "remediation/goal/search"
+			"assets/v2/export", "compliance/export", "plugins/families/_byName", "remediation/search", "remediation/goal/search",
+			"shared-collections/_byName"
 		],
 		[]);
 
