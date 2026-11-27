@@ -1,4 +1,4 @@
-using Tenable.Api.IdentityExposure;
+using Tenable.Api.ReadOnly;
 
 namespace Tenable.Api;
 
@@ -14,7 +14,7 @@ public sealed class TenableIdentityExposureClientOptions : TenableApiKeyClientOp
 {
 	private protected override string ApiKeyHeader => "x-api-key";
 
-	internal override bool IsReadOnlyPost(string relativePath) => IdentityExposureReadOnlyPosts.IsMatch(relativePath);
+	internal override bool IsReadOnlyPost(string relativePath) => ReadOnlyRouteTable.IdentityExposure.IsReadOnlyPost(relativePath);
 
-	internal override bool IsSideEffectGet(string relativePath) => IdentityExposureReadOnlyPosts.IsSideEffectGet(relativePath);
+	internal override bool IsSideEffectGet(string relativePath) => ReadOnlyRouteTable.IdentityExposure.IsSideEffectGet(relativePath);
 }

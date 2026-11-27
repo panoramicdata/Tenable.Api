@@ -4,10 +4,10 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scanners` | | |
-| GET | `scanners/{scanner_id}` | | |
-| PUT | `scanners/{scanner_id}` | | |
-| DELETE | `scanners/{scanner_id}` | | |
-| GET | `scanners/{scanner_id}/aws-targets` | | |
-| GET | `scanners/{scanner_id}/key` | | |
-| GET | `scanners/{scanner_id}/scans` | | |
+| GET | `scanners` | `IPlatformScanners.ListAsync` | `PlatformScannersTests.List_ReadsScanners` |
+| GET | `scanners/{scanner_id}` | `IPlatformScanners.GetAsync` | `PlatformScannersTests.Get_ReadsScanner` |
+| PUT | `scanners/{scanner_id}` | `IPlatformScanners.UpdateAsync` | `PlatformScannersTests.Update_PutsChangesAndReadsResult` |
+| DELETE | `scanners/{scanner_id}` | `IPlatformScanners.DeleteAsync` | `PlatformScannersTests.Delete_DeletesScanner` |
+| GET | `scanners/{scanner_id}/aws-targets` | `IPlatformScanners.GetAwsTargetsAsync` | `PlatformScannersTests.GetAwsTargets_ReadsTarget` |
+| GET | `scanners/{scanner_id}/key` | `IPlatformScanners.GetKeyAsync` | `PlatformScannersTests.GetKey_EscapesIdAndReadsKey` |
+| GET | `scanners/{scanner_id}/scans` | `IPlatformScanners.ListScansAsync` | `PlatformScannersTests.ListScans_ReadsRunningScans` |

@@ -66,6 +66,9 @@ internal static class IdentityExposureTestKit
 			case JsonObject json when type.Namespace == ModelsNamespace && type.IsClass:
 				CollectMissingProperties(type, json, path, missing);
 				break;
+			default:
+				// A scalar, or an object or array the model keeps as JsonElement: nothing below it to check.
+				break;
 		}
 	}
 
@@ -90,27 +93,24 @@ internal static class IdentityExposureTestKit
 
 	private static JsonNode? WithoutNulls(JsonNode? node)
 	{
-		switch (node)
+		if (node is JsonObject json)
 		{
-			case JsonObject json:
-				foreach (var (name, _) in json.Where(p => p.Value is null).ToList())
-				{
-					json.Remove(name);
-				}
+			foreach (var (name, _) in json.Where(p => p.Value is null).ToList())
+			{
+				json.Remove(name);
+			}
 
-				foreach (var (_, value) in json)
-				{
-					WithoutNulls(value);
-				}
-
-				break;
-			case JsonArray array:
-				foreach (var item in array)
-				{
-					WithoutNulls(item);
-				}
-
-				break;
+			foreach (var (_, value) in json)
+			{
+				WithoutNulls(value);
+			}
+		}
+		else if (node is JsonArray array)
+		{
+			foreach (var item in array)
+			{
+				WithoutNulls(item);
+			}
 		}
 
 		return node;

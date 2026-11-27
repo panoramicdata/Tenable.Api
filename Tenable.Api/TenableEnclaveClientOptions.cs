@@ -1,4 +1,4 @@
-using Tenable.Api.Enclave;
+using Tenable.Api.ReadOnly;
 
 namespace Tenable.Api;
 
@@ -14,7 +14,7 @@ public sealed class TenableEnclaveClientOptions : TenableApiKeyClientOptions
 {
 	private protected override string ApiKeyHeader => "x-apikey";
 
-	internal override bool IsReadOnlyPost(string relativePath) => EnclaveReadOnlyPosts.IsMatch(relativePath);
+	internal override bool IsReadOnlyPost(string relativePath) => ReadOnlyRouteTable.Enclave.IsReadOnlyPost(relativePath);
 
-	internal override bool IsSideEffectGet(string relativePath) => EnclaveReadOnlyPosts.IsSideEffectGet(relativePath);
+	internal override bool IsSideEffectGet(string relativePath) => ReadOnlyRouteTable.Enclave.IsSideEffectGet(relativePath);
 }

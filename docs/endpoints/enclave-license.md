@@ -4,6 +4,6 @@ Client: `TenableEnclaveClient`. Source: the `enclave-security-platform.json` Ope
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `public/platform/ls/api/v1/license` | | |
-| PUT | `public/platform/ls/api/v1/license` | | |
-| GET | `public/platform/ls/api/v1/license/utilization` | | |
+| GET | `public/platform/ls/api/v1/license` | `IEnclaveLicense.GetAsync` | `EnclaveLicenseTests.Get_ReadsLicense` |
+| PUT | `public/platform/ls/api/v1/license` | `IEnclaveLicense.UploadAsync` | `EnclaveLicenseTests.Upload_PutsFileAndIsRefusedWhenReadOnly` |
+| GET | `public/platform/ls/api/v1/license/utilization` | `IEnclaveLicense.GetUtilizationAsync` | `EnclaveLicenseTests.GetUtilization_ReadsUsage` |

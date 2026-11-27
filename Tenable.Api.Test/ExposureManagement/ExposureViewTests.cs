@@ -2,13 +2,14 @@ using System.Net;
 using Tenable.Api.ExposureManagement.Models;
 using static Tenable.Api.Test.Support.RecordedCallAssertions;
 
+using static Tenable.Api.Test.ExposureManagement.ExposureViewTestsData;
+
 namespace Tenable.Api.Test.ExposureManagement;
 
 public partial class ExposureViewTests
 {
 	private const string CardPath = "/api/v1/t1/exposure-view/cards/2ea46426-7ca3-4fe6-85c3-c16eb2ccd94b";
 
-	private const string CardId = "2ea46426-7ca3-4fe6-85c3-c16eb2ccd94b";
 
 	[Fact]
 	public async Task ListCards_SendsOptionsAndReadsCards()
@@ -88,6 +89,4 @@ public partial class ExposureViewTests
 			HttpStatusCode.NotFound,
 			"""{"message": "Card not found"}""",
 			"Card not found");
-
-	private static DateTimeOffset Day(int day) => new(2026, 6, day, 0, 0, 0, TimeSpan.Zero);
 }

@@ -4,5 +4,5 @@ Client: `TenableEnclaveClient`. Source: the `enclave-container-security.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `public/consec/api/v1/layers/search` | | |
-| POST | `public/consec/api/v1/layers/search/count` | | |
+| POST | `public/consec/api/v1/layers/search` | `IEnclaveLayers.SearchAsync` | `EnclaveLayersTests.Search_PostsQueryAndReadsLayers` |
+| POST | `public/consec/api/v1/layers/search/count` | `IEnclaveLayers.CountAsync` | `EnclaveLayersTests.Search_PostsQueryAndReadsLayers` |

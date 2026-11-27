@@ -4,9 +4,9 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `sensors` | | |
-| GET | `sensors/{type}` | | |
-| GET | `sensors/{type}/{id}` | | |
-| PUT | `sensors/{type}/{id}` | | |
-| DELETE | `sensors/{type}/{id}` | | |
-| POST | `sensors/{type}/linking-key` | | |
+| POST | `sensors` | `IPlatformOtConnectors.CreateAsync` | `PlatformOtConnectorsTests.Create_SendsLinkingHeadersAndBody` |
+| GET | `sensors/{type}` | `IPlatformOtConnectors.ListAsync` | `PlatformOtConnectorsTests.List_SendsOptionsAndReadsPage` |
+| GET | `sensors/{type}/{id}` | `IPlatformOtConnectors.GetAsync` | `PlatformOtConnectorsTests.Get_ReadsConnector` |
+| PUT | `sensors/{type}/{id}` | `IPlatformOtConnectors.UpdateAsync` | `PlatformOtConnectorsTests.UpdateAndDelete_AddressConnector` |
+| DELETE | `sensors/{type}/{id}` | `IPlatformOtConnectors.DeleteAsync` | `PlatformOtConnectorsTests.UpdateAndDelete_AddressConnector` |
+| POST | `sensors/{type}/linking-key` | `IPlatformOtConnectors.CreateLinkingKeyAsync` | `PlatformOtConnectorsTests.CreateLinkingKey_ReadsKey` |

@@ -4,7 +4,7 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| PUT | `scanners/{scanner_id}/link` | | |
-| POST | `scanners/{scanner_id}/scans/{scan_uuid}/control` | | |
-| POST | `scanners/{scanner_uuid}/directives` | | |
-| POST | `scanners/bulk/directives` | | |
+| PUT | `scanners/{scanner_id}/link` | `IPlatformScannerTasks.SetLinkStateAsync` | `PlatformScannerTasksTests.SetLinkState_PutsLink` |
+| POST | `scanners/{scanner_id}/scans/{scan_uuid}/control` | `IPlatformScannerTasks.ControlScanAsync` | `PlatformScannerTasksTests.ControlScan_PostsAction` |
+| POST | `scanners/{scanner_uuid}/directives` | `IPlatformScannerTasks.SendDirectiveAsync` | `PlatformScannerTasksTests.SendDirective_PostsDirectiveAndReadsResult` |
+| POST | `scanners/bulk/directives` | `IPlatformScannerTasks.SendBulkDirectiveAsync` | `PlatformScannerTasksTests.SendBulkDirective_PostsScannersAndReadsResults` |

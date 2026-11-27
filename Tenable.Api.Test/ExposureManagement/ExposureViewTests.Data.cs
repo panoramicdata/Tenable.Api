@@ -2,14 +2,18 @@ using Tenable.Api.ExposureManagement.Models;
 
 namespace Tenable.Api.Test.ExposureManagement;
 
-public partial class ExposureViewTests
+internal static class ExposureViewTestsData
 {
-	private const string TagJson = """
+	internal const string CardId = "2ea46426-7ca3-4fe6-85c3-c16eb2ccd94b";
+
+	internal static DateTimeOffset Day(int dayOfMonth) => new(2026, 6, dayOfMonth, 0, 0, 0, TimeSpan.Zero);
+
+	internal const string TagJson = """
 		{"id": "t1", "name": "Office", "origin": "TENABLE_IO", "category_id": "c1", "category_name": "Location", "dynamic": true, "asset_count": 12,
 		"avg_ces_score": 300, "asset_query": {"mode": "simple", "text_query": "office"}}
 		""";
 
-	private static readonly string CardJson = $$$"""
+	internal static readonly string CardJson = $$$"""
 		{"id": "2ea46426-7ca3-4fe6-85c3-c16eb2ccd94b", "name": "supercustom", "card_type": "CUSTOM", "is_global_card": false, "tag_count": 3,
 		"created_at": "2026-05-02T20:25:05Z", "updated_at": "2026-06-10T15:35:17Z", "last_data_update_date": "2026-06-28T22:32:11Z",
 		"sources": ["NESSUS"], "exposures": ["WAS", "VM"], "ces_trend": [{"date": "2026-06-21T00:00:00Z", "ces_score": 0}],
@@ -37,7 +41,7 @@ public partial class ExposureViewTests
 				"top_affecting_tags": [{"id": "t3", "name": "Web"}]} } } }
 		""";
 
-	private static ExposureCard ExpectedCard() => new()
+	internal static ExposureCard ExpectedCard() => new()
 	{
 		Id = CardId,
 		Name = "supercustom",
@@ -66,7 +70,7 @@ public partial class ExposureViewTests
 		ExposureClassesDetails = new Dictionary<string, ExposureClassDetails> { ["VM"] = ExpectedVmDetails() }
 	};
 
-	private static ExposureClassDetails ExpectedVmDetails() => new()
+	internal static ExposureClassDetails ExpectedVmDetails() => new()
 	{
 		ScoreBenchmark = new ScoreBenchmark
 		{
@@ -99,26 +103,28 @@ public partial class ExposureViewTests
 			]
 		},
 		SlaEfficiency = [new SlaEfficiency { SeverityLevel = "MEDIUM", InsideCount = 1, TotalCount = 234, Efficiency = 0.4, EfficiencyTarget = 54 }],
-		SlaBreakdown = new SlaBreakdown
+		SlaBreakdown = ExpectedSlaBreakdown()
+	};
+
+	internal static SlaBreakdown ExpectedSlaBreakdown() => new()
+	{
+		RiskDistribution = new SlaRiskDistribution
 		{
-			RiskDistribution = new SlaRiskDistribution
+			RisksInsideSla = new SlaRiskGroup
 			{
-				RisksInsideSla = new SlaRiskGroup
+				NumberOfRisks = 5,
+				PercentageOfTotal = 25,
+				BusinessContext = new SlaBusinessContext
 				{
-					NumberOfRisks = 5,
-					PercentageOfTotal = 25,
-					BusinessContext = new SlaBusinessContext
-					{
-						TopAffectingTags = [new ExposureCardTag { Id = "t2", Name = "Servers" }],
-						CategoryDistribution = [new DataCategoryContribution { DataCategory = "VULNERABILITY", ContributionPercentage = 60 }],
-						ExposureClassDistribution = [new ExposureClassContribution { ExposureClass = "VM", ContributionPercentage = 100 }]
-					}
-				},
-				RisksOutsideSla = new SlaRiskGroup { NumberOfRisks = 15, PercentageOfTotal = 75 }
+					TopAffectingTags = [new ExposureCardTag { Id = "t2", Name = "Servers" }],
+					CategoryDistribution = [new DataCategoryContribution { DataCategory = "VULNERABILITY", ContributionPercentage = 60 }],
+					ExposureClassDistribution = [new ExposureClassContribution { ExposureClass = "VM", ContributionPercentage = 100 }]
+				}
 			},
-			RiskDistributionInDays = new SlaDaysDistribution { InsideSla = 30, OutsideSla = 90 },
-			ExposureCategoryBreakdown = [new ExposureClassContribution { ExposureClass = "WAS", ContributionPercentage = 40 }],
-			TopAffectingTags = [new ExposureCardTag { Id = "t3", Name = "Web" }]
-		}
+			RisksOutsideSla = new SlaRiskGroup { NumberOfRisks = 15, PercentageOfTotal = 75 }
+		},
+		RiskDistributionInDays = new SlaDaysDistribution { InsideSla = 30, OutsideSla = 90 },
+		ExposureCategoryBreakdown = [new ExposureClassContribution { ExposureClass = "WAS", ContributionPercentage = 40 }],
+		TopAffectingTags = [new ExposureCardTag { Id = "t3", Name = "Web" }]
 	};
 }

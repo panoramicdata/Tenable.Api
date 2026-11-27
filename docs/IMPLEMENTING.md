@@ -51,17 +51,17 @@ Each category agent works only in its own files:
 - `Tenable.Api/<Folder>/Models/` (new files; see the namespace rule below)
 - the client partial for your groups: `Tenable.Api/Tenable<X>Client.<Category>.cs` for ASM, Identity Exposure, Enclave
   and Downloads, or `Tenable.Api/<Folder>/<Folder>Api.<Category>.cs` for a cloud product (new files)
-- your product's read-only allow-list, `Tenable.Api/<Folder>/<Folder>ReadOnlyPosts.cs` (and `TenableAsmClientOptions`'
-  regex for ASM): add one alternative per POST that only reads (a search, a list or count with a filter body, an export
-  request). Agents sharing a product each add their own alternatives; the lead combines them when merging. In the same
-  file, list every **GET that changes something** (sends a test message, generates or replaces a certificate or key,
-  triggers a job) in `SideEffectGets` (`SideEffectGets()` in `TenableAsmClientOptions` for ASM): a read-only client
-  refuses those like writes, and lets every other GET through.
+- your product's entry in `Tenable.Api/ReadOnly/ReadOnlyRouteTable.cs`: in the first list, the path template of every
+  POST that only reads (a search, a list or count with a filter body, an export request); in the second, every **GET
+  that acts or may act** (sends a test message, generates, issues or replaces a certificate or key, triggers a job). A
+  read-only client sends the first and refuses the second like writes. Templates are paths as in docs/endpoints,
+  without the leading slash: `{name}` is any one segment and `{#}` a numeric one (use it where a literal sibling such as
+  `source/add` must not match).
 - `Tenable.Api.Test/<Folder>/` and, if needed, `Tenable.Api.Test/Support/<Folder><Category>TestKit.cs`
 - `Tenable.Api.IntegrationTest/<Folder>/`
 - the rows of your `docs/endpoints` files, and their lines in `docs/pending-categories.txt`
 
-Do **not** edit the core: the clients' main files, the options classes (except the ASM regex), `TenableJson.cs`, the
+Do **not** edit the core: the clients' main files, the options classes, `TenableJson.cs`, the
 exceptions and error mapper, `Handlers/`, `Serialization/`, `Models/` at the root, the shared test `Support/` files or
 `Core/` tests. If you need a core change (a converter, a shared model, a new formatter), stop and ask the lead, saying
 exactly what and why.
@@ -153,7 +153,7 @@ exactly what and why.
 - Every response model has a mapping test asserting **every** modelled field, from the definition's example response
   (anonymise names, emails, IPs with RFC 5737 addresses, and keys). Use `TestClient.ReadAsync<TClient, T>`.
 - Each interface has at least one error test: `TestClient.ShouldFailAsync<TClient>(call, status, body, expectedMessage)`.
-- Each write, and each GET listed in `SideEffectGets`, is asserted refused by a read-only client
+- Each write, and each GET listed as acting in the route table, is asserted refused by a read-only client
   (`ShouldBeRefusedWhenReadOnlyAsync<TClient>(call, method, path)`),
   and each read-only POST you allow-listed is asserted sent (`ReadWhenReadOnlyAsync<TClient, T>`).
 - Shared JSON goes in constants or a `Support/<Folder><Category>TestKit.cs`, repeated assertions in helpers with

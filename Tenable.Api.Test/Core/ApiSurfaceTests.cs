@@ -61,7 +61,9 @@ public partial class ApiSurfaceTests
 	/// which RFC 3986 resolution would read as a scheme.
 	/// </summary>
 	private static bool IsRelative(string path)
-		=> !path.StartsWith('/') && !path.StartsWith('\\') && !path.Split(['/', '?'])[0].Contains(':', StringComparison.Ordinal);
+		=> !path.StartsWith('/') && !path.StartsWith('\\') && !path.Split(FirstSegmentEnd)[0].Contains(':', StringComparison.Ordinal);
+
+	private static readonly char[] FirstSegmentEnd = ['/', '?'];
 
 	[Fact]
 	public void InterfaceMethods_ReturnModels_NotRawResponses()

@@ -1,26 +1,5 @@
 # Categories not yet implemented: one docs/endpoints file name (without .md) per line.
 # Remove a line once every non-deprecated row in that file is filled.
-enclave-exports
-enclave-global-settings
-enclave-images
-enclave-layers
-enclave-license
-enclave-packages
-enclave-queries
-enclave-scanners
-enclave-scans
-enclave-vulnerabilities
-platform-cloud-connectors
-platform-networks
-platform-ot-connectors
-platform-profiles
-platform-recast-rules
-platform-scanner-config
-platform-scanner-groups
-platform-scanner-profiles
-platform-scanner-tasks
-platform-scanners
-platform-tags
 vm-exposure-response-combinations
 vm-exposure-response-initiatives
 vm-remediation-goals

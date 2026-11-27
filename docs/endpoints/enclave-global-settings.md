@@ -4,5 +4,5 @@ Client: `TenableEnclaveClient`. Source: the `enclave-container-security.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `public/consec/api/v1/global-settings/asset-age-out` | | |
-| PATCH | `public/consec/api/v1/global-settings/asset-age-out` | | |
+| GET | `public/consec/api/v1/global-settings/asset-age-out` | `IEnclaveGlobalSettings.GetAssetAgeOutAsync` | `EnclaveGlobalSettingsTests.GetAssetAgeOut_ReadsSettings` |
+| PATCH | `public/consec/api/v1/global-settings/asset-age-out` | `IEnclaveGlobalSettings.UpdateAssetAgeOutAsync` | `EnclaveGlobalSettingsTests.UpdateAssetAgeOut_PatchesSettingsAndRun` |

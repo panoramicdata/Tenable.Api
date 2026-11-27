@@ -52,7 +52,7 @@ public class IdentityExposureSyslogsTests
 		call.ShouldBe(
 			HttpMethod.Post,
 			"/api/syslogs",
-			body: """[{"shouldNotifyOnInitialFullSecurityCheck":true,"ip":"192.0.2.50","port":514,"protocol":"TCP","tls":true,"criticityThreshold":50,"directories":[1],"description":"SIEM","inputType":"deviances","relayId":2,"checkers":[3],"profiles":[1],"attackTypes":[1],"filterExpression":{"OR":[{"cn":"admin"}]},"healthCheckNames":["ldap"]}]""");
+			body: """[{"shouldNotifyOnInitialFullSecurityCheck":true,"ip":"192.0.2.50","port":514,"protocol":"TCP","tls":true,"relayId":2,"filterExpression":{"OR":[{"cn":"admin"}]},"healthCheckNames":["ldap"],"criticityThreshold":50,"directories":[1],"description":"SIEM","inputType":"deviances","checkers":[3],"profiles":[1],"attackTypes":[1]}]""");
 	}
 
 	[Fact]

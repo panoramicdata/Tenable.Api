@@ -1,9 +1,4 @@
-using Tenable.Api.ExposureManagement;
-using Tenable.Api.Mssp;
-using Tenable.Api.PciAsv;
-using Tenable.Api.Platform;
-using Tenable.Api.VulnerabilityManagement;
-using Tenable.Api.WebAppScanning;
+using Tenable.Api.ReadOnly;
 
 namespace Tenable.Api;
 
@@ -33,31 +28,9 @@ public sealed class TenableCloudClientOptions : TenableClientOptions
 	internal override IReadOnlyList<KeyValuePair<string, string>> AuthenticationHeaders()
 		=> [new("X-ApiKeys", $"accessKey={AccessKey};secretKey={SecretKey}")];
 
-	// Every product's list, asked in turn (an array rather than ||, so every list is reached by any path no list holds).
-	private static readonly Func<string, bool>[] ReadOnlyPostLists =
-	[
-		VulnerabilityManagementReadOnlyPosts.IsMatch,
-		PlatformReadOnlyPosts.IsMatch,
-		WebAppScanningReadOnlyPosts.IsMatch,
-		MsspReadOnlyPosts.IsMatch,
-		ExposureManagementReadOnlyPosts.IsMatch,
-		PciAsvReadOnlyPosts.IsMatch
-	];
+	internal override bool IsReadOnlyPost(string relativePath) => ReadOnlyRouteTable.Cloud.Any(routes => routes.IsReadOnlyPost(relativePath));
 
-	internal override bool IsReadOnlyPost(string relativePath) => Array.Exists(ReadOnlyPostLists, isMatch => isMatch(relativePath));
-
-	// Every product's GETs that change something, asked in turn as the read-only POSTs are.
-	private static readonly Func<string, bool>[] SideEffectGetLists =
-	[
-		VulnerabilityManagementReadOnlyPosts.IsSideEffectGet,
-		PlatformReadOnlyPosts.IsSideEffectGet,
-		WebAppScanningReadOnlyPosts.IsSideEffectGet,
-		MsspReadOnlyPosts.IsSideEffectGet,
-		ExposureManagementReadOnlyPosts.IsSideEffectGet,
-		PciAsvReadOnlyPosts.IsSideEffectGet
-	];
-
-	internal override bool IsSideEffectGet(string relativePath) => Array.Exists(SideEffectGetLists, isMatch => isMatch(relativePath));
+	internal override bool IsSideEffectGet(string relativePath) => ReadOnlyRouteTable.Cloud.Any(routes => routes.IsSideEffectGet(relativePath));
 
 	private protected override void ValidateCredentials()
 	{

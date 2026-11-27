@@ -4,10 +4,10 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `sensors/profiles/{sensor_type}` | | |
-| POST | `sensors/profiles/{sensor_type}` | | |
-| GET | `sensors/profiles/{sensor_type}/{profile_uuid}` | | |
-| PUT | `sensors/profiles/{sensor_type}/{profile_uuid}` | | |
-| DELETE | `sensors/profiles/{sensor_type}/{profile_uuid}` | | |
-| POST | `sensors/profiles/{sensor_type}/{profile_uuid}/clone` | | |
-| GET | `sensors/profiles/feed_versions` | | |
+| GET | `sensors/profiles/{sensor_type}` | `IPlatformSensorProfiles.ListAsync` | `PlatformSensorProfilesTests.List_ReadsProfiles` |
+| POST | `sensors/profiles/{sensor_type}` | `IPlatformSensorProfiles.CreateAsync` | `PlatformSensorProfilesTests.Create_PostsProfile` |
+| GET | `sensors/profiles/{sensor_type}/{profile_uuid}` | `IPlatformSensorProfiles.GetAsync` | `PlatformSensorProfilesTests.Get_ReadsProfile` |
+| PUT | `sensors/profiles/{sensor_type}/{profile_uuid}` | `IPlatformSensorProfiles.UpdateAsync` | `PlatformSensorProfilesTests.Update_PutsProfile` |
+| DELETE | `sensors/profiles/{sensor_type}/{profile_uuid}` | `IPlatformSensorProfiles.DeleteAsync` | `PlatformSensorProfilesTests.Delete_ReadsTask` |
+| POST | `sensors/profiles/{sensor_type}/{profile_uuid}/clone` | `IPlatformSensorProfiles.CloneAsync` | `PlatformSensorProfilesTests.Clone_PostsNameAndDescription` |
+| GET | `sensors/profiles/feed_versions` | `IPlatformSensorProfiles.ListFeedVersionsAsync` | `PlatformSensorProfilesTests.ListFeedVersions_ReadsPluginSets` |
