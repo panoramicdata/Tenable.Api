@@ -1,5 +1,3 @@
 # Categories not yet implemented: one docs/endpoints file name (without .md) per line.
 # Remove a line once every non-deprecated row in that file is filled.
-vm-exposure-response-combinations
-vm-exposure-response-initiatives
 vm-shared-collections

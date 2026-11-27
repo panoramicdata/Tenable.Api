@@ -4,10 +4,10 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/v3/initiatives/{initiative_id}/filter` | | |
-| POST | `api/v3/initiatives/{initiative_id}/share/{user_id}` | | |
-| GET | `exposure-response/initiatives` | | |
-| POST | `exposure-response/initiatives` | | |
-| GET | `exposure-response/initiatives/{initiative_id}` | | |
-| PUT | `exposure-response/initiatives/{initiative_id}` | | |
-| DELETE | `exposure-response/initiatives/{initiative_id}` | | |
+| GET | `api/v3/initiatives/{initiative_id}/filter` | `IVmExposureResponseInitiatives.GetFilterAsync` | `VmExposureResponseInitiativesTests.GetFilter_GetsFilterAndMapsEveryField` |
+| POST | `api/v3/initiatives/{initiative_id}/share/{user_id}` | `IVmExposureResponseInitiatives.ShareAsync` | `VmExposureResponseInitiativesTests.Share_PostsCombinationsAndReadsId` |
+| GET | `exposure-response/initiatives` | `IVmExposureResponseInitiatives.ListAsync` | `VmExposureResponseInitiativesTests.List_GetsInitiativesAndMapsEveryField` |
+| POST | `exposure-response/initiatives` | `IVmExposureResponseInitiatives.CreateAsync` | `VmExposureResponseInitiativesTests.Create_PostsInitiativeAndReadsId` |
+| GET | `exposure-response/initiatives/{initiative_id}` | `IVmExposureResponseInitiatives.GetAsync` | `VmExposureResponseInitiativesTests.Get_GetsInitiativeAndMapsEveryField` |
+| PUT | `exposure-response/initiatives/{initiative_id}` | `IVmExposureResponseInitiatives.UpdateAsync` | `VmExposureResponseInitiativesTests.Update_PutsInitiative` |
+| DELETE | `exposure-response/initiatives/{initiative_id}` | `IVmExposureResponseInitiatives.DeleteAsync` | `VmExposureResponseInitiativesTests.Delete_DeletesInitiative` |
