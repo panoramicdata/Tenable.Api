@@ -4,4 +4,4 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `file/upload` | | |
+| POST | `file/upload` | `IVmFiles.UploadAsync` | `VmFilesTests.Upload_PostsMultipartFileAndReadsName` |

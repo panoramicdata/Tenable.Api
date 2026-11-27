@@ -4,6 +4,6 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `reports/export` | | |
-| GET | `reports/export/{report_uuid}/download` | | |
-| GET | `reports/export/{report_uuid}/status` | | |
+| POST | `reports/export` | `IVmReports.ExportAsync` | `VmReportsTests.Export_PostsTemplateAndFiltersAndIsAllowedWhenReadOnly` |
+| GET | `reports/export/{report_uuid}/download` | `IVmReports.DownloadAsync` | `VmReportsTests.Download_GetsPdf` |
+| GET | `reports/export/{report_uuid}/status` | `IVmReports.GetStatusAsync` | `VmReportsTests.GetStatus_GetsStatusAndReadsState` |

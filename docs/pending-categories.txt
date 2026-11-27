@@ -116,14 +116,12 @@ vm-exports-compliance-data
 vm-exports-vulnerabilities
 vm-exposure-response-combinations
 vm-exposure-response-initiatives
-vm-file
 vm-filters
 vm-plugins
 vm-policies
 vm-remediation-goals
 vm-remediation-projects
 vm-remediation-scans
-vm-reports
 vm-scan-control
 vm-scan-exports
 vm-scan-history
