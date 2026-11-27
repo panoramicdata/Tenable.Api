@@ -74,7 +74,12 @@ public abstract class TenableClientBase : IDisposable
 		return options;
 	}
 
-	private static Uri CreateBaseAddress(string baseUrl) => new(baseUrl.EndsWith('/') ? baseUrl : baseUrl + "/");
+	// Trimmed as validation parsed it: appending the slash to untrimmed text would put a %20 segment in every path.
+	private static Uri CreateBaseAddress(string baseUrl)
+	{
+		var trimmed = baseUrl.Trim();
+		return new(trimmed.EndsWith('/') ? trimmed : trimmed + "/");
+	}
 
 	private static HttpMessageHandler CreatePipeline(TenableClientOptions options, Uri baseAddress, HttpMessageHandler innerHandler)
 	{
