@@ -4,5 +4,5 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `permissions/{object_type}/{object_id}` | | |
-| PUT | `permissions/{object_type}/{object_id}` | | |
+| GET | `permissions/{object_type}/{object_id}` | `IPlatformObjectPermissions.GetAsync` | `PlatformObjectPermissionsTests.Get_GetsByWireTypeAndReadsAcl` |
+| PUT | `permissions/{object_type}/{object_id}` | `IPlatformObjectPermissions.UpdateAsync` | `PlatformObjectPermissionsTests.Update_PutsAcl` |
