@@ -86,6 +86,14 @@ public class ErrorMapperTests
 	}
 
 	[Fact]
+	public async Task LongJsonMessage_IsTruncated()
+	{
+		var exception = await MapAsync($$"""{"message":"{{new string('y', 600)}}"}""");
+
+		exception.Message.Should().Be(new string('y', TenableErrorMapper.MaxTextLength) + "...");
+	}
+
+	[Fact]
 	public async Task RetryAfter_IsCarried()
 	{
 		var exception = await MapAsync(HttpStatusCode.TooManyRequests, new StringContent(""), configure: r => r.Headers.RetryAfter = new RetryConditionHeaderValue(TimeSpan.FromSeconds(60)));

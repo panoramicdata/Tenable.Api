@@ -39,11 +39,14 @@ internal static class TenableErrorMapper
 
 		if (trimmed.StartsWith('{') || trimmed.StartsWith('['))
 		{
-			return ParseJson(trimmed);
+			return ParseJson(trimmed) is { } message ? Truncate(message) : null;
 		}
 
-		return trimmed.Length > MaxTextLength ? trimmed[..MaxTextLength] + "..." : trimmed;
+		return Truncate(trimmed);
 	}
+
+	// A JSON message is capped as plain text is: some APIs put a stack trace or the whole request in it.
+	private static string Truncate(string text) => text.Length > MaxTextLength ? text[..MaxTextLength] + "..." : text;
 
 	private static string? ParseJson(string body)
 	{
