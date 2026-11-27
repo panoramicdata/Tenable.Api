@@ -54,34 +54,33 @@ internal static class IdentityExposureTestKit
 
 	private static void CollectMissing(Type type, JsonNode? node, string path, List<string> missing)
 	{
-		type = Nullable.GetUnderlyingType(type) ?? type;
-		if (node is JsonArray array)
+		switch (node)
 		{
-			if (ListElementType(type) is { } element)
-			{
+			case JsonArray array when ListElementType(type) is { } element:
 				foreach (var item in array)
 				{
 					CollectMissing(element, item, path + "[]", missing);
 				}
-			}
 
-			return;
+				break;
+			case JsonObject json when type.Namespace == ModelsNamespace && type.IsClass:
+				CollectMissingProperties(type, json, path, missing);
+				break;
 		}
+	}
 
-		if (node is JsonObject json && type.Namespace == ModelsNamespace && type.IsClass)
+	private static void CollectMissingProperties(Type type, JsonObject json, string path, List<string> missing)
+	{
+		foreach (var property in type.GetProperties())
 		{
-			foreach (var property in type.GetProperties())
+			var name = property.GetCustomAttribute<JsonPropertyNameAttribute>()!.Name;
+			if (json[name] is { } child)
 			{
-				var name = property.GetCustomAttribute<JsonPropertyNameAttribute>()!.Name;
-				var childPath = path + "." + name;
-				if (json[name] is { } child)
-				{
-					CollectMissing(property.PropertyType, child, childPath, missing);
-				}
-				else
-				{
-					missing.Add(childPath);
-				}
+				CollectMissing(property.PropertyType, child, path + "." + name, missing);
+			}
+			else
+			{
+				missing.Add(path + "." + name);
 			}
 		}
 	}

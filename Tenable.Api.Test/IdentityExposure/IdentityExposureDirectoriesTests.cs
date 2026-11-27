@@ -49,7 +49,7 @@ public class IdentityExposureDirectoriesTests
 		call.ShouldBe(
 			HttpMethod.Post,
 			"/api/directories",
-			body: """[{"infrastructureId":1,"name":"AMER","ip":"192.0.2.10","type":"ADDS","ldapPort":389,"globalCatalogPort":3268,"smbPort":445,"dns":"amer.example.com","sensitiveDataCollectionIsEnabled":true,"relayId":2}]""");
+			body: """[{"infrastructureId":1,"name":"AMER","ip":"192.0.2.10","dns":"amer.example.com","relayId":2,"type":"ADDS","ldapPort":389,"globalCatalogPort":3268,"smbPort":445,"sensitiveDataCollectionIsEnabled":true}]""");
 	}
 
 	[Fact]
@@ -84,7 +84,7 @@ public class IdentityExposureDirectoriesTests
 		call.ShouldBe(
 			HttpMethod.Patch,
 			"/api/infrastructures/1/directories/3",
-			body: """{"name":"AMER-2","ip":"192.0.2.11","type":"ADDS","ldapPort":636,"globalCatalogPort":3269,"smbPort":445,"dns":"amer2.example.com","sensitiveDataCollectionIsEnabled":false,"relayId":3}""");
+			body: """{"name":"AMER-2","ip":"192.0.2.11","dns":"amer2.example.com","relayId":3,"type":"ADDS","ldapPort":636,"globalCatalogPort":3269,"smbPort":445,"sensitiveDataCollectionIsEnabled":false}""");
 	}
 
 	[Fact]

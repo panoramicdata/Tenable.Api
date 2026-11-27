@@ -3,12 +3,8 @@ using System.Text.Json.Serialization;
 namespace Tenable.Api.IdentityExposure.Models;
 
 /// <summary>A directory: an Active Directory domain that Identity Exposure monitors.</summary>
-public sealed class AdDirectory
+public sealed class AdDirectory : DirectoryConnection
 {
-	/// <summary>The ID of the directory (<c>id</c>).</summary>
-	[JsonPropertyName("id")]
-	public int Id { get; init; }
-
 	/// <summary>The name of the directory (domain) (<c>name</c>).</summary>
 	[JsonPropertyName("name")]
 	public string? Name { get; init; }
@@ -17,25 +13,13 @@ public sealed class AdDirectory
 	[JsonPropertyName("ip")]
 	public string? Ip { get; init; }
 
-	/// <summary>The type of directory (<c>type</c>).</summary>
-	[JsonPropertyName("type")]
-	public string? Type { get; init; }
-
-	/// <summary>The LDAP port of the primary domain controller (<c>ldapPort</c>).</summary>
-	[JsonPropertyName("ldapPort")]
-	public int? LdapPort { get; init; }
-
-	/// <summary>The global catalog port of the primary domain controller (<c>globalCatalogPort</c>).</summary>
-	[JsonPropertyName("globalCatalogPort")]
-	public int? GlobalCatalogPort { get; init; }
-
-	/// <summary>The SMB port of the primary domain controller (<c>smbPort</c>).</summary>
-	[JsonPropertyName("smbPort")]
-	public int? SmbPort { get; init; }
-
 	/// <summary>The fully qualified domain name (FQDN) of the domain (<c>dns</c>).</summary>
 	[JsonPropertyName("dns")]
 	public string? Dns { get; init; }
+
+	/// <summary>The ID of the directory (<c>id</c>).</summary>
+	[JsonPropertyName("id")]
+	public int Id { get; init; }
 
 	/// <summary>The ID of the infrastructure (forest) that the directory belongs to (<c>infrastructureId</c>).</summary>
 	[JsonPropertyName("infrastructureId")]
@@ -72,10 +56,6 @@ public sealed class AdDirectory
 	/// <summary>The configuration status of the domain's honey account (<c>honeyAccountConfigurationStatus</c>).</summary>
 	[JsonPropertyName("honeyAccountConfigurationStatus")]
 	public string? HoneyAccountConfigurationStatus { get; init; }
-
-	/// <summary>Whether privileged data is collected from the domain for advanced security analysis (<c>sensitiveDataCollectionIsEnabled</c>).</summary>
-	[JsonPropertyName("sensitiveDataCollectionIsEnabled")]
-	public bool? SensitiveDataCollectionIsEnabled { get; init; }
 
 	/// <summary>The connectivity status of the privileged data collection (<c>sensitiveDataCollectionStatus</c>).</summary>
 	[JsonPropertyName("sensitiveDataCollectionStatus")]
