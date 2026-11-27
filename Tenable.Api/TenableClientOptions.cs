@@ -141,12 +141,20 @@ public abstract class TenableClientOptions
 		}
 	}
 
-	/// <summary>Throws naming <paramref name="name"/> when <paramref name="value"/> is empty.</summary>
+	/// <summary>
+	/// Throws naming <paramref name="name"/> when <paramref name="value"/>, a credential sent in a header, is empty or holds
+	/// a control character (a line break pasted with a key would otherwise hang or corrupt every request).
+	/// </summary>
 	private protected static void Require(string? value, string name)
 	{
 		if (string.IsNullOrWhiteSpace(value))
 		{
 			throw new ArgumentException($"{name} is required.", name);
+		}
+
+		if (value.Any(char.IsControl))
+		{
+			throw new ArgumentException($"{name} must not contain line breaks or other control characters.", name);
 		}
 	}
 }

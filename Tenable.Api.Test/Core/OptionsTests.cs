@@ -60,7 +60,12 @@ public class OptionsTests
 		{ "ApiKey", new TenableEnclaveClientOptions { BaseUrl = "https://enclave.test" } },
 		{ "BearerToken", new TenableDownloadsClientOptions() },
 		{ "BaseUrl", new TenableIdentityExposureClientOptions { ApiKey = "k" } },
-		{ "BaseUrl", new TenableEnclaveClientOptions { ApiKey = "k", BaseUrl = " " } }
+		{ "BaseUrl", new TenableEnclaveClientOptions { ApiKey = "k", BaseUrl = " " } },
+		// A line break or other control character cannot travel in a header (a CR LF hung the request until the timeout).
+		{ "ApiKey", new TenableAsmClientOptions { ApiKey = "key\r\nX-Injected: yes" } },
+		{ "SecretKey", new TenableCloudClientOptions { AccessKey = "a", SecretKey = "s\n" } },
+		{ "AccessKey", new TenableCloudClientOptions { AccessKey = "a\u0000", SecretKey = "s" } },
+		{ "BearerToken", new TenableDownloadsClientOptions { BearerToken = "t\tu" } }
 	};
 
 	[Theory]
