@@ -77,8 +77,6 @@ mssp-license
 mssp-logos
 mssp-partners
 mssp-resource-links
-pci-attestations
-pci-scans
 platform-access-control-api
 platform-access-control-groups
 platform-access-control-permissions
