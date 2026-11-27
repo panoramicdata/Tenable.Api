@@ -11,6 +11,7 @@ public interface IAsmLogs
 	/// <param name="filters">The filters; empty for every action.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>One page of log items.</returns>
+	/// <remarks>The definition gives this body as a bare schema reference (<c>Filters</c>) with no content type; it is sent as a JSON array of filters.</remarks>
 	[Post("user-action-logs")]
 	Task<UserActionLogList> ListAsync([Query] UserActionLogOptions? options, [Body] IReadOnlyList<AsmFilter> filters, CancellationToken cancellationToken);
 }

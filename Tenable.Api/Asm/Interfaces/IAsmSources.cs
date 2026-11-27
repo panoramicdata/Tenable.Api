@@ -25,6 +25,7 @@ public interface IAsmSources
 	/// <param name="filters">The filters; empty for every asset of the source.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>The source and one page of its assets.</returns>
+	/// <remarks>The definition gives this body as a bare schema reference (<c>Filters</c>) with no content type; it is sent as a JSON array of filters.</remarks>
 	[Post("source/{id}")]
 	Task<SourceAssetPage> GetAsync(int id, [AliasAs("limit")] int limit, [Query] AssetPageOptions? options, [Body] IReadOnlyList<AsmFilter> filters, CancellationToken cancellationToken);
 

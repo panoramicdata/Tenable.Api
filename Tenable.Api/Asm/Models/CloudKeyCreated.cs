@@ -7,7 +7,7 @@ public sealed class CloudKeyCreated
 {
 	/// <summary>The new key ID (<c>id</c>).</summary>
 	[JsonPropertyName("id")]
-	public long Id { get; init; }
+	public int Id { get; init; }
 
 	/// <summary>For an AWS access key, the ARN of its user (<c>aws_user_arn</c>).</summary>
 	[JsonPropertyName("aws_user_arn")]

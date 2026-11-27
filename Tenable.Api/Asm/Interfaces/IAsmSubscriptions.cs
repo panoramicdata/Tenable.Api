@@ -73,6 +73,7 @@ public interface IAsmSubscriptions
 	/// <param name="request">The subscription IDs.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>How many rows were deleted, or <see langword="null"/> when Tenable answers 204 because none were.</returns>
+	/// <remarks>The definition offers JSON, form and octet-stream bodies; this sends JSON.</remarks>
 	[Post("smartfolders/bulkdelete")]
 	Task<RowsResult?> DeleteManyAsync([Body] SubscriptionIdsRequest request, CancellationToken cancellationToken);
 }

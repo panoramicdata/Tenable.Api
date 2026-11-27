@@ -34,6 +34,7 @@ public interface IAsmInventories
 	/// <param name="filters">The filters; empty for every asset.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>One page of assets, with counts.</returns>
+	/// <remarks>The definition gives this body as a bare schema reference (<c>Filters</c>) with no content type; it is sent as a JSON array of filters.</remarks>
 	[Post("inventory")]
 	Task<InventoryAssetPage> ListAssetsAsync([AliasAs("limit")] int limit, [Query] AssetPageOptions? options, [Body] IReadOnlyList<AsmFilter> filters, CancellationToken cancellationToken);
 

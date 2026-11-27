@@ -41,6 +41,7 @@ public interface IAsmAssets
 	/// <param name="filters">The filters; empty for every archived asset.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>One page of archived assets.</returns>
+	/// <remarks>The definition gives this body as a bare schema reference (<c>Filters</c>) with no content type; it is sent as a JSON array of filters.</remarks>
 	[Post("hiddenassets")]
 	Task<ArchivedAssetPage> ListArchivedAsync([AliasAs("limit")] int limit, [Query] AssetPageOptions? options, [Body] IReadOnlyList<AsmFilter> filters, CancellationToken cancellationToken);
 

@@ -14,6 +14,7 @@ public interface IAsmDashboard
 	/// <param name="filters">The filters; empty for every asset.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>The counts and the aggregations.</returns>
+	/// <remarks>The definition gives this body as a bare schema reference (<c>Filters</c>) with no content type; it is sent as a JSON array of filters.</remarks>
 	[Post("dashboard")]
 	Task<Dashboard> GetAsync([AliasAs("columns")] string columns, [AliasAs("hideNoneField")] bool? hideNoneField, [Body] IReadOnlyList<AsmFilter> filters, CancellationToken cancellationToken);
 }
