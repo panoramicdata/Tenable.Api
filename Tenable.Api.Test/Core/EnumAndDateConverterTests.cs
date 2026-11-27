@@ -151,4 +151,46 @@ public class EnumAndDateConverterTests
 	public void Options_ReadDatesInModels()
 		=> JsonSerializer.Deserialize<Dated>("""{"created_ts":"2026-01-02T03:04:05"}""", TenableJson.Options)!.CreatedTs
 			.Should().Be(new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero));
+
+	private sealed record Both(
+		[property: JsonPropertyName("required")] DateTimeOffset Required,
+		[property: JsonPropertyName("optional")] DateTimeOffset? Optional);
+
+	[Fact]
+	public void NonNullableDates_AreWrittenAsUtcZ_LikeNullableOnes()
+	{
+		var moment = new DateTimeOffset(2026, 1, 2, 4, 4, 5, TimeSpan.FromHours(1));
+
+		JsonSerializer.Serialize(new Both(moment, moment), TenableJson.Options)
+			.Should().Be("""{"required":"2026-01-02T03:04:05Z","optional":"2026-01-02T03:04:05Z"}""");
+	}
+
+	[Theory]
+	[InlineData("\"2026-01-02T03:04:05\"")]
+	[InlineData("\"2026-01-02T04:04:05+01:00\"")]
+	[InlineData("1767323045")]
+	[InlineData("\"1767323045\"")]
+	public void NonNullableDates_AreReadLikeNullableOnes(string json)
+	{
+		var both = JsonSerializer.Deserialize<Both>($$"""{"required":{{json}},"optional":{{json}}}""", TenableJson.Options)!;
+
+		both.Required.Should().Be(new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero));
+		both.Required.Offset.Should().Be(TimeSpan.Zero);
+		both.Optional.Should().Be(both.Required);
+	}
+
+	[Theory]
+	[InlineData("null")]
+	[InlineData("\"\"")]
+	[InlineData("0")]
+	public void NonNullableDates_NullEmptyOrZero_AreTheDefault(string json)
+		=> JsonSerializer.Deserialize<Both>($$"""{"required":{{json}}}""", TenableJson.Options)!.Required.Should().Be(default);
+
+	[Fact]
+	public void NonNullableDates_Unreadable_Throw()
+	{
+		var act = () => JsonSerializer.Deserialize<Both>("""{"required":"soon"}""", TenableJson.Options);
+
+		act.Should().Throw<JsonException>().WithMessage("Cannot read a date from \"soon\".");
+	}
 }
