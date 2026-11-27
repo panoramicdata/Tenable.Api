@@ -28,7 +28,8 @@ public abstract class TenableClientOptions
 	/// <summary>
 	/// When <see langword="true"/>, the client refuses (with <see cref="TenableReadOnlyException"/>, before anything is sent)
 	/// every request that could change Tenable: any method other than GET and HEAD, except the client's documented
-	/// read-only POSTs (searches, list queries with a filter body, and exports that only read).
+	/// read-only POSTs (searches, list queries with a filter body, and exports that only read), and the few GETs that act
+	/// (such as Identity Exposure's test messages and SAML certificate generation).
 	/// </summary>
 	public bool IsReadOnly { get; set; }
 
@@ -87,6 +88,12 @@ public abstract class TenableClientOptions
 	/// read-only client may send it.
 	/// </summary>
 	internal abstract bool IsReadOnlyPost(string relativePath);
+
+	/// <summary>
+	/// Whether a GET (or HEAD) to <paramref name="relativePath"/> (relative to the base URL, no leading or trailing slash)
+	/// changes something, such as sending a test message, so a read-only client refuses it.
+	/// </summary>
+	internal abstract bool IsSideEffectGet(string relativePath);
 
 	/// <summary>Throws when the credentials are missing or incomplete.</summary>
 	private protected abstract void ValidateCredentials();

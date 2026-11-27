@@ -53,7 +53,10 @@ Each category agent works only in its own files:
   and Downloads, or `Tenable.Api/<Folder>/<Folder>Api.<Category>.cs` for a cloud product (new files)
 - your product's read-only allow-list, `Tenable.Api/<Folder>/<Folder>ReadOnlyPosts.cs` (and `TenableAsmClientOptions`'
   regex for ASM): add one alternative per POST that only reads (a search, a list or count with a filter body, an export
-  request). Agents sharing a product each add their own alternatives; the lead combines them when merging.
+  request). Agents sharing a product each add their own alternatives; the lead combines them when merging. In the same
+  file, list every **GET that changes something** (sends a test message, generates or replaces a certificate or key,
+  triggers a job) in `SideEffectGets` (`SideEffectGets()` in `TenableAsmClientOptions` for ASM): a read-only client
+  refuses those like writes, and lets every other GET through.
 - `Tenable.Api.Test/<Folder>/` and, if needed, `Tenable.Api.Test/Support/<Folder><Category>TestKit.cs`
 - `Tenable.Api.IntegrationTest/<Folder>/`
 - the rows of your `docs/endpoints` files, and their lines in `docs/pending-categories.txt`
@@ -150,7 +153,8 @@ exactly what and why.
 - Every response model has a mapping test asserting **every** modelled field, from the definition's example response
   (anonymise names, emails, IPs with RFC 5737 addresses, and keys). Use `TestClient.ReadAsync<TClient, T>`.
 - Each interface has at least one error test: `TestClient.ShouldFailAsync<TClient>(call, status, body, expectedMessage)`.
-- Each write is asserted refused by a read-only client (`ShouldBeRefusedWhenReadOnlyAsync<TClient>(call, method, path)`),
+- Each write, and each GET listed in `SideEffectGets`, is asserted refused by a read-only client
+  (`ShouldBeRefusedWhenReadOnlyAsync<TClient>(call, method, path)`),
   and each read-only POST you allow-listed is asserted sent (`ReadWhenReadOnlyAsync<TClient, T>`).
 - Shared JSON goes in constants or a `Support/<Folder><Category>TestKit.cs`, repeated assertions in helpers with
   group-specific names (never an extension named `ShouldBe`), so Codacy finds no duplication. No skipped tests

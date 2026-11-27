@@ -15,4 +15,6 @@ public sealed class TenableEnclaveClientOptions : TenableApiKeyClientOptions
 	private protected override string ApiKeyHeader => "x-apikey";
 
 	internal override bool IsReadOnlyPost(string relativePath) => EnclaveReadOnlyPosts.IsMatch(relativePath);
+
+	internal override bool IsSideEffectGet(string relativePath) => EnclaveReadOnlyPosts.IsSideEffectGet(relativePath);
 }

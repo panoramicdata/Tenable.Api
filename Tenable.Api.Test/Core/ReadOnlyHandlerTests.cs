@@ -10,7 +10,10 @@ public class ReadOnlyHandlerTests
 	/// <summary>The read-only POSTs of these tests: one literal path and one with a placeholder.</summary>
 	private static bool IsReadOnlyPost(string relativePath) => relativePath is "tags/search" || relativePath.StartsWith("source/", StringComparison.Ordinal);
 
-	private static HandlerHarness Harness() => new(new ReadOnlyHandler(new Uri(Base), IsReadOnlyPost));
+	/// <summary>The GET of these tests that changes something.</summary>
+	private static bool IsSideEffectGet(string relativePath) => relativePath is "keys/regenerate";
+
+	private static HandlerHarness Harness() => new(new ReadOnlyHandler(new Uri(Base), IsReadOnlyPost, IsSideEffectGet));
 
 	private static async Task<HttpResponseMessage> SendAsync(HttpMethod method, string path)
 	{
@@ -27,6 +30,8 @@ public class ReadOnlyHandlerTests
 	[InlineData("POST", "tags/search/")]
 	[InlineData("POST", "tags/search?limit=0")]
 	[InlineData("POST", "source/a%2Fb")]
+	[InlineData("GET", "keys")]
+	[InlineData("GET", "keys/regenerate/x")]
 	public async Task Allows_ReadOnlyOperations(string method, string path)
 	{
 		using var response = await SendAsync(new HttpMethod(method), path);
@@ -45,6 +50,9 @@ public class ReadOnlyHandlerTests
 	[InlineData("POST", "tags/search/x")]
 	[InlineData("POST", "tags/search/../../tag/create")]
 	[InlineData("POST", "tags%2Fsearch")]
+	[InlineData("GET", "keys/regenerate")]
+	[InlineData("GET", "keys/regenerate/")]
+	[InlineData("HEAD", "keys/regenerate")]
 	public async Task Refuses_EverythingElse_WithoutTheQuery(string method, string path)
 	{
 		var act = () => SendAsync(new HttpMethod(method), path + "?secret=1");
@@ -156,7 +164,20 @@ public class ReadOnlyHandlerTests
 	[InlineData("scans/5/launch")]
 	[InlineData("")]
 	public void CloudOptions_AskEveryProduct_AndAllowNothingUnlisted(string path)
-		=> new TenableCloudClientOptions().IsReadOnlyPost(path).Should().BeFalse();
+	{
+		new TenableCloudClientOptions().IsReadOnlyPost(path).Should().BeFalse();
+		new TenableCloudClientOptions().IsSideEffectGet(path).Should().BeFalse();
+	}
+
+	[Fact]
+	public void SideEffectGets_AreListedPerClient()
+	{
+		new TenableIdentityExposureClientOptions().IsSideEffectGet("api/syslogs/test-message/3").Should().BeTrue();
+		new TenableIdentityExposureClientOptions().IsSideEffectGet("api/syslogs/3").Should().BeFalse();
+		new TenableAsmClientOptions().IsSideEffectGet("assets").Should().BeFalse();
+		new TenableEnclaveClientOptions().IsSideEffectGet("scans").Should().BeFalse();
+		new TenableDownloadsClientOptions().IsSideEffectGet("pages").Should().BeFalse();
+	}
 
 	[Fact]
 	public void OtherOptions_AllowOnlyTheirLists()

@@ -87,7 +87,7 @@ public abstract class TenableClientBase : IDisposable
 		handler = new AuthenticationHandler(options.AuthenticationHeaders()) { InnerHandler = handler };
 		if (options.IsReadOnly)
 		{
-			handler = new ReadOnlyHandler(baseAddress, options.IsReadOnlyPost) { InnerHandler = handler };
+			handler = new ReadOnlyHandler(baseAddress, options.IsReadOnlyPost, options.IsSideEffectGet) { InnerHandler = handler };
 		}
 
 		return handler;

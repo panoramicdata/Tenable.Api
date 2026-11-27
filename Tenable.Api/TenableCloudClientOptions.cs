@@ -46,6 +46,19 @@ public sealed class TenableCloudClientOptions : TenableClientOptions
 
 	internal override bool IsReadOnlyPost(string relativePath) => Array.Exists(ReadOnlyPostLists, isMatch => isMatch(relativePath));
 
+	// Every product's GETs that change something, asked in turn as the read-only POSTs are.
+	private static readonly Func<string, bool>[] SideEffectGetLists =
+	[
+		VulnerabilityManagementReadOnlyPosts.IsSideEffectGet,
+		PlatformReadOnlyPosts.IsSideEffectGet,
+		WebAppScanningReadOnlyPosts.IsSideEffectGet,
+		MsspReadOnlyPosts.IsSideEffectGet,
+		ExposureManagementReadOnlyPosts.IsSideEffectGet,
+		PciAsvReadOnlyPosts.IsSideEffectGet
+	];
+
+	internal override bool IsSideEffectGet(string relativePath) => Array.Exists(SideEffectGetLists, isMatch => isMatch(relativePath));
+
 	private protected override void ValidateCredentials()
 	{
 		Require(AccessKey, nameof(AccessKey));

@@ -15,4 +15,6 @@ public sealed class TenableIdentityExposureClientOptions : TenableApiKeyClientOp
 	private protected override string ApiKeyHeader => "x-api-key";
 
 	internal override bool IsReadOnlyPost(string relativePath) => IdentityExposureReadOnlyPosts.IsMatch(relativePath);
+
+	internal override bool IsSideEffectGet(string relativePath) => IdentityExposureReadOnlyPosts.IsSideEffectGet(relativePath);
 }

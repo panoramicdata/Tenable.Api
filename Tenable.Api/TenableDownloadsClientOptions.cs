@@ -24,5 +24,8 @@ public sealed class TenableDownloadsClientOptions : TenableClientOptions
 	/// <summary>The Downloads API has no POSTs.</summary>
 	internal override bool IsReadOnlyPost(string relativePath) => false;
 
+	/// <summary>The Downloads API's GETs only read.</summary>
+	internal override bool IsSideEffectGet(string relativePath) => false;
+
 	private protected override void ValidateCredentials() => Require(BearerToken, nameof(BearerToken));
 }

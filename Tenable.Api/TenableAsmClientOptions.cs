@@ -29,7 +29,14 @@ public sealed partial class TenableAsmClientOptions : TenableClientOptions
 	/// </summary>
 	internal override bool IsReadOnlyPost(string relativePath) => ReadOnlyPosts().IsMatch(relativePath);
 
+	/// <summary>The ASM GETs that change something, which a read-only client refuses.</summary>
+	internal override bool IsSideEffectGet(string relativePath) => SideEffectGets().IsMatch(relativePath);
+
 	private protected override void ValidateCredentials() => Require(ApiKey, nameof(ApiKey));
+
+	// One alternative per GET that changes something (sends a message, regenerates a key...); placeholders as [^/]+.
+	[GeneratedRegex(@"^(?!)$", RegexOptions.CultureInvariant)]
+	private static partial Regex SideEffectGets();
 
 	[GeneratedRegex(@"^(assets|assets/export/(csv|json|xlsx)|dashboard|export/download|hiddenassets|inventory|source/[0-9]+|sources/export/(csv|xlsx)|suggestions/(count|list)|tags/search|txt-records/search|user-action-logs)$", RegexOptions.CultureInvariant)]
 	private static partial Regex ReadOnlyPosts();
