@@ -1,4 +1,5 @@
 using System.Net;
+using Tenable.Api.VulnerabilityManagement.Models;
 using Tenable.Api.WebAppScanning.Models;
 using static Tenable.Api.Test.Support.RecordedCallAssertions;
 
@@ -56,9 +57,9 @@ public class WasExportsTests
 				Owasp2017 = ["A3"],
 				Owasp2021 = ["A4"],
 				OwaspApi2019 = ["API1"],
-				Cvss4BaseScore = new WasScoreRange { Eq = [9.5], Neq = [1.5] },
-				EpssScore = new WasScoreRange { Gt = 0.5, Lt = 0.9 },
-				VprScore = new WasScoreRange { Gte = 7, Lte = 10 }
+				Cvss4BaseScore = new VulnerabilityExportScoreFilter { Eq = [9.5], Neq = [1.5] },
+				EpssScore = new VulnerabilityExportScoreFilter { Gt = 0.5, Lt = 0.9 },
+				VprScore = new VulnerabilityExportScoreFilter { Gte = 7, Lte = 10 }
 			}
 		};
 		var call = await TestClient.CaptureAsync<TenableCloudClient>((c, ct) => c.WebAppScanning.Exports.ExportFindingsAsync(request, ct), "{}");

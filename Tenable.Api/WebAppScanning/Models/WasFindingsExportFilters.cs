@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Tenable.Api.VulnerabilityManagement.Models;
 
 namespace Tenable.Api.WebAppScanning.Models;
 
@@ -78,13 +79,13 @@ public sealed class WasFindingsExportFilters
 
 	/// <summary>Only these CVSSv4 base scores (<c>cvss4_base_score</c>).</summary>
 	[JsonPropertyName("cvss4_base_score")]
-	public WasScoreRange? Cvss4BaseScore { get; init; }
+	public VulnerabilityExportScoreFilter? Cvss4BaseScore { get; init; }
 
 	/// <summary>Only these EPSS scores (<c>epss_score</c>).</summary>
 	[JsonPropertyName("epss_score")]
-	public WasScoreRange? EpssScore { get; init; }
+	public VulnerabilityExportScoreFilter? EpssScore { get; init; }
 
 	/// <summary>Only these VPR scores (<c>vpr_score</c>).</summary>
 	[JsonPropertyName("vpr_score")]
-	public WasScoreRange? VprScore { get; init; }
+	public VulnerabilityExportScoreFilter? VprScore { get; init; }
 }
