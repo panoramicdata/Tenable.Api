@@ -63,16 +63,10 @@ internal static class TenableTransport
 				|| (certificate is not null
 					&& string.Equals(certificate.GetCertHashString(HashAlgorithmName.SHA256), pinned, StringComparison.OrdinalIgnoreCase));
 
+	/// <summary>
+	/// The hex digits of <paramref name="thumbprint"/> (case and separators ignored), or <see langword="null"/> when it is
+	/// empty. Options validation requires 64 of them (SHA-256); a pin of any other length matches no certificate.
+	/// </summary>
 	internal static string? NormalizeThumbprint(string? thumbprint)
-	{
-		if (string.IsNullOrWhiteSpace(thumbprint))
-		{
-			return null;
-		}
-
-		var hex = new string([.. thumbprint.Where(Uri.IsHexDigit)]);
-		return hex.Length == 64
-			? hex
-			: throw new ArgumentException("TrustedServerCertificateThumbprint must be a SHA-256 thumbprint (64 hex digits).", nameof(thumbprint));
-	}
+		=> string.IsNullOrWhiteSpace(thumbprint) ? null : new string([.. thumbprint.Where(Uri.IsHexDigit)]);
 }

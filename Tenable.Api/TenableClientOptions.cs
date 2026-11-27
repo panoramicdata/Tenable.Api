@@ -95,7 +95,14 @@ public abstract class TenableClientOptions
 	{
 		ValidateBaseUrl();
 		ValidateCredentials();
-		_ = TenableTransport.NormalizeThumbprint(TrustedServerCertificateThumbprint);
+		if (TenableTransport.NormalizeThumbprint(TrustedServerCertificateThumbprint) is { Length: not 64 })
+		{
+			throw new ArgumentException(
+				"TrustedServerCertificateThumbprint must be a SHA-256 thumbprint (64 hex digits).",
+				nameof(TrustedServerCertificateThumbprint));
+		}
+
+
 		ArgumentOutOfRangeException.ThrowIfNegative(MaxRetries);
 		// The upper bounds are those of CancellationTokenSource.CancelAfter and Task.Delay, which would otherwise throw on
 		// the first request rather than here.
