@@ -89,6 +89,8 @@ exactly what and why.
   **no optional parameters** (Sonar S2360). Optional query parameters travel in one nullable options object
   (`[Query] XListOptions? options`, each property with `[AliasAs("wire_name")]`; callers pass `null`); optional body
   fields in the request model. A required scalar query parameter is a plain parameter with `[AliasAs("wire_name")]`.
+  A list in a query or form is sent one parameter per item (`ids=1&ids=2`), OpenAPI's default; where the definition
+  declares `explode: false`, mark the property `[Query(CollectionFormat.Csv)]` (`ids=1,2`).
 - Path IDs are the definition's type (`int`, `long`, `string`, `Guid`), named in camelCase in C# and matched to the
   attribute's braces (`[Get("scans/{scanId}")] ... (int scanId, ...)` with the row `scans/{scan_id}` is fine).
   Refit escapes a path value as one segment (`a/b` becomes `a%2Fb`).
