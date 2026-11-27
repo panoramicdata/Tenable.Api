@@ -17,26 +17,27 @@ internal static class TenableTransport
 	/// <summary>How long any pooled connection is kept, so DNS changes (for example a load balancer move) are picked up.</summary>
 	internal static readonly TimeSpan PooledConnectionLifetime = TimeSpan.FromMinutes(5);
 
+	/// <summary>
+	/// Creates the network handler: the options' <see cref="TenableClientOptions.ServerCertificateValidationCallback"/>
+	/// when set, else trust for the certificate with <see cref="TenableClientOptions.TrustedServerCertificateThumbprint"/>
+	/// (SHA-256) on top of normal validation. Validation is never disabled.
+	/// </summary>
+	/// <remarks>
+	/// Redirects are followed only when every credential travels in <c>Authorization</c>, which
+	/// <see cref="SocketsHttpHandler"/> drops when it follows one; it forwards every other header, so following a redirect
+	/// would send an <c>X-ApiKeys</c> or <c>x-api-key</c> secret to whichever host the response names.
+	/// </remarks>
 	internal static SocketsHttpHandler Create(TenableClientOptions options)
 	{
 		ArgumentNullException.ThrowIfNull(options);
-		return Create(options.ServerCertificateValidationCallback, options.TrustedServerCertificateThumbprint);
-	}
-
-	/// <summary>
-	/// Creates the network handler: <paramref name="validationCallback"/> when set, else trust for the certificate with
-	/// <paramref name="trustedThumbprint"/> (SHA-256) on top of normal validation. Validation is never disabled.
-	/// </summary>
-	internal static SocketsHttpHandler Create(
-		Func<X509Certificate2?, X509Chain?, SslPolicyErrors, bool>? validationCallback,
-		string? trustedThumbprint)
-	{
 		var handler = new SocketsHttpHandler
 		{
 			PooledConnectionIdleTimeout = PooledConnectionIdleTimeout,
-			PooledConnectionLifetime = PooledConnectionLifetime
+			PooledConnectionLifetime = PooledConnectionLifetime,
+			AllowAutoRedirect = options.AuthenticationHeaders().All(h => h.Key == "Authorization")
 		};
-		var callback = validationCallback ?? PinnedCallback(NormalizeThumbprint(trustedThumbprint));
+		var callback = options.ServerCertificateValidationCallback
+			?? PinnedCallback(NormalizeThumbprint(options.TrustedServerCertificateThumbprint));
 		if (callback is not null)
 		{
 			// The sender is the SslStream, not the request, so the callback is not given one.
