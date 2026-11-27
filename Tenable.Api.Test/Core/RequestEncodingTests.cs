@@ -127,6 +127,19 @@ public class RequestEncodingTests
 		call.Parts.Should().ContainSingle().Which.ContentType.Should().Be("application/octet-stream");
 	}
 
+	[Theory]
+	[InlineData("a\"b.csv", "a%22b.csv")]
+	[InlineData("a\\b.csv", "a\\b.csv")]
+	[InlineData("line\r\nbreak.csv", "line%0D%0Abreak.csv")]
+	public async Task MultipartRequest_EscapesQuotesAndLineBreaksInNames_AsBrowsersDo(string fileName, string sent)
+	{
+		var call = await SendAsync((p, ct) => p.UploadAsync(
+			new ProbeUpload { File = new TenableFile(fileName, new byte[] { 1 }), AdditionalFields = { [fileName] = "v" } },
+			ct));
+
+		call.Parts.Select(p => (p.Name, p.FileName)).Should().Equal(("file", sent), (sent, null));
+	}
+
 	[Fact]
 	public async Task MultipartRequest_AdditionalFieldRepeatingAProperty_IsRefused()
 	{
