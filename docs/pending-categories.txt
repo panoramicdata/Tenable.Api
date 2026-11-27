@@ -82,13 +82,10 @@ platform-agent-exclusions
 platform-agent-groups
 platform-agent-tasks
 platform-agents
-platform-cloud-connectors
 platform-credentials
 platform-exclusions
 platform-permissions
-platform-recast-rules
 platform-server
-platform-tags
 platform-target-groups
 vm-asset-attributes
 vm-assets

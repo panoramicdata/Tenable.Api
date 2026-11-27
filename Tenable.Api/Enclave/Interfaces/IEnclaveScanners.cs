@@ -50,6 +50,11 @@ public interface IEnclaveScanners
 	/// Downloads a scanner's installation package (<c>GET public/consec/api/v1/scanners/{scanner_id}/download</c>). Requires
 	/// the <c>permConSecManageScanners</c> permission.
 	/// </summary>
+	/// <remarks>
+	/// Caution: for a deployment assessment scanner the download is the cluster configuration, which carries the scanner's
+	/// token. Tenable does not document whether producing it renews the token, so this GET may have a side effect; it is
+	/// unverified without a live deployment.
+	/// </remarks>
 	/// <param name="scannerId">The scanner ID.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>The file, which the caller reads and disposes.</returns>
