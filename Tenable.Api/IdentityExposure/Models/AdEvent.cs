@@ -21,7 +21,7 @@ public sealed class AdEvent
 	[JsonPropertyName("type")]
 	public string? Type { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time when the event occurred (<c>date</c>).</summary>
+	/// <summary>When the event occurred (<c>date</c>).</summary>
 	[JsonPropertyName("date")]
 	public DateTimeOffset? Date { get; init; }
 }

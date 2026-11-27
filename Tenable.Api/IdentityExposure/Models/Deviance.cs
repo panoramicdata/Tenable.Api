@@ -33,7 +33,7 @@ public sealed class Deviance
 	[JsonPropertyName("resolvedEventId")]
 	public long? ResolvedEventId { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time when the deviance was resolved, or <see langword="null"/> if it is not resolved (<c>resolvedAt</c>).</summary>
+	/// <summary>When the deviance was resolved, or <see langword="null"/> if it is not resolved (<c>resolvedAt</c>).</summary>
 	[JsonPropertyName("resolvedAt")]
 	public DateTimeOffset? ResolvedAt { get; init; }
 
@@ -41,11 +41,11 @@ public sealed class Deviance
 	[JsonPropertyName("createdEventId")]
 	public long? CreatedEventId { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time of the event that created the deviance (<c>eventDate</c>).</summary>
+	/// <summary>The date and time of the event that created the deviance (<c>eventDate</c>).</summary>
 	[JsonPropertyName("eventDate")]
 	public DateTimeOffset? EventDate { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time until which the deviance is ignored, or <see langword="null"/> if it is not ignored (<c>ignoreUntil</c>).</summary>
+	/// <summary>Until when the deviance is ignored, or <see langword="null"/> if it is not ignored (<c>ignoreUntil</c>).</summary>
 	[JsonPropertyName("ignoreUntil")]
 	public DateTimeOffset? IgnoreUntil { get; init; }
 

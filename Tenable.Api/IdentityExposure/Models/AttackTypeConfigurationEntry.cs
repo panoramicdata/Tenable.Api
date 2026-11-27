@@ -17,7 +17,7 @@ public sealed class AttackTypeConfigurationEntry
 	[JsonPropertyName("detectedEvents")]
 	public bool? DetectedEvents { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time when Tenable Identity Exposure temporarily deactivated the attack type on the directory to maintain performance, or <see langword="null"/> if it is active (<c>autoDisabledForPerfAt</c>).</summary>
+	/// <summary>When Tenable Identity Exposure temporarily deactivated the attack type on the directory to maintain performance, or <see langword="null"/> if it is active (<c>autoDisabledForPerfAt</c>).</summary>
 	[JsonPropertyName("autoDisabledForPerfAt")]
 	public DateTimeOffset? AutoDisabledForPerfAt { get; init; }
 }

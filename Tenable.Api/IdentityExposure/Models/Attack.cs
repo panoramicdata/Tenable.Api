@@ -21,7 +21,7 @@ public sealed class Attack
 	[JsonPropertyName("dc")]
 	public string? Dc { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time when the attack was detected (<c>date</c>).</summary>
+	/// <summary>When the attack was detected (<c>date</c>).</summary>
 	[JsonPropertyName("date")]
 	public DateTimeOffset? Date { get; init; }
 

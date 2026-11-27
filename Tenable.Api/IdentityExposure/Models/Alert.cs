@@ -21,7 +21,7 @@ public sealed class Alert
 	[JsonPropertyName("read")]
 	public bool? Read { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time when the alert was raised (<c>date</c>).</summary>
+	/// <summary>When the alert was raised (<c>date</c>).</summary>
 	[JsonPropertyName("date")]
 	public DateTimeOffset? Date { get; init; }
 

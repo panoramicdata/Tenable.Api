@@ -17,7 +17,7 @@ public sealed class License
 	[JsonPropertyName("currentActiveUserCount")]
 	public int? CurrentActiveUserCount { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time when the license expires (<c>expirationDateUTC</c>).</summary>
+	/// <summary>When the license expires (<c>expirationDateUTC</c>).</summary>
 	[JsonPropertyName("expirationDateUTC")]
 	public DateTimeOffset? ExpirationDate { get; init; }
 
@@ -45,7 +45,7 @@ public sealed class License
 	[JsonPropertyName("productAssociation")]
 	public string? ProductAssociation { get; init; }
 
-	/// <summary>An ISO timestamp indicating the date and time when the active user count first reached the license limit, or <see langword="null"/> if it has not (<c>maxUsersReachedStartingDate</c>).</summary>
+	/// <summary>When the active user count first reached the license limit, or <see langword="null"/> if it has not (<c>maxUsersReachedStartingDate</c>).</summary>
 	[JsonPropertyName("maxUsersReachedStartingDate")]
 	public DateTimeOffset? MaxUsersReachedStartingDate { get; init; }
 
