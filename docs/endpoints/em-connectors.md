@@ -4,4 +4,4 @@ Client: `TenableCloudClient.ExposureManagement`. Source: the `exposure-managemen
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/v1/t1/connectors/logs` | | |
+| GET | `api/v1/t1/connectors/logs` | `IExposureConnectors.ListLogsAsync` | `ExposureConnectorsTests.ListLogs_SendsFiltersAndReadsLogs` |

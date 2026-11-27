@@ -15,13 +15,6 @@ asm-subscriptions
 asm-suggestions
 asm-text-records
 downloads-downloads
-em-attack-path
-em-attack-path-exports
-em-connectors
-em-exposure-view
-em-inventory
-em-inventory-exports
-em-tags
 enclave-exports
 enclave-global-settings
 enclave-images
