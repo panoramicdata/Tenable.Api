@@ -80,6 +80,9 @@ public partial class IdentityExposureDeviancesTests
 		var call = await CaptureIeAsync((c, ct) => c.Deviances.UpdateAsync(1, 3, 41133, request, ct), DevianceJson);
 		call.ShouldBe(HttpMethod.Patch, "/api/infrastructures/1/directories/3/deviances/41133", body: """{"ignoreUntil":"2027-01-01T00:00:00Z"}""");
 
+		var stop = await CaptureIeAsync((c, ct) => c.Deviances.UpdateAsync(1, 3, 41133, new DevianceUpdateRequest { IgnoreUntil = null }, ct), DevianceJson);
+		stop.Body.Should().Be("""{"ignoreUntil":null}""", "a null date stops ignoring the deviance");
+
 		var deviance = await TestClient.ReadAsync<TenableIdentityExposureClient, Deviance>((c, ct) => c.Deviances.UpdateAsync(1, 3, 41133, request, ct), DevianceJson);
 		deviance.IgnoreUntil.Should().Be(request.IgnoreUntil);
 	}
