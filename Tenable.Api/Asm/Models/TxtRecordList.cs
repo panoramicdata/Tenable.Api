@@ -11,5 +11,5 @@ public sealed class TxtRecordList
 
 	/// <summary>The records (<c>txt_records</c>).</summary>
 	[JsonPropertyName("txt_records")]
-	public IReadOnlyList<TxtRecord> Records { get; init; } = [];
+	public IReadOnlyList<DnsTxtRecord> Records { get; init; } = [];
 }

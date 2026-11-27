@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace Tenable.Api.Asm.Models;
 
 /// <summary>A DNS TXT record ASM found.</summary>
-public sealed class TxtRecord
+public sealed class DnsTxtRecord
 {
 	/// <summary>The record ID (<c>id</c>).</summary>
 	[JsonPropertyName("id")]
