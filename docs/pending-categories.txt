@@ -123,9 +123,6 @@ vm-remediation-goals
 vm-remediation-projects
 vm-remediation-scans
 vm-scan-control
-vm-scan-exports
-vm-scan-history
-vm-scan-results
 vm-scan-status
 vm-scan-tasks
 vm-scans
