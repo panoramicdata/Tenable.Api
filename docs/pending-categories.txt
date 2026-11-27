@@ -79,10 +79,6 @@ mssp-partners
 mssp-resource-links
 pci-attestations
 pci-scans
-platform-access-control-groups
-platform-access-control-permissions
-platform-access-control-roles
-platform-access-control-users
 platform-agent-config
 platform-agent-exclusions
 platform-agent-groups
