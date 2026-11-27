@@ -9,6 +9,10 @@ public class PlatformFilteredListOptions : PlatformListOptions
 	/// Filter conditions (<c>f</c>), each sent as its own <c>f</c> parameter, such as <c>name:match:laptop</c>; each
 	/// operation documents the fields and operators it supports.
 	/// </summary>
+	/// <remarks>
+	/// The definition types <c>f</c> as a single string for agents and credentials, but documents that several may be
+	/// given, as it does for the activity log; so this is a list, sent as repeated parameters.
+	/// </remarks>
 	[AliasAs("f")]
 	[Query(CollectionFormat.Multi)]
 	public IReadOnlyList<string>? Filters { get; init; }

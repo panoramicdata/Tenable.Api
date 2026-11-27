@@ -36,7 +36,11 @@ public interface IPlatformAgentGroups
 	/// <param name="groupId">The group ID.</param>
 	/// <param name="request">The new name.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
-	/// <returns>The renamed group, in a <c>groups</c> list as Tenable's example shows (the definition gives no schema).</returns>
+	/// <returns>The renamed group, in a <c>groups</c> list.</returns>
+	/// <remarks>
+	/// The definition gives no response schema; the model follows Tenable's example, a <c>groups</c> list whose items add
+	/// <see cref="Models.Agents.AgentGroup.Created"/>, <see cref="Models.Agents.AgentGroup.Modified"/> and the other rename-only fields.
+	/// </remarks>
 	[Put("scanners/null/agent-groups/{groupId}")]
 	Task<AgentGroupList> RenameAsync(int groupId, [Body] AgentGroupRequest request, CancellationToken cancellationToken);
 

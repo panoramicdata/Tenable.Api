@@ -18,7 +18,8 @@ public interface IPlatformActivityLog
 	/// <returns>One page of events.</returns>
 	/// <remarks>
 	/// Requires the Administrator [64] user role or the <c>PS.ACCT_MGMT.ACTIVITY_LOGS.READ</c> privilege. Tenable keeps
-	/// events for three years.
+	/// events for three years. Caution: reading the log is itself audited (Tenable documents an <c>audit.log.view</c>
+	/// action), so each call may add an event to the log; it changes nothing else.
 	/// </remarks>
 	[Get("audit-log/v1/events")]
 	Task<ActivityEventPage> ListAsync([Query] PlatformFilteredListOptions? options, CancellationToken cancellationToken);

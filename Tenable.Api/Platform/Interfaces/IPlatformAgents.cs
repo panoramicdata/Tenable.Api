@@ -44,6 +44,7 @@ public interface IPlatformAgents
 	/// <param name="request">The new name.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>The renamed agent.</returns>
+	/// <remarks>The definition types this agent ID as text (ID or UUID), unlike the other agent operations, which take a number.</remarks>
 	[Patch("scanners/null/agents/{agentId}")]
 	Task<Agent> RenameAsync(string agentId, [Body] AgentRenameRequest request, CancellationToken cancellationToken);
 

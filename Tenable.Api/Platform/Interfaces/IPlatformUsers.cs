@@ -88,7 +88,8 @@ public interface IPlatformUsers
 	/// <param name="userId">The user UUID or ID.</param>
 	/// <param name="request">Whether to enable the account.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
-	/// <returns>The user, as far as Tenable returns it (the documented example holds only <see cref="User.ObjectType"/>).</returns>
+	/// <returns>The user, as far as Tenable returns it.</returns>
+	/// <remarks>The definition documents a user schema, but its example holds only <see cref="User.ObjectType"/>; expect few fields.</remarks>
 	[Put("users/{userId}/enabled")]
 	Task<User> SetEnabledAsync(string userId, [Body] UserEnabledRequest request, CancellationToken cancellationToken);
 

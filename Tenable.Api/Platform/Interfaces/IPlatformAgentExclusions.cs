@@ -32,6 +32,7 @@ public interface IPlatformAgentExclusions
 	/// <param name="request">The new values; Tenable requires only the schedule here, but the name is sent too.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>The updated exclusion.</returns>
+	/// <remarks>The definition requires only <c>schedule</c> on update; this client also sends the required name, which Tenable accepts on create.</remarks>
 	[Put("scanners/null/agents/exclusions/{exclusionId}")]
 	Task<AgentExclusion> UpdateAsync(int exclusionId, [Body] AgentExclusionRequest request, CancellationToken cancellationToken);
 
