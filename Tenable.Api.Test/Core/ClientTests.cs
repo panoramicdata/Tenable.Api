@@ -1,4 +1,5 @@
 using System.Net;
+using Tenable.Api.Models;
 
 namespace Tenable.Api.Test.Core;
 
@@ -117,6 +118,29 @@ public class ClientTests
 			nameof(TenableEnclaveClient) => TestClient.Create<TenableEnclaveClient>(handler),
 			_ => TestClient.Create<TenableDownloadsClient>(handler)
 		};
+
+	[Fact]
+	public async Task Retries_ReplayJsonFormAndMultipartBodies_AndLogNoCredentials()
+	{
+		var logger = new CapturingLogger();
+		var stub = new StubHandler();
+		for (var i = 0; i < 3; i++)
+		{
+			stub.Enqueue(HttpStatusCode.TooManyRequests);
+			stub.Enqueue(HttpStatusCode.OK);
+		}
+
+		using var client = TestClient.Create<TenableCloudClient>(stub, o => (o.MaxRetries, o.RetryBaseDelay, o.Logger) = (1, TimeSpan.Zero, logger));
+		var probe = client.For<IProbe>();
+
+		await probe.PostAsync("probe", new Dictionary<string, string?> { ["name"] = "x" }, Ct);
+		await probe.PostFormAsync(new ProbeForm { Name = "x" }, Ct);
+		await probe.UploadAsync(new ProbeUpload { File = new TenableFile("a.csv", "a"u8.ToArray()), Classification = "c" }, Ct);
+
+		stub.Calls.Select(c => c.Body).Should().Equal("""{"name":"x"}""", """{"name":"x"}""", "name=x", "name=x", null, null);
+		stub.Calls.Skip(4).Should().AllSatisfy(c => c.Parts.Select(p => p.Text).Should().Equal("a", "c"));
+		logger.Messages.Should().HaveCount(9).And.NotContain(m => m.Contains("fake-", StringComparison.Ordinal));
+	}
 
 	[Fact]
 	public void CloudProductGroups_AreCreatedOnce_OverTheClient()
