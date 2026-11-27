@@ -4,5 +4,5 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/categories` | | |
-| GET | `api/categories/{id}` | | |
+| GET | `api/categories` | `IIdentityExposureCategories.ListAsync` | `IdentityExposureCategoriesTests.List_SendsGetAndReadsCategories` |
+| GET | `api/categories/{id}` | `IIdentityExposureCategories.GetAsync` | `IdentityExposureCategoriesTests.Get_SendsId` |

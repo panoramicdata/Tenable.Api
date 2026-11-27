@@ -4,8 +4,8 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/infrastructures` | | |
-| POST | `api/infrastructures` | | |
-| GET | `api/infrastructures/{id}` | | |
-| PATCH | `api/infrastructures/{id}` | | |
-| DELETE | `api/infrastructures/{id}` | | |
+| GET | `api/infrastructures` | `IIdentityExposureInfrastructures.ListAsync` | `IdentityExposureInfrastructuresTests.List_SendsGetAndReadsInfrastructures` |
+| POST | `api/infrastructures` | `IIdentityExposureInfrastructures.CreateAsync` | `IdentityExposureInfrastructuresTests.Create_PostsArrayWithCredentials` |
+| GET | `api/infrastructures/{id}` | `IIdentityExposureInfrastructures.GetAsync` | `IdentityExposureInfrastructuresTests.Get_SendsIdAndReadsInfrastructure` |
+| PATCH | `api/infrastructures/{id}` | `IIdentityExposureInfrastructures.UpdateAsync` | `IdentityExposureInfrastructuresTests.Update_PatchesOnlyTheGivenFields` |
+| DELETE | `api/infrastructures/{id}` | `IIdentityExposureInfrastructures.DeleteAsync` | `IdentityExposureInfrastructuresTests.Delete_SendsDelete` |
