@@ -79,8 +79,12 @@ public interface IPlatformCloudConnectors
 
 	/// <summary>
 	/// Downloads the AWS CloudFormation template of an AWS Frictionless Assessment connector
-	/// (<c>POST settings/connectors/cloudformation-template</c>, read-only).
+	/// (<c>POST settings/connectors/cloudformation-template</c>).
 	/// </summary>
+	/// <remarks>
+	/// A read-only client refuses it: Tenable does not document whether building the template issues the external ID it
+	/// returns, so it is not treated as a pure read.
+	/// </remarks>
 	/// <param name="request">The connector and AWS account.</param>
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>The template.</returns>

@@ -80,6 +80,7 @@ public class PlatformScannerTasksTests
 	[Fact]
 	public async Task Writes_AreRefusedWhenReadOnly()
 	{
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerTasks.SendDirectiveAsync(Guid.Parse(ScannerUuid), new ScannerDirective { Type = ScannerDirectiveType.Restart }, ct), "POST", "scanners/" + ScannerUuid + "/directives");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerTasks.SetLinkStateAsync(5, new ScannerLinkRequest { Link = 1 }, ct), "PUT", "scanners/5/link");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerTasks.ControlScanAsync(5, "s", new ScanControlRequest { Action = ScanControlAction.Stop }, ct), "POST", "scanners/5/scans/s/control");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerTasks.SendBulkDirectiveAsync(new BulkScannerDirectiveRequest { AllScanners = "true" }, ct), "POST", "scanners/bulk/directives");

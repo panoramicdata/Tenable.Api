@@ -49,48 +49,7 @@ public class PlatformScannersTests
 		call.ShouldBe(HttpMethod.Put, "/scanners/597670", body: """{"name":"Renamed","force_plugin_update":1,"force_ui_update":0,"finish_update":1,"registration_code":"fake-code","aws_update_interval":30}""");
 
 		var result = await TestClient.ReadAsync<TenableCloudClient, ScannerUpdateResult>((c, ct) => c.Platform.Scanners.UpdateAsync(597670, new ScannerUpdateRequest(), ct), Response);
-		result.Should().BeEquivalentTo(new ScannerUpdateResult
-		{
-			OwnerUuid = "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-			Created = 1768385655453,
-			Modified = 1784923891493,
-			ContainerUuid = "e5f6a7b8-c9d0-1234-ef56-7890abcdef12",
-			Uuid = "b2c3d4e5-f6a7-8901-bcde-f12345678901",
-			Id = 597670,
-			Name = "Renamed",
-			Type = "remote",
-			Distributed = true,
-			NetworkName = "Default",
-			DefaultPermissions = 16,
-			Shared = 1,
-			UserPermissions = 128,
-			Key = "fake-linking-key",
-			Status = "on",
-			Linked = 1,
-			LastConnect = 1781341356052,
-			MaxTasks = 13,
-			MaxTargets = 399,
-			TaskMaxTargets = 256,
-			SettingsPending = false,
-			RestartPending = true,
-			NetworkId = "00000000-0000-0000-0000-000000000000",
-			CreatedInSeconds = Epoch(1768385655),
-			ModifiedInSeconds = Epoch(1784923891),
-			System = false,
-			ScannerScanner = true,
-			SystemGroupScanner = false,
-			SystemScannerScanner = false,
-			SystemWebappScanner = false,
-			Pvs = false,
-			GivenNessusUpdates = true,
-			IndustrialSecurity = false,
-			Webapp = false,
-			Lce = false,
-			Aws = false,
-			CloudGroup = false,
-			ActiveDirectory = false,
-			CanFactoryReset = true
-		});
+		result.Should().BeEquivalentTo(ExpectedUpdateResult);
 	}
 
 	[Fact]
@@ -164,4 +123,47 @@ public class PlatformScannersTests
 			HttpStatusCode.NotFound,
 			"""{"statusCode": 404, "error": "Not Found", "message": "Scanner 99 not found"}""",
 			"Scanner 99 not found");
+
+	private static readonly ScannerUpdateResult ExpectedUpdateResult = new()
+	{
+		OwnerUuid = "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		Created = 1768385655453,
+		Modified = 1784923891493,
+		ContainerUuid = "e5f6a7b8-c9d0-1234-ef56-7890abcdef12",
+		Uuid = "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+		Id = 597670,
+		Name = "Renamed",
+		Type = "remote",
+		Distributed = true,
+		NetworkName = "Default",
+		DefaultPermissions = 16,
+		Shared = 1,
+		UserPermissions = 128,
+		Key = "fake-linking-key",
+		Status = "on",
+		Linked = 1,
+		LastConnect = 1781341356052,
+		MaxTasks = 13,
+		MaxTargets = 399,
+		TaskMaxTargets = 256,
+		SettingsPending = false,
+		RestartPending = true,
+		NetworkId = "00000000-0000-0000-0000-000000000000",
+		CreatedInSeconds = Epoch(1768385655),
+		ModifiedInSeconds = Epoch(1784923891),
+		System = false,
+		ScannerScanner = true,
+		SystemGroupScanner = false,
+		SystemScannerScanner = false,
+		SystemWebappScanner = false,
+		Pvs = false,
+		GivenNessusUpdates = true,
+		IndustrialSecurity = false,
+		Webapp = false,
+		Lce = false,
+		Aws = false,
+		CloudGroup = false,
+		ActiveDirectory = false,
+		CanFactoryReset = true
+	};
 }

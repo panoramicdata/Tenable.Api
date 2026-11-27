@@ -123,6 +123,10 @@ public partial class PlatformTagsTests
 	[Fact]
 	public async Task Writes_AreRefusedWhenReadOnly()
 	{
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Tags.CreateValueAsync(new TagValueCreateRequest { Value = "v" }, ct), "POST", "tags/values");
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Tags.UpdateCategoryAsync(Guid.Parse(CategoryId), new TagCategoryRequest { Name = "n" }, ct), "PUT", "tags/categories/" + CategoryId);
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Tags.DeleteCategoryAsync(Guid.Parse(CategoryId), ct), "DELETE", "tags/categories/" + CategoryId);
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Tags.UpdateValueAsync(Guid.Parse(CategoryId), new TagValueUpdateRequest(), ct), "PUT", "tags/values/" + CategoryId);
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Tags.CreateCategoryAsync(new TagCategoryRequest { Name = "n" }, ct), "POST", "tags/categories");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Tags.DeleteValueAsync(Guid.Parse(CategoryId), ct), "DELETE", "tags/values/" + CategoryId);
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Tags.DeleteValuesAsync(new TagValueDeleteRequest { Values = [] }, ct), "POST", "tags/values/delete-requests");

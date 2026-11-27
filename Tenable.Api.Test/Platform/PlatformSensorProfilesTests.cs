@@ -136,6 +136,7 @@ public class PlatformSensorProfilesTests
 	[Fact]
 	public async Task Writes_AreRefusedWhenReadOnly()
 	{
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.SensorProfiles.UpdateAsync(SensorProfileType.Agent, Guid.Parse(ProfileId), new SensorProfileRequest { Name = "n" }, ct), "PUT", "sensors/profiles/agent/" + ProfileId);
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.SensorProfiles.CreateAsync(SensorProfileType.Agent, new SensorProfileRequest { Name = "n" }, ct), "POST", "sensors/profiles/agent");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.SensorProfiles.CloneAsync(SensorProfileType.Agent, Guid.Parse(ProfileId), new SensorProfileCloneRequest { Name = "n" }, ct), "POST", "sensors/profiles/agent/" + ProfileId + "/clone");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.SensorProfiles.DeleteAsync(SensorProfileType.Scanners, Guid.Parse(ProfileId), ct), "DELETE", "sensors/profiles/scanners/" + ProfileId);

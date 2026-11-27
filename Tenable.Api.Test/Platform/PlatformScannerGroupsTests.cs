@@ -148,6 +148,9 @@ public class PlatformScannerGroupsTests
 	[Fact]
 	public async Task Writes_AreRefusedWhenReadOnly()
 	{
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerGroups.UpdateAsync(7, new ScannerGroupUpdateRequest { Name = "x" }, ct), "PUT", "scanner-groups/7");
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerGroups.DeleteAsync(7, ct), "DELETE", "scanner-groups/7");
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerGroups.RemoveScannerAsync(7, 5, ct), "DELETE", "scanner-groups/7/scanners/5");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerGroups.CreateAsync(new ScannerGroupCreateRequest { Name = "x" }, ct), "POST", "scanner-groups");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerGroups.AddScannerAsync(7, 5, ct), "POST", "scanner-groups/7/scanners/5");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.ScannerGroups.UpdateRoutesAsync(7, new ScanRoutesRequest { Routes = [] }, ct), "PUT", "scanner-groups/7/routes");

@@ -83,6 +83,7 @@ public class PlatformOtConnectorsTests
 	[Fact]
 	public async Task Writes_AreRefusedWhenReadOnly()
 	{
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.OtConnectors.UpdateAsync(SensorType.Ot, Guid.Parse(ConnectorId), new OtConnectorUpdateRequest(), ct), "PUT", "sensors/ot/" + ConnectorId);
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.OtConnectors.CreateLinkingKeyAsync(SensorType.Ot, ct), "POST", "sensors/ot/linking-key");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.OtConnectors.CreateAsync("k", "s", new OtConnectorCreateRequest { Name = "n", SubType = OtConnectorSubType.Icp, Enabled = false }, ct), "POST", "sensors");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.OtConnectors.DeleteAsync(SensorType.Ot, Guid.Parse(ConnectorId), ct), "DELETE", "sensors/ot/" + ConnectorId);

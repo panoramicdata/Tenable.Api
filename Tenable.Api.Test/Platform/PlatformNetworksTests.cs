@@ -119,6 +119,8 @@ public class PlatformNetworksTests
 	[Fact]
 	public async Task Writes_AreRefusedWhenReadOnly()
 	{
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Networks.AssignScannersAsync(NetworkId, new NetworkScannersRequest { ScannerUuids = [] }, ct), "POST", "networks/" + NetworkId + "/scanners");
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Networks.UpdateAsync(NetworkId, new NetworkRequest { Name = "x" }, ct), "PUT", "networks/" + NetworkId);
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Networks.CreateAsync(new NetworkRequest { Name = "x" }, ct), "POST", "networks");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Networks.DeleteAsync(NetworkId, ct), "DELETE", "networks/" + NetworkId);
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.Networks.AssignScannerAsync(NetworkId, "s1", ct), "POST", "networks/" + NetworkId + "/scanners/s1");

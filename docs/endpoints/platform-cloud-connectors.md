@@ -12,4 +12,4 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 | POST | `settings/connectors/{connector_id}/import` | `IPlatformCloudConnectors.ImportAsync` | `PlatformCloudConnectorsTests.GetUpdateDeleteAndImport_AddressConnector` |
 | POST | `settings/connectors/aws/cloudtrails` | `IPlatformCloudConnectors.ListCloudTrailsAsync` | `PlatformCloudConnectorsTests.ListCloudTrails_PostsAccountAndIsAllowedWhenReadOnly` |
 | GET | `settings/connectors/azure-fa/{connector_id}/arm-template` | `IPlatformCloudConnectors.GetArmTemplateAsync` | `PlatformCloudConnectorsTests.GetArmTemplate_ReadsJson` |
-| POST | `settings/connectors/cloudformation-template` | `IPlatformCloudConnectors.GetCloudFormationTemplateAsync` | `PlatformCloudConnectorsTests.GetCloudFormationTemplate_PostsRequestAndIsAllowedWhenReadOnly` |
+| POST | `settings/connectors/cloudformation-template` | `IPlatformCloudConnectors.GetCloudFormationTemplateAsync` | `PlatformCloudConnectorsTests.GetCloudFormationTemplate_PostsRequestAndReadsTemplate` |

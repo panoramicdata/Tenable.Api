@@ -137,14 +137,14 @@ public class PlatformCloudConnectorsTests
 	}
 
 	[Fact]
-	public async Task GetCloudFormationTemplate_PostsRequestAndIsAllowedWhenReadOnly()
+	public async Task GetCloudFormationTemplate_PostsRequestAndReadsTemplate()
 	{
 		const string Response = """{"template_content": "redacted", "tio_external_id": "bc738cae-114b-4cc1-9f15-17319a20e5a3", "tio_bucket_region": "us-east-1", "tio_site": "us-2b", "kms_arn": "arn:aws:kms:us-east-1:999988887777:key/1234"}""";
 		var request = new CloudFormationTemplateRequest { ConnectorId = Guid.Parse(ConnectorId), AccountId = "444455556666" };
 		var call = await TestClient.CaptureAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.GetCloudFormationTemplateAsync(request, ct), Response);
 		call.ShouldBe(HttpMethod.Post, "/settings/connectors/cloudformation-template", body: $$"""{"connector_id":"{{ConnectorId}}","account_id":"444455556666"}""");
 
-		var template = await ReadWhenReadOnlyAsync<TenableCloudClient, CloudFormationTemplate>((c, ct) => c.Platform.CloudConnectors.GetCloudFormationTemplateAsync(request, ct), Response);
+		var template = await TestClient.ReadAsync<TenableCloudClient, CloudFormationTemplate>((c, ct) => c.Platform.CloudConnectors.GetCloudFormationTemplateAsync(request, ct), Response);
 		template.Should().BeEquivalentTo(new CloudFormationTemplate
 		{
 			TemplateContent = "redacted",
@@ -158,6 +158,8 @@ public class PlatformCloudConnectorsTests
 	[Fact]
 	public async Task Writes_AreRefusedWhenReadOnly()
 	{
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.UpdateAsync(ConnectorId, new ConnectorRequest { Connector = new ConnectorDefinition { Name = "n", Type = "aws" } }, ct), "PUT", "settings/connectors/" + ConnectorId);
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.GetCloudFormationTemplateAsync(new CloudFormationTemplateRequest { ConnectorId = Guid.Parse(ConnectorId), AccountId = "1" }, ct), "POST", "settings/connectors/cloudformation-template");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.ImportAsync(ConnectorId, ct), "POST", "settings/connectors/" + ConnectorId + "/import");
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.DeleteAsync(ConnectorId, ct), "DELETE", "settings/connectors/" + ConnectorId);
 		await ShouldBeRefusedWhenReadOnlyAsync<TenableCloudClient>(
