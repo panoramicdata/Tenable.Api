@@ -118,7 +118,6 @@ vm-exposure-response-combinations
 vm-exposure-response-initiatives
 vm-file
 vm-filters
-vm-folders
 vm-plugins
 vm-policies
 vm-remediation-goals
