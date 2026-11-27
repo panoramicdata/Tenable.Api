@@ -80,7 +80,6 @@ mssp-resource-links
 pci-attestations
 pci-scans
 platform-cloud-connectors
-platform-credentials
 platform-networks
 platform-ot-connectors
 platform-profiles
