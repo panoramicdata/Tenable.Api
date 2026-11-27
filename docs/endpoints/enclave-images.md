@@ -4,9 +4,9 @@ Client: `TenableEnclaveClient`. Source: the `enclave-container-security.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `public/consec/api/v1/exports/sbom` | | |
-| POST | `public/consec/api/v1/images/delete` | | |
-| POST | `public/consec/api/v1/images/search` | | |
-| POST | `public/consec/api/v1/images/search/count` | | |
-| GET | `public/consec/api/v1/images/tags` | | |
-| GET | `public/consec/api/v1/source-tree` | | |
+| POST | `public/consec/api/v1/exports/sbom` | `IEnclaveImages.DownloadSbomAsync` | `EnclaveImagesTests.DownloadSbom_PostsRequestAndReturnsFile` |
+| POST | `public/consec/api/v1/images/delete` | `IEnclaveImages.DeleteAsync` | `EnclaveImagesTests.Delete_PostsAssetIdsAndIsRefusedWhenReadOnly` |
+| POST | `public/consec/api/v1/images/search` | `IEnclaveImages.SearchAsync` | `EnclaveImagesTests.Search_PostsQueryAndReadsImages` |
+| POST | `public/consec/api/v1/images/search/count` | `IEnclaveImages.CountAsync` | `EnclaveImagesTests.Count_PostsQuery` |
+| GET | `public/consec/api/v1/images/tags` | `IEnclaveImages.ListTagsAsync` | `EnclaveImagesTests.ListTags_ReadsTags` |
+| GET | `public/consec/api/v1/source-tree` | `IEnclaveImages.GetSourceTreeAsync` | `EnclaveImagesTests.GetSourceTree_SendsGridAndReadsSources` |

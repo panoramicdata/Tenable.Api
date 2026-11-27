@@ -4,9 +4,9 @@ Client: `TenableEnclaveClient`. Source: the `enclave-container-security.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `public/consec/api/v1/scanJobs/{scanner_id}` | | |
-| POST | `public/consec/api/v1/scanners` | | |
-| PATCH | `public/consec/api/v1/scanners/{scanner_id}` | | |
-| DELETE | `public/consec/api/v1/scanners/{scanner_id}` | | |
-| GET | `public/consec/api/v1/scanners/{scanner_id}/download` | | |
-| POST | `public/consec/api/v1/scanners/search` | | |
+| GET | `public/consec/api/v1/scanJobs/{scanner_id}` | `IEnclaveScanners.ListJobsAsync` | `EnclaveScannersTests.ListJobs_ReadsScanIds` |
+| POST | `public/consec/api/v1/scanners` | `IEnclaveScanners.CreateAsync` | `EnclaveScannersTests.Create_PostsScanner` |
+| PATCH | `public/consec/api/v1/scanners/{scanner_id}` | `IEnclaveScanners.UpdateAsync` | `EnclaveScannersTests.Update_PatchesScanner` |
+| DELETE | `public/consec/api/v1/scanners/{scanner_id}` | `IEnclaveScanners.DeleteAsync` | `EnclaveScannersTests.Delete_DeletesScanner` |
+| GET | `public/consec/api/v1/scanners/{scanner_id}/download` | `IEnclaveScanners.DownloadAsync` | `EnclaveScannersTests.Download_ReturnsInstaller` |
+| POST | `public/consec/api/v1/scanners/search` | `IEnclaveScanners.SearchAsync` | `EnclaveScannersTests.Search_PostsFieldsAndReadsScanners` |

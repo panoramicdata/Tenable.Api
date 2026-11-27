@@ -4,5 +4,5 @@ Client: `TenableEnclaveClient`. Source: the `enclave-container-security.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `public/consec/api/v1/query/types` | | |
-| GET | `public/consec/api/v1/query/types/{typeName}` | | |
+| GET | `public/consec/api/v1/query/types` | `IEnclaveQueries.ListTypesAsync` | `EnclaveQueriesTests.ListTypes_ReadsTypes` |
+| GET | `public/consec/api/v1/query/types/{typeName}` | `IEnclaveQueries.GetTypeAsync` | `EnclaveQueriesTests.GetType_EscapesNameAndReadsDefinition` |

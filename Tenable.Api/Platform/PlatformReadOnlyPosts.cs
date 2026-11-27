@@ -16,7 +16,9 @@ internal static partial class PlatformReadOnlyPosts
 	private static partial Regex AccessAndAgents();
 
 	// Scanners, networks, connectors, profiles, recast rules and tags. One alternative per path; placeholders as [^/]+.
-	[GeneratedRegex(@"^(?!)$", RegexOptions.CultureInvariant)]
+	[GeneratedRegex(
+		@"^(?:v1/recast/rules/search|settings/connectors/aws/cloudtrails)$",
+		RegexOptions.CultureInvariant)]
 	private static partial Regex ScannersAndConnectors();
 
 	/// <summary>

@@ -4,13 +4,13 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scanner-groups` | | |
-| POST | `scanner-groups` | | |
-| GET | `scanner-groups/{group_id}` | | |
-| PUT | `scanner-groups/{group_id}` | | |
-| DELETE | `scanner-groups/{group_id}` | | |
-| GET | `scanner-groups/{group_id}/routes` | | |
-| PUT | `scanner-groups/{group_id}/routes` | | |
-| GET | `scanner-groups/{group_id}/scanners` | | |
-| POST | `scanner-groups/{group_id}/scanners/{scanner_id}` | | |
-| DELETE | `scanner-groups/{group_id}/scanners/{scanner_id}` | | |
+| GET | `scanner-groups` | `IPlatformScannerGroups.ListAsync` | `PlatformScannerGroupsTests.List_ReadsGroups` |
+| POST | `scanner-groups` | `IPlatformScannerGroups.CreateAsync` | `PlatformScannerGroupsTests.Create_PostsGroup` |
+| GET | `scanner-groups/{group_id}` | `IPlatformScannerGroups.GetAsync` | `PlatformScannerGroupsTests.Get_ReadsGroup` |
+| PUT | `scanner-groups/{group_id}` | `IPlatformScannerGroups.UpdateAsync` | `PlatformScannerGroupsTests.Update_PutsNameAndReadsResult` |
+| DELETE | `scanner-groups/{group_id}` | `IPlatformScannerGroups.DeleteAsync` | `PlatformScannerGroupsTests.Delete_DeletesGroup` |
+| GET | `scanner-groups/{group_id}/routes` | `IPlatformScannerGroups.ListRoutesAsync` | `PlatformScannerGroupsTests.ListRoutes_ReadsRoutes` |
+| PUT | `scanner-groups/{group_id}/routes` | `IPlatformScannerGroups.UpdateRoutesAsync` | `PlatformScannerGroupsTests.UpdateRoutes_PutsRoutes` |
+| GET | `scanner-groups/{group_id}/scanners` | `IPlatformScannerGroups.ListScannersAsync` | `PlatformScannerGroupsTests.ListScanners_ReadsScanners` |
+| POST | `scanner-groups/{group_id}/scanners/{scanner_id}` | `IPlatformScannerGroups.AddScannerAsync` | `PlatformScannerGroupsTests.AddAndRemoveScanner_PostAndDelete` |
+| DELETE | `scanner-groups/{group_id}/scanners/{scanner_id}` | `IPlatformScannerGroups.RemoveScannerAsync` | `PlatformScannerGroupsTests.AddAndRemoveScanner_PostAndDelete` |

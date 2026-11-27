@@ -4,12 +4,12 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `settings/connectors` | | |
-| POST | `settings/connectors` | | |
-| GET | `settings/connectors/{connector_id}` | | |
-| PUT | `settings/connectors/{connector_id}` | | |
-| DELETE | `settings/connectors/{connector_id}` | | |
-| POST | `settings/connectors/{connector_id}/import` | | |
-| POST | `settings/connectors/aws/cloudtrails` | | |
-| GET | `settings/connectors/azure-fa/{connector_id}/arm-template` | | |
-| POST | `settings/connectors/cloudformation-template` | | |
+| GET | `settings/connectors` | `IPlatformCloudConnectors.ListAsync` | `PlatformCloudConnectorsTests.List_SendsOptionsAndReadsConnectors` |
+| POST | `settings/connectors` | `IPlatformCloudConnectors.CreateAsync` | `PlatformCloudConnectorsTests.Create_PostsConnector` |
+| GET | `settings/connectors/{connector_id}` | `IPlatformCloudConnectors.GetAsync` | `PlatformCloudConnectorsTests.GetUpdateDeleteAndImport_AddressConnector` |
+| PUT | `settings/connectors/{connector_id}` | `IPlatformCloudConnectors.UpdateAsync` | `PlatformCloudConnectorsTests.GetUpdateDeleteAndImport_AddressConnector` |
+| DELETE | `settings/connectors/{connector_id}` | `IPlatformCloudConnectors.DeleteAsync` | `PlatformCloudConnectorsTests.GetUpdateDeleteAndImport_AddressConnector` |
+| POST | `settings/connectors/{connector_id}/import` | `IPlatformCloudConnectors.ImportAsync` | `PlatformCloudConnectorsTests.GetUpdateDeleteAndImport_AddressConnector` |
+| POST | `settings/connectors/aws/cloudtrails` | `IPlatformCloudConnectors.ListCloudTrailsAsync` | `PlatformCloudConnectorsTests.ListCloudTrails_PostsAccountAndIsAllowedWhenReadOnly` |
+| GET | `settings/connectors/azure-fa/{connector_id}/arm-template` | `IPlatformCloudConnectors.GetArmTemplateAsync` | `PlatformCloudConnectorsTests.GetArmTemplate_ReadsJson` |
+| POST | `settings/connectors/cloudformation-template` | `IPlatformCloudConnectors.GetCloudFormationTemplateAsync` | `PlatformCloudConnectorsTests.GetCloudFormationTemplate_PostsRequestAndReadsTemplate` |

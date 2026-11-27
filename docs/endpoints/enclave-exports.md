@@ -4,9 +4,9 @@ Client: `TenableEnclaveClient`. Source: the `enclave-container-security.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `public/consec/api/v1/exports/images/layers` | | |
-| POST | `public/consec/api/v1/exports/images/packages` | | |
-| POST | `public/consec/api/v1/exports/images/vulns` | | |
-| POST | `public/consec/api/v1/exports/vulns/images` | | |
-| POST | `public/consec/api/v1/exports/vulns/layers` | | |
-| POST | `public/consec/api/v1/exports/vulns/packages` | | |
+| POST | `public/consec/api/v1/exports/images/layers` | `IEnclaveExports.ExportImageLayersAsync` | `EnclaveExportsTests.ExportImageLayers_PostsRequestAndReadsRows` |
+| POST | `public/consec/api/v1/exports/images/packages` | `IEnclaveExports.ExportImagePackagesAsync` | `EnclaveExportsTests.ExportImagePackages_PostsRequestAndReadsRows` |
+| POST | `public/consec/api/v1/exports/images/vulns` | `IEnclaveExports.ExportImageVulnerabilitiesAsync` | `EnclaveExportsTests.ExportImageVulnerabilities_PostsRequestAndReadsRows` |
+| POST | `public/consec/api/v1/exports/vulns/images` | `IEnclaveExports.ExportVulnerabilityImagesAsync` | `EnclaveExportsTests.ExportVulnerabilityImages_PostsRequestAndReadsRows` |
+| POST | `public/consec/api/v1/exports/vulns/layers` | `IEnclaveExports.ExportVulnerabilityLayersAsync` | `EnclaveExportsTests.ExportVulnerabilityLayers_PostsRequestAndReadsRows` |
+| POST | `public/consec/api/v1/exports/vulns/packages` | `IEnclaveExports.ExportVulnerabilityPackagesAsync` | `EnclaveExportsTests.ExportVulnerabilityPackages_PostsRequestAndReadsRows` |
