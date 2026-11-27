@@ -33,13 +33,18 @@ public sealed class TenableCloudClientOptions : TenableClientOptions
 	internal override IReadOnlyList<KeyValuePair<string, string>> AuthenticationHeaders()
 		=> [new("X-ApiKeys", $"accessKey={AccessKey};secretKey={SecretKey}")];
 
-	internal override bool IsReadOnlyPost(string relativePath)
-		=> VulnerabilityManagementReadOnlyPosts.IsMatch(relativePath)
-			|| PlatformReadOnlyPosts.IsMatch(relativePath)
-			|| WebAppScanningReadOnlyPosts.IsMatch(relativePath)
-			|| MsspReadOnlyPosts.IsMatch(relativePath)
-			|| ExposureManagementReadOnlyPosts.IsMatch(relativePath)
-			|| PciAsvReadOnlyPosts.IsMatch(relativePath);
+	// Every product's list, asked in turn (an array rather than ||, so every list is reached by any path no list holds).
+	private static readonly Func<string, bool>[] ReadOnlyPostLists =
+	[
+		VulnerabilityManagementReadOnlyPosts.IsMatch,
+		PlatformReadOnlyPosts.IsMatch,
+		WebAppScanningReadOnlyPosts.IsMatch,
+		MsspReadOnlyPosts.IsMatch,
+		ExposureManagementReadOnlyPosts.IsMatch,
+		PciAsvReadOnlyPosts.IsMatch
+	];
+
+	internal override bool IsReadOnlyPost(string relativePath) => Array.Exists(ReadOnlyPostLists, isMatch => isMatch(relativePath));
 
 	private protected override void ValidateCredentials()
 	{
