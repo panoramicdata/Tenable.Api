@@ -108,8 +108,6 @@ platform-scanners
 platform-server
 platform-tags
 platform-target-groups
-vm-asset-attributes
-vm-assets
 vm-editor
 vm-exposure-response-combinations
 vm-exposure-response-initiatives
@@ -119,7 +117,6 @@ vm-policies
 vm-remediation-goals
 vm-remediation-projects
 vm-shared-collections
-vm-vulnerabilities
 was-applications
 was-attachments
 was-configurations
