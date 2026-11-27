@@ -4,9 +4,9 @@ Client: `TenableAsmClient`. Source: the `asmcloudtenablecom-api-docs-oas3.json` 
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `inventories/create` | | |
-| POST | `inventories/delete` | | |
-| GET | `inventories/list` | | |
-| POST | `inventory` | | |
-| PATCH | `inventory/current` | | |
-| GET | `inventory/limit` | | |
+| POST | `inventories/create` | `IAsmInventories.CreateAsync` | `AsmInventoriesTests.Create_SendsQuery` |
+| POST | `inventories/delete` | `IAsmInventories.LeaveAsync` | `AsmInventoriesTests.Leave_SendsInventoryId` |
+| GET | `inventories/list` | `IAsmInventories.ListAsync` | `AsmInventoriesTests.List_ReadsInventories` |
+| POST | `inventory` | `IAsmInventories.ListAssetsAsync` | `AsmInventoriesTests.ListAssets_PostsFiltersAndReadsPage` |
+| PATCH | `inventory/current` | `IAsmInventories.UpdateCurrentAsync` | `AsmInventoriesTests.UpdateCurrent_PatchesSettings` |
+| GET | `inventory/limit` | `IAsmInventories.GetAssetLimitAsync` | `AsmInventoriesTests.GetAssetLimit_ReadsLimit` |

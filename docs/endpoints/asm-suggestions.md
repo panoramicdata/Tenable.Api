@@ -4,7 +4,7 @@ Client: `TenableAsmClient`. Source: the `asmcloudtenablecom-api-docs-oas3.json` 
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `suggestions/accept` | | |
-| POST | `suggestions/count` | | |
-| POST | `suggestions/decline` | | |
-| POST | `suggestions/list` | | |
+| POST | `suggestions/accept` | `IAsmSuggestions.AcceptAsync` | `AsmSuggestionsTests.Accept_PostsIdsAndFilters` |
+| POST | `suggestions/count` | `IAsmSuggestions.CountAsync` | `AsmSuggestionsTests.Count_PostsFilters` |
+| POST | `suggestions/decline` | `IAsmSuggestions.DeclineAsync` | `AsmSuggestionsTests.Decline_PostsIds` |
+| POST | `suggestions/list` | `IAsmSuggestions.ListAsync` | `AsmSuggestionsTests.List_PostsFiltersAndReadsSuggestions` |

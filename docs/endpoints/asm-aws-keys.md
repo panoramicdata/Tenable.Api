@@ -4,8 +4,8 @@ Client: `TenableAsmClient`. Source: the `asmcloudtenablecom-api-docs-oas3.json` 
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `business/aws-keys` | | |
-| POST | `business/aws-keys` | | |
-| POST | `business/aws-keys/{id}` | | |
-| DELETE | `business/aws-keys/{id}` | | |
-| POST | `business/aws-keys/keyless` | | |
+| GET | `business/aws-keys` | `IAsmAwsKeys.ListAsync` | `AsmAwsKeysTests.List_ReadsKeys` |
+| POST | `business/aws-keys` | `IAsmAwsKeys.CreateAsync` | `AsmAwsKeysTests.Create_PostsAccessKeys` |
+| POST | `business/aws-keys/{id}` | `IAsmAwsKeys.UpdateAsync` | `AsmAwsKeysTests.Update_PostsName` |
+| DELETE | `business/aws-keys/{id}` | `IAsmAwsKeys.DeleteAsync` | `AsmAwsKeysTests.Delete_SendsDelete` |
+| POST | `business/aws-keys/keyless` | `IAsmAwsKeys.CreateKeylessAsync` | `AsmAwsKeysTests.CreateKeyless_PostsRole` |
