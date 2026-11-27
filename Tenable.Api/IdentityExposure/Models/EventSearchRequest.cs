@@ -23,9 +23,9 @@ public sealed class EventSearchRequest
 
 	/// <summary>Returns events that occurred on or after the specified date and time, as an ISO timestamp (<c>dateStart</c>).</summary>
 	[JsonPropertyName("dateStart")]
-	public required DateTimeOffset DateStart { get; init; }
+	public required DateTimeOffset? DateStart { get; init; }
 
 	/// <summary>Returns events that occurred on or before the specified date and time, as an ISO timestamp (<c>dateEnd</c>).</summary>
 	[JsonPropertyName("dateEnd")]
-	public required DateTimeOffset DateEnd { get; init; }
+	public required DateTimeOffset? DateEnd { get; init; }
 }
