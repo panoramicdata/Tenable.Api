@@ -10,7 +10,7 @@ public partial class AsmSourcesTests
 	private const string SourceJson = """
 		{"id": 21, "keyword": "example.com", "search_type": "domain", "searchparams": "p", "dbdate": 20261101, "results_count": 40,
 		"results_fetched": 38, "company_id": 2, "created_at": "2026-11-01T10:00:00Z", "updated_at": "2026-11-02T10:00:00Z",
-		"deleted_at": null, "screenshot": "https://example.com/s.png", "limited_result": 0, "txt_records_fetched": 3, "is_elastic": true}
+		"deleted_at": "2026-11-03T10:00:00Z", "screenshot": "https://example.com/s.png", "limited_result": 0, "txt_records_fetched": 3, "is_elastic": true}
 		""";
 
 	private const string AddedJson = """{"id": 21, "keyword": "example.com", "results_count": 0, "results_fetched": 0, "dbdate": 20261101}""";
@@ -37,6 +37,7 @@ public partial class AsmSourcesTests
 			InventoryId = 2,
 			CreatedAt = new DateTimeOffset(2026, 11, 1, 10, 0, 0, TimeSpan.Zero),
 			UpdatedAt = new DateTimeOffset(2026, 11, 2, 10, 0, 0, TimeSpan.Zero),
+			DeletedAt = new DateTimeOffset(2026, 11, 3, 10, 0, 0, TimeSpan.Zero),
 			ScreenshotUrl = "https://example.com/s.png",
 			LimitedResult = false,
 			TxtRecordsFetched = 3,
@@ -104,5 +105,6 @@ public partial class AsmSourcesTests
 
 		var added = await TestClient.ReadAsync(add, AddedJson);
 		added.Should().BeEquivalentTo(new Source { Id = 21, Keyword = "example.com", ResultsCount = 0, ResultsFetched = 0, DbDate = 20261101 });
+		await ShouldBeRefusedWhenReadOnlyAsync(add, "POST", path.Replace("/api/1.0/", "", StringComparison.Ordinal));
 	}
 }

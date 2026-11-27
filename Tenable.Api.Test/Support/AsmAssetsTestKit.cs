@@ -103,7 +103,7 @@ internal static class AsmAssetsTestKit
 		[typeof(double?)] = i => (JsonValue.Create(i + 0.5), i + 0.5),
 		[typeof(DateTimeOffset?)] = i => (JsonValue.Create(BaseTime.AddDays(i).ToString("O")), BaseTime.AddDays(i)),
 		[typeof(AsmSeverityRanking?)] = _ => (JsonValue.Create("high"), AsmSeverityRanking.High),
-		[typeof(AssetAppUpdates)] = i => (new JsonObject { ["ssl"] = BaseTime.AddDays(i).ToString("O") }, new AssetAppUpdates { Ssl = BaseTime.AddDays(i) }),
+		[typeof(AssetAppUpdates)] = AppUpdatesSample,
 		[typeof(IReadOnlyList<string>)] = i => (new JsonArray($"v{i}"), new[] { $"v{i}" }),
 		[typeof(IReadOnlyList<int>)] = i => (new JsonArray(i), new[] { i }),
 		[typeof(IReadOnlyList<double>)] = i => (new JsonArray(i + 0.5), new[] { i + 0.5 }),
@@ -111,6 +111,30 @@ internal static class AsmAssetsTestKit
 		[typeof(IReadOnlyList<DateOnly>)] = i => (new JsonArray($"2019-11-{i % 28 + 1:00}"), new[] { new DateOnly(2019, 11, i % 28 + 1) }),
 		[typeof(IReadOnlyList<JsonElement>)] = i => (new JsonArray(new JsonObject { ["id"] = i }), $$"""[{"id":{{i}}}]"""),
 	};
+
+	private static (JsonNode Node, object Value) AppUpdatesSample(int index)
+	{
+		string[] namespaces = ["domaininfo", "ipgeo", "own_body", "own_header", "ports", "rbls", "screenshot", "ssl", "wtech"];
+		var node = new JsonObject();
+		for (var i = 0; i < namespaces.Length; i++)
+		{
+			node[namespaces[i]] = BaseTime.AddDays(index).AddHours(i).ToString("O");
+		}
+
+		var expected = new AssetAppUpdates
+		{
+			Domaininfo = BaseTime.AddDays(index),
+			Ipgeo = BaseTime.AddDays(index).AddHours(1),
+			OwnBody = BaseTime.AddDays(index).AddHours(2),
+			OwnHeader = BaseTime.AddDays(index).AddHours(3),
+			Ports = BaseTime.AddDays(index).AddHours(4),
+			Rbls = BaseTime.AddDays(index).AddHours(5),
+			Screenshot = BaseTime.AddDays(index).AddHours(6),
+			Ssl = BaseTime.AddDays(index).AddHours(7),
+			Wtech = BaseTime.AddDays(index).AddHours(8)
+		};
+		return (node, expected);
+	}
 
 	/// <summary>Asserts that every property of <paramref name="asset"/> holds its expected value.</summary>
 	public static void ShouldHoldEveryColumn(this Asset asset, IReadOnlyDictionary<PropertyInfo, object> expected)

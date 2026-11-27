@@ -55,6 +55,7 @@ public partial class AsmSourcesTests
 
 		var added = await TestClient.ReadAsync<TenableAsmClient, IReadOnlyList<Source>>((c, ct) => c.Sources.AddCloudflareZonesAsync(new SourceKeyRequest { KeyId = 7 }, ct), $"[{AddedJson}]");
 		added.Should().ContainSingle().Which.Id.Should().Be(21);
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableAsmClient>((c, ct) => c.Sources.AddCloudflareZonesAsync(new SourceKeyRequest { KeyId = 7 }, ct), "POST", "sources/cloudflare/add");
 	}
 
 	[Fact]
@@ -73,5 +74,6 @@ public partial class AsmSourcesTests
 	{
 		var call = await TestClient.CaptureAsync<TenableAsmClient>((c, ct) => c.Sources.AddIpsAsync(["192.0.2.0-192.0.2.255"], ct), BatchJson);
 		call.ShouldBe(HttpMethod.Post, "/api/1.0/sources/ip/add", body: """["192.0.2.0-192.0.2.255"]""");
+		await ShouldBeRefusedWhenReadOnlyAsync<TenableAsmClient>((c, ct) => c.Sources.AddIpsAsync(["192.0.2.1"], ct), "POST", "sources/ip/add");
 	}
 }
