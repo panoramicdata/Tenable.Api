@@ -11,11 +11,11 @@ namespace Tenable.Api;
 /// client is constructed; changing this object afterwards does not affect an existing client.
 /// </summary>
 [SuppressMessage("Major Bug", "S3928:Parameter names used into ArgumentException constructors should match an existing one", Justification = "The options object is the argument: Validate names the invalid option property in ParamName, a contract OptionsTests pin.")]
-public abstract class TenableClientOptionsBase
+public abstract class TenableClientOptions
 {
 	private static readonly TimeSpan MaxTimerDuration = TimeSpan.FromMilliseconds(int.MaxValue);
 
-	private protected TenableClientOptionsBase()
+	private protected TenableClientOptions()
 	{
 	}
 
@@ -28,7 +28,8 @@ public abstract class TenableClientOptionsBase
 	/// <summary>
 	/// When <see langword="true"/>, the client refuses (with <see cref="TenableReadOnlyException"/>, before anything is sent)
 	/// every request that could change Tenable: any method other than GET and HEAD, except the client's documented
-	/// read-only POSTs (searches, list queries with a filter body, and exports that only read).
+	/// read-only POSTs (searches, list queries with a filter body, and exports that only read), and the few GETs that act
+	/// (such as Identity Exposure's test messages and SAML certificate generation).
 	/// </summary>
 	public bool IsReadOnly { get; set; }
 
@@ -88,6 +89,12 @@ public abstract class TenableClientOptionsBase
 	/// </summary>
 	internal abstract bool IsReadOnlyPost(string relativePath);
 
+	/// <summary>
+	/// Whether a GET (or HEAD) to <paramref name="relativePath"/> (relative to the base URL, no leading or trailing slash)
+	/// changes something, such as sending a test message, so a read-only client refuses it.
+	/// </summary>
+	internal abstract bool IsSideEffectGet(string relativePath);
+
 	/// <summary>Throws when the credentials are missing or incomplete.</summary>
 	private protected abstract void ValidateCredentials();
 
@@ -95,7 +102,14 @@ public abstract class TenableClientOptionsBase
 	{
 		ValidateBaseUrl();
 		ValidateCredentials();
-		_ = TenableTransport.NormalizeThumbprint(TrustedServerCertificateThumbprint);
+		if (TenableTransport.NormalizeThumbprint(TrustedServerCertificateThumbprint) is { Length: not 64 })
+		{
+			throw new ArgumentException(
+				"TrustedServerCertificateThumbprint must be a SHA-256 thumbprint (64 hex digits).",
+				nameof(TrustedServerCertificateThumbprint));
+		}
+
+
 		ArgumentOutOfRangeException.ThrowIfNegative(MaxRetries);
 		// The upper bounds are those of CancellationTokenSource.CancelAfter and Task.Delay, which would otherwise throw on
 		// the first request rather than here.
@@ -134,12 +148,21 @@ public abstract class TenableClientOptionsBase
 		}
 	}
 
-	/// <summary>Throws naming <paramref name="name"/> when <paramref name="value"/> is empty.</summary>
+	/// <summary>
+	/// Throws naming <paramref name="name"/> when <paramref name="value"/>, a credential sent in a header, is empty or holds
+	/// a control character: the header is added without validation (ASM's bare key needs that), so a CR LF in a key would
+	/// inject a header line of its own into every request.
+	/// </summary>
 	private protected static void Require(string? value, string name)
 	{
 		if (string.IsNullOrWhiteSpace(value))
 		{
 			throw new ArgumentException($"{name} is required.", name);
+		}
+
+		if (value.Any(char.IsControl))
+		{
+			throw new ArgumentException($"{name} must not contain line breaks or other control characters.", name);
 		}
 	}
 }

@@ -37,7 +37,7 @@ internal static class TestClient
 		};
 
 	/// <summary>Creates a client of type <typeparamref name="TClient"/> sending through <paramref name="transport"/>.</summary>
-	public static TClient Create<TClient>(HttpMessageHandler transport, Action<TenableClientOptionsBase>? tweak = null)
+	public static TClient Create<TClient>(HttpMessageHandler transport, Action<TenableClientOptions>? tweak = null)
 		where TClient : TenableClientBase
 	{
 		TenableClientBase client = typeof(TClient).Name switch
@@ -89,8 +89,8 @@ internal static class TestClient
 		thrown.Which.Message.Should().Be(message);
 	}
 
-	private static TOptions Tweaked<TOptions>(TOptions options, Action<TenableClientOptionsBase>? tweak)
-		where TOptions : TenableClientOptionsBase
+	private static TOptions Tweaked<TOptions>(TOptions options, Action<TenableClientOptions>? tweak)
+		where TOptions : TenableClientOptions
 	{
 		options.MaxRetries = 0;
 		tweak?.Invoke(options);

@@ -13,10 +13,10 @@ namespace Tenable.Api;
 /// </summary>
 /// <remarks>
 /// Authenticate with an API key pair (Settings, My Account, API Keys), sent as
-/// <c>X-ApiKeys: accessKey=&lt;access key&gt;;secretKey=&lt;secret key&gt;</c>. Set <see cref="TenableClientOptionsBase.BaseUrl"/>
+/// <c>X-ApiKeys: accessKey=&lt;access key&gt;;secretKey=&lt;secret key&gt;</c>. Set <see cref="TenableClientOptions.BaseUrl"/>
 /// for another region or FedRAMP (<c>https://fedcloud.tenable.com</c>).
 /// </remarks>
-public sealed class TenableCloudClientOptions : TenableClientOptionsBase
+public sealed class TenableCloudClientOptions : TenableClientOptions
 {
 	/// <summary>The base URL of the Tenable cloud.</summary>
 	public static string DefaultCloudBaseUrl { get; } = "https://cloud.tenable.com/";
@@ -33,13 +33,31 @@ public sealed class TenableCloudClientOptions : TenableClientOptionsBase
 	internal override IReadOnlyList<KeyValuePair<string, string>> AuthenticationHeaders()
 		=> [new("X-ApiKeys", $"accessKey={AccessKey};secretKey={SecretKey}")];
 
-	internal override bool IsReadOnlyPost(string relativePath)
-		=> VulnerabilityManagementReadOnlyPosts.IsMatch(relativePath)
-			|| PlatformReadOnlyPosts.IsMatch(relativePath)
-			|| WebAppScanningReadOnlyPosts.IsMatch(relativePath)
-			|| MsspReadOnlyPosts.IsMatch(relativePath)
-			|| ExposureManagementReadOnlyPosts.IsMatch(relativePath)
-			|| PciAsvReadOnlyPosts.IsMatch(relativePath);
+	// Every product's list, asked in turn (an array rather than ||, so every list is reached by any path no list holds).
+	private static readonly Func<string, bool>[] ReadOnlyPostLists =
+	[
+		VulnerabilityManagementReadOnlyPosts.IsMatch,
+		PlatformReadOnlyPosts.IsMatch,
+		WebAppScanningReadOnlyPosts.IsMatch,
+		MsspReadOnlyPosts.IsMatch,
+		ExposureManagementReadOnlyPosts.IsMatch,
+		PciAsvReadOnlyPosts.IsMatch
+	];
+
+	internal override bool IsReadOnlyPost(string relativePath) => Array.Exists(ReadOnlyPostLists, isMatch => isMatch(relativePath));
+
+	// Every product's GETs that change something, asked in turn as the read-only POSTs are.
+	private static readonly Func<string, bool>[] SideEffectGetLists =
+	[
+		VulnerabilityManagementReadOnlyPosts.IsSideEffectGet,
+		PlatformReadOnlyPosts.IsSideEffectGet,
+		WebAppScanningReadOnlyPosts.IsSideEffectGet,
+		MsspReadOnlyPosts.IsSideEffectGet,
+		ExposureManagementReadOnlyPosts.IsSideEffectGet,
+		PciAsvReadOnlyPosts.IsSideEffectGet
+	];
+
+	internal override bool IsSideEffectGet(string relativePath) => Array.Exists(SideEffectGetLists, isMatch => isMatch(relativePath));
 
 	private protected override void ValidateCredentials()
 	{

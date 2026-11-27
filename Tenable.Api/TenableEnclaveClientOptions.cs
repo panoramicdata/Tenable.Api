@@ -7,20 +7,14 @@ namespace Tenable.Api;
 /// Enclave platform) of one deployment.
 /// </summary>
 /// <remarks>
-/// Set <see cref="TenableClientOptionsBase.BaseUrl"/> to the deployment's full server URL and authenticate with an API
-/// key, sent as the <c>x-apikey</c> header.
+/// Set <see cref="TenableClientOptions.BaseUrl"/> to the deployment's full server URL and authenticate with an API
+/// key (<see cref="TenableApiKeyClientOptions.ApiKey"/>), sent as the <c>x-apikey</c> header.
 /// </remarks>
-public sealed class TenableEnclaveClientOptions : TenableClientOptionsBase
+public sealed class TenableEnclaveClientOptions : TenableApiKeyClientOptions
 {
-	/// <summary>The Enclave API key.</summary>
-	public string? ApiKey { get; set; }
-
-	/// <inheritdoc />
-	private protected override string? DefaultBaseUrl => null;
-
-	internal override IReadOnlyList<KeyValuePair<string, string>> AuthenticationHeaders() => [new("x-apikey", ApiKey!)];
+	private protected override string ApiKeyHeader => "x-apikey";
 
 	internal override bool IsReadOnlyPost(string relativePath) => EnclaveReadOnlyPosts.IsMatch(relativePath);
 
-	private protected override void ValidateCredentials() => Require(ApiKey, nameof(ApiKey));
+	internal override bool IsSideEffectGet(string relativePath) => EnclaveReadOnlyPosts.IsSideEffectGet(relativePath);
 }

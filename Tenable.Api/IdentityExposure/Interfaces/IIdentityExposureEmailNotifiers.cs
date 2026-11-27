@@ -59,8 +59,8 @@ public interface IIdentityExposureEmailNotifiers
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>A task that completes when the message is sent.</returns>
 	/// <remarks>
-	/// Requires <c>read:email-notifier</c>. <b>Caution:</b> this GET sends a real email, and a read-only client does not
-	/// refuse it, because read-only mode lets every GET through.
+	/// Requires <c>read:email-notifier</c>. <b>Caution:</b> this GET sends a real email, so a read-only client refuses it
+	/// like a write.
 	/// </remarks>
 	[Get("api/email-notifiers/test-message/{id}")]
 	Task SendSavedTestAsync(int id, CancellationToken cancellationToken);

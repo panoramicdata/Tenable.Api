@@ -1,7 +1,7 @@
 namespace Tenable.Api;
 
 /// <summary>
-/// Raised, before anything is sent, when a client created with <see cref="TenableClientOptionsBase.IsReadOnly"/> is asked
+/// Raised, before anything is sent, when a client created with <see cref="TenableClientOptions.IsReadOnly"/> is asked
 /// to make a request that could change Tenable.
 /// </summary>
 /// <param name="method">The refused HTTP method.</param>
