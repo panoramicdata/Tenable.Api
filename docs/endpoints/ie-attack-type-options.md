@@ -4,5 +4,5 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/profiles/{profileId}/attack-types/{attackTypeId}/attack-type-options` | | |
-| POST | `api/profiles/{profileId}/attack-types/{attackTypeId}/attack-type-options` | | |
+| GET | `api/profiles/{profileId}/attack-types/{attackTypeId}/attack-type-options` | `IIdentityExposureAttackTypeOptions.ListAsync` | `IdentityExposureAttackTypeOptionsTests.List_SendsStageAndReadsOptions` |
+| POST | `api/profiles/{profileId}/attack-types/{attackTypeId}/attack-type-options` | `IIdentityExposureAttackTypeOptions.CreateAsync` | `IdentityExposureAttackTypeOptionsTests.Create_PostsOptionsAndIsRefusedWhenReadOnly` |

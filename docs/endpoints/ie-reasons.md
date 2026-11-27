@@ -4,7 +4,7 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/profiles/{profileId}/checkers/{checkerId}/reasons` | | |
-| GET | `api/profiles/{profileId}/infrastructures/{infrastructureId}/directories/{directoryId}/events/{eventId}/reasons` | | |
-| GET | `api/reasons` | | |
-| GET | `api/reasons/{id}` | | |
+| GET | `api/profiles/{profileId}/checkers/{checkerId}/reasons` | `IIdentityExposureReasons.ListByCheckerAsync` | `IdentityExposureReasonsTests.ListByChecker_SendsPathAndReadsReasons` |
+| GET | `api/profiles/{profileId}/infrastructures/{infrastructureId}/directories/{directoryId}/events/{eventId}/reasons` | `IIdentityExposureReasons.ListByEventAsync` | `IdentityExposureReasonsTests.ListByEvent_SendsPath` |
+| GET | `api/reasons` | `IIdentityExposureReasons.ListAsync` | `IdentityExposureReasonsTests.List_SendsGet` |
+| GET | `api/reasons/{id}` | `IIdentityExposureReasons.GetAsync` | `IdentityExposureReasonsTests.Get_SendsIdAndReadsReason` |

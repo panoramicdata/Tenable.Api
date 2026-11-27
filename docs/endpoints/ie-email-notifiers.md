@@ -4,10 +4,10 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/email-notifiers` | | |
-| POST | `api/email-notifiers` | | |
-| GET | `api/email-notifiers/{id}` | | |
-| PATCH | `api/email-notifiers/{id}` | | |
-| DELETE | `api/email-notifiers/{id}` | | |
-| POST | `api/email-notifiers/test-message` | | |
-| GET | `api/email-notifiers/test-message/{id}` | | |
+| GET | `api/email-notifiers` | `IIdentityExposureEmailNotifiers.ListAsync` | `IdentityExposureEmailNotifiersTests.List_SendsGetAndReadsNotifiers` |
+| POST | `api/email-notifiers` | `IIdentityExposureEmailNotifiers.CreateAsync` | `IdentityExposureEmailNotifiersTests.Create_PostsArrayOfNotifiers` |
+| GET | `api/email-notifiers/{id}` | `IIdentityExposureEmailNotifiers.GetAsync` | `IdentityExposureEmailNotifiersTests.Get_SendsIdAndReadsNotifier` |
+| PATCH | `api/email-notifiers/{id}` | `IIdentityExposureEmailNotifiers.UpdateAsync` | `IdentityExposureEmailNotifiersTests.Update_PatchesOnlyTheGivenFields` |
+| DELETE | `api/email-notifiers/{id}` | `IIdentityExposureEmailNotifiers.DeleteAsync` | `IdentityExposureEmailNotifiersTests.Delete_SendsDelete` |
+| POST | `api/email-notifiers/test-message` | `IIdentityExposureEmailNotifiers.SendTestAsync` | `IdentityExposureEmailNotifiersTests.SendTest_PostsUnsavedSettings` |
+| GET | `api/email-notifiers/test-message/{id}` | `IIdentityExposureEmailNotifiers.SendSavedTestAsync` | `IdentityExposureEmailNotifiersTests.SendSavedTest_SendsGet` |
