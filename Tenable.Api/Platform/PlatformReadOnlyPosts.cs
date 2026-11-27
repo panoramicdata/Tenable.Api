@@ -27,7 +27,7 @@ internal static partial class PlatformReadOnlyPosts
 	/// </summary>
 	public static bool IsSideEffectGet(string relativePath) => SideEffectGets().IsMatch(relativePath);
 
-	// One alternative per GET that changes something; placeholders as [^/]+.
-	[GeneratedRegex(@"^(?!)$", RegexOptions.CultureInvariant)]
+	// One alternative per GET that changes something; placeholders as [^/]+. Refused to be safe: the ARM template carries storage and automation keys, and Tenable does not say whether building it issues or rotates them.
+	[GeneratedRegex(@"^settings/connectors/azure-fa/[^/]+/arm-template$", RegexOptions.CultureInvariant)]
 	private static partial Regex SideEffectGets();
 }

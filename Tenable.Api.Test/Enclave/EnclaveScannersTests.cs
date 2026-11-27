@@ -79,7 +79,7 @@ public class EnclaveScannersTests
 	{
 		var stub = new StubHandler();
 		stub.EnqueueFile(Encoding.UTF8.GetBytes("binary"), "application/octet-stream", "scanner.tar.gz");
-		using var client = TestClient.Create<TenableEnclaveClient>(stub, o => o.IsReadOnly = true);
+		using var client = TestClient.Create<TenableEnclaveClient>(stub);
 		using var content = await client.Scanners.DownloadAsync(ScannerId, TestContext.Current.CancellationToken);
 
 		(await content.ReadAsStringAsync(TestContext.Current.CancellationToken)).Should().Be("binary");

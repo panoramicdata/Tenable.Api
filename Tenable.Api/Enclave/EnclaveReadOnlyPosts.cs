@@ -25,7 +25,7 @@ internal static partial class EnclaveReadOnlyPosts
 	/// </summary>
 	public static bool IsSideEffectGet(string relativePath) => SideEffectGets().IsMatch(relativePath);
 
-	// One alternative per GET that changes something; placeholders as [^/]+.
-	[GeneratedRegex(@"^(?!)$", RegexOptions.CultureInvariant)]
+	// One alternative per GET that changes something; placeholders as [^/]+. Refused to be safe: a deployment scanner's download carries its token, and Tenable does not say whether producing it renews the token.
+	[GeneratedRegex(@"^public/consec/api/v1/scanners/[^/]+/download$", RegexOptions.CultureInvariant)]
 	private static partial Regex SideEffectGets();
 }
