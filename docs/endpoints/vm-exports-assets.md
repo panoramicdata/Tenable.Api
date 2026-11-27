@@ -4,9 +4,9 @@ Client: `TenableCloudClient.VulnerabilityManagement`. Source: the `vulnerability
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `assets/export` | | |
-| POST | `assets/export/{export_uuid}/cancel` | | |
-| GET | `assets/export/{export_uuid}/chunks/{chunk_id}` | | |
-| GET | `assets/export/{export_uuid}/status` | | |
-| GET | `assets/export/status` | | |
-| POST | `assets/v2/export` | | |
+| POST | `assets/export` | `IVmAssetExports.ExportAsync` | `VmAssetExportsTests.Export_PostsChunkSizeAndFiltersAndIsAllowedWhenReadOnly` |
+| POST | `assets/export/{export_uuid}/cancel` | `IVmAssetExports.CancelAsync` | `VmAssetExportsTests.Cancel_PostsCancelAndIsRefusedWhenReadOnly` |
+| GET | `assets/export/{export_uuid}/chunks/{chunk_id}` | `IVmAssetExports.DownloadChunkAsync`, `IVmAssetExports.DownloadChunkV2Async` | `VmAssetExportsTests.DownloadChunk_GetsVersion1ChunkAndMapsEveryField`, `VmAssetExportsTests.DownloadChunkV2_GetsVersion2ChunkAndMapsEveryField` |
+| GET | `assets/export/{export_uuid}/status` | `IVmAssetExports.GetStatusAsync` | `VmAssetExportsTests.GetStatus_GetsStatusAndMapsEveryField` |
+| GET | `assets/export/status` | `IVmAssetExports.ListJobsAsync` | `VmAssetExportsTests.ListJobs_GetsJobsAndMapsEveryField` |
+| POST | `assets/v2/export` | `IVmAssetExports.ExportV2Async` | `VmAssetExportsTests.ExportV2_PostsTypesAndIsAllowedWhenReadOnly` |
