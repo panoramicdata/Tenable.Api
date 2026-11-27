@@ -23,7 +23,6 @@ em-inventory
 em-inventory-exports
 em-tags
 enclave-exports
-enclave-global-settings
 enclave-images
 enclave-layers
 enclave-license
@@ -100,7 +99,6 @@ platform-ot-connectors
 platform-permissions
 platform-profiles
 platform-recast-rules
-platform-scanner-config
 platform-scanner-groups
 platform-scanner-profiles
 platform-scanner-tasks
