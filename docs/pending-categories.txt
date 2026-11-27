@@ -22,15 +22,6 @@ em-exposure-view
 em-inventory
 em-inventory-exports
 em-tags
-enclave-exports
-enclave-images
-enclave-layers
-enclave-license
-enclave-packages
-enclave-queries
-enclave-scanners
-enclave-scans
-enclave-vulnerabilities
 ie-about
 ie-ad-objects
 ie-alerts

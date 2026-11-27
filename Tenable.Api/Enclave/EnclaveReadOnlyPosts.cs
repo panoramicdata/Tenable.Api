@@ -9,6 +9,13 @@ internal static partial class EnclaveReadOnlyPosts
 	public static bool IsMatch(string relativePath) => Pattern().IsMatch(relativePath);
 
 	// One alternative per read-only POST path; placeholders as [^/]+.
-	[GeneratedRegex(@"^(?!)$", RegexOptions.CultureInvariant)]
+	[GeneratedRegex(
+		@"^public/consec/api/v1/(?:"
+			+ @"images/search|images/search/count|layers/search|layers/search/count|packages/search|packages/search/count"
+			+ @"|vulns/search|vulns/search/count|scans/search|scanners/search"
+			+ @"|exports/images/layers|exports/images/packages|exports/images/vulns"
+			+ @"|exports/vulns/images|exports/vulns/layers|exports/vulns/packages|exports/sbom"
+			+ @")$",
+		RegexOptions.CultureInvariant)]
 	private static partial Regex Pattern();
 }
