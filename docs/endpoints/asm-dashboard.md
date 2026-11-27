@@ -4,4 +4,4 @@ Client: `TenableAsmClient`. Source: the `asmcloudtenablecom-api-docs-oas3.json` 
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `dashboard` | | |
+| POST | `dashboard` | `IAsmDashboard.GetAsync` | `AsmDashboardTests.Get_PostsColumnsAndFilters` |
