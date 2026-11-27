@@ -67,16 +67,6 @@ ie-syslog
 ie-topology
 ie-users
 ie-widgets
-mssp-account-groups
-mssp-accounts
-mssp-child-containers
-mssp-dashboards
-mssp-domains
-mssp-filters
-mssp-license
-mssp-logos
-mssp-partners
-mssp-resource-links
 platform-access-control-api
 platform-access-control-groups
 platform-access-control-permissions
