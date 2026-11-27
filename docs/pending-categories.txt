@@ -79,14 +79,10 @@ mssp-partners
 mssp-resource-links
 pci-attestations
 pci-scans
-platform-access-control-api
 platform-access-control-groups
 platform-access-control-permissions
 platform-access-control-roles
 platform-access-control-users
-platform-access-groups-v1
-platform-access-groups-v2
-platform-activity-log
 platform-agent-config
 platform-agent-exclusions
 platform-agent-groups
@@ -97,7 +93,6 @@ platform-credentials
 platform-exclusions
 platform-networks
 platform-ot-connectors
-platform-permissions
 platform-profiles
 platform-recast-rules
 platform-scanner-config
@@ -105,9 +100,7 @@ platform-scanner-groups
 platform-scanner-profiles
 platform-scanner-tasks
 platform-scanners
-platform-server
 platform-tags
-platform-target-groups
 vm-asset-attributes
 vm-assets
 vm-editor
