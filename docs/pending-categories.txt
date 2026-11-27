@@ -23,7 +23,6 @@ platform-scanners
 platform-tags
 vm-exposure-response-combinations
 vm-exposure-response-initiatives
-vm-policies
 vm-remediation-goals
 vm-remediation-projects
 vm-shared-collections
