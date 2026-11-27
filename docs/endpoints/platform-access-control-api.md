@@ -4,5 +4,5 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `access-control/v1/api-security-settings` | | |
-| PUT | `access-control/v1/api-security-settings` | | |
+| GET | `access-control/v1/api-security-settings` | `IPlatformApiSecurity.GetAsync` | `PlatformApiSecurityTests.Get_GetsAndReadsSettings` |
+| PUT | `access-control/v1/api-security-settings` | `IPlatformApiSecurity.UpdateAsync` | `PlatformApiSecurityTests.Update_PutsSettings` |
