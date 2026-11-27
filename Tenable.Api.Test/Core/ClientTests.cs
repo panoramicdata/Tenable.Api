@@ -143,6 +143,17 @@ public class ClientTests
 	}
 
 	[Fact]
+	public async Task ARedirectTheTransportDoesNotFollow_IsRaisedAsAnError()
+	{
+		using var client = TestClient.Create<TenableCloudClient>(TestClient.Stub("", HttpStatusCode.Found));
+
+		var thrown = await FluentActions.Awaiting(() => client.For<IProbe>().GetAsync("5", Ct)).Should().ThrowAsync<TenableApiException>();
+
+		thrown.Which.StatusCode.Should().Be(HttpStatusCode.Found);
+		thrown.Which.Message.Should().Be("HTTP 302 (Found)");
+	}
+
+	[Fact]
 	public void CloudProductGroups_AreCreatedOnce_OverTheClient()
 	{
 		using var client = TestClient.Create<TenableCloudClient>(new StubHandler());

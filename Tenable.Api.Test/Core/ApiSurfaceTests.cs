@@ -85,7 +85,11 @@ public partial class ApiSurfaceTests
 
 	/// <summary>The clients and the cloud product groups, whose properties are the endpoint groups.</summary>
 	private static readonly List<Type> GroupOwners =
-		[.. ExportedTypes.Where(t => t.IsClass && (t.IsSubclassOf(typeof(TenableClientBase)) || t.FullName == $"{t.Namespace}.{t.Namespace!.Split('.')[^1]}Api"))];
+		[.. ExportedTypes.Where(t => t.IsClass && (t.IsSubclassOf(typeof(TenableClientBase)) || IsProductGroup(t)))];
+
+	/// <summary>Whether <paramref name="type"/> is a cloud product group: <c>Tenable.Api.&lt;Folder&gt;.&lt;Folder&gt;Api</c>.</summary>
+	private static bool IsProductGroup(Type type)
+		=> type.Namespace!.Split('.') is ["Tenable", "Api", var folder] && type.Name == folder + "Api";
 
 	[Fact]
 	public void PropertyNames_AreUniqueWithinEachClientAndProductGroup()

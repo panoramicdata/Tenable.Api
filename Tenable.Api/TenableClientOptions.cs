@@ -143,7 +143,8 @@ public abstract class TenableClientOptions
 
 	/// <summary>
 	/// Throws naming <paramref name="name"/> when <paramref name="value"/>, a credential sent in a header, is empty or holds
-	/// a control character (a line break pasted with a key would otherwise hang or corrupt every request).
+	/// a control character: the header is added without validation (ASM's bare key needs that), so a CR LF in a key would
+	/// inject a header line of its own into every request.
 	/// </summary>
 	private protected static void Require(string? value, string name)
 	{

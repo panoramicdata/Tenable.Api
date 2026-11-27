@@ -121,6 +121,11 @@ public sealed class ProbeForm
 	[AliasAs("ids")]
 	[JsonPropertyName("ids")]
 	public IReadOnlyList<int>? Ids { get; init; }
+
+	[AliasAs("names")]
+	[JsonPropertyName("names")]
+	[Query(CollectionFormat.Csv)]
+	public IReadOnlyList<string>? Names { get; init; }
 }
 
 public sealed record ProbeTag([property: JsonPropertyName("name")] string Name, [property: JsonPropertyName("colour")] ProbeColour Colour);

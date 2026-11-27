@@ -94,13 +94,14 @@ public class RequestEncodingTests
 				Day = new DateOnly(2026, 3, 4),
 				Since = new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero),
 				Score = 0.25,
-				Ids = [1, 2]
+				Ids = [1, 2],
+				Names = ["x", "y"]
 			},
 			ct));
 
 		call.ContentType.Should().Be(RecordedCallAssertions.Form);
 		Uri.UnescapeDataString(call.Body!.Replace('+', ' ')).Should().Be(
-			"name=a b&enabled=true&colour=dark-red&day=2026-03-04&since=2026-01-02T03:04:05Z&score=0.25&ids=1&ids=2");
+			"name=a b&enabled=true&colour=dark-red&day=2026-03-04&since=2026-01-02T03:04:05Z&score=0.25&ids=1&ids=2&names=x,y");
 		(await SendAsync((p, ct) => p.PostFormAsync(new ProbeForm { Name = "only" }, ct))).Body.Should().Be("name=only");
 	}
 
