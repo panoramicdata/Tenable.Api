@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Tenable.Api.Platform.Models.Connectors;
-using Tenable.Api.Platform.Models.Queries;
+using Tenable.Api.Platform.Models.Paging;
 
 namespace Tenable.Api.Test.Platform;
 
@@ -32,7 +32,7 @@ public class PlatformCloudConnectorsTests
 	public async Task List_SendsOptionsAndReadsConnectors()
 	{
 		var response = $$"""{"connectors": [{{ConnectorJson}}], "pagination": {"total": 1, "limit": 10, "offset": 5, "sort": []} }""";
-		var call = await TestClient.CaptureAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.ListAsync(new ConnectorListOptions { Limit = 10, Offset = 5, Sort = "name:asc" }, ct), response);
+		var call = await TestClient.CaptureAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.ListAsync(new PlatformListOptions { Limit = 10, Offset = 5, Sort = "name:asc" }, ct), response);
 		call.ShouldBe(HttpMethod.Get, "/settings/connectors", "?limit=10&offset=5&sort=name%3Aasc");
 
 		var list = await ReadWhenReadOnlyAsync<TenableCloudClient, ConnectorList>((c, ct) => c.Platform.CloudConnectors.ListAsync(null, ct), response);

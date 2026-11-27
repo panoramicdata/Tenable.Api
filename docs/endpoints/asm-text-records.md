@@ -4,4 +4,4 @@ Client: `TenableAsmClient`. Source: the `asmcloudtenablecom-api-docs-oas3.json` 
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `txt-records/search` | | |
+| POST | `txt-records/search` | `IAsmTxtRecords.SearchAsync` | `AsmTxtRecordsTests.Search_PostsFiltersAndReadsRecords` |

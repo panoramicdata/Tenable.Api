@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using Tenable.Api.Platform.Models.Queries;
+using Tenable.Api.Platform.Models.Paging;
 
 namespace Tenable.Api.Platform.Models.Networks;
 

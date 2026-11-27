@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Tenable.Api.Platform.Models.Paging;
 using Tenable.Api.Platform.Models.Queries;
 using Tenable.Api.Platform.Models.Tags;
 

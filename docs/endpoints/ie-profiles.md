@@ -4,11 +4,11 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/profiles` | | |
-| POST | `api/profiles` | | |
-| GET | `api/profiles/{id}` | | |
-| PATCH | `api/profiles/{id}` | | |
-| DELETE | `api/profiles/{id}` | | |
-| POST | `api/profiles/{id}/commit` | | |
-| POST | `api/profiles/{id}/unstage` | | |
-| POST | `api/profiles/from/{fromId}` | | |
+| GET | `api/profiles` | `IIdentityExposureProfiles.ListAsync` | `IdentityExposureProfilesTests.List_SendsGetAndReadsProfiles` |
+| POST | `api/profiles` | `IIdentityExposureProfiles.CreateAsync` | `IdentityExposureProfilesTests.Create_PostsArrayOfProfiles` |
+| GET | `api/profiles/{id}` | `IIdentityExposureProfiles.GetAsync` | `IdentityExposureProfilesTests.Get_SendsIdAndReadsProfile` |
+| PATCH | `api/profiles/{id}` | `IIdentityExposureProfiles.UpdateAsync` | `IdentityExposureProfilesTests.Update_PatchesOnlyTheGivenFields` |
+| DELETE | `api/profiles/{id}` | `IIdentityExposureProfiles.DeleteAsync` | `IdentityExposureProfilesTests.Delete_Commit_Unstage_SendTheirRequests` |
+| POST | `api/profiles/{id}/commit` | `IIdentityExposureProfiles.CommitAsync` | `IdentityExposureProfilesTests.Delete_Commit_Unstage_SendTheirRequests` |
+| POST | `api/profiles/{id}/unstage` | `IIdentityExposureProfiles.UnstageAsync` | `IdentityExposureProfilesTests.Delete_Commit_Unstage_SendTheirRequests` |
+| POST | `api/profiles/from/{fromId}` | `IIdentityExposureProfiles.CopyAsync` | `IdentityExposureProfilesTests.Copy_PostsNameAndDirectoriesAndReadsProfile` |

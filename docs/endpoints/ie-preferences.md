@@ -4,5 +4,5 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/preferences` | | |
-| PATCH | `api/preferences` | | |
+| GET | `api/preferences` | `IIdentityExposurePreferences.GetAsync` | `IdentityExposurePreferencesTests.Get_SendsGetAndReadsPreferences` |
+| PATCH | `api/preferences` | `IIdentityExposurePreferences.UpdateAsync` | `IdentityExposurePreferencesTests.Update_PatchesLanguageAndIsRefusedWhenReadOnly` |

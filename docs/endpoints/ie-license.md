@@ -4,6 +4,6 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/license` | | |
-| POST | `api/license` | | |
-| GET | `api/license/product-association` | | |
+| GET | `api/license` | `IIdentityExposureLicense.GetAsync` | `IdentityExposureLicenseTests.Get_SendsGetAndReadsLicense` |
+| POST | `api/license` | `IIdentityExposureLicense.UploadAsync` | `IdentityExposureLicenseTests.Upload_PostsLicenseAndIsRefusedWhenReadOnly` |
+| GET | `api/license/product-association` | `IIdentityExposureLicense.GetProductAssociationAsync` | `IdentityExposureLicenseTests.GetProductAssociation_SendsGetAndReadsAssociation` |

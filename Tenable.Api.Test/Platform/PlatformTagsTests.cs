@@ -1,5 +1,5 @@
 using System.Net;
-using Tenable.Api.Platform.Models.Queries;
+using Tenable.Api.Platform.Models.Paging;
 using Tenable.Api.Platform.Models.Tags;
 
 namespace Tenable.Api.Test.Platform;
@@ -76,7 +76,7 @@ public partial class PlatformTagsTests
 	public async Task ListCategories_SendsOptionsAndReadsCategories()
 	{
 		var response = $$"""{"categories": [{{CategoryJson}}], "pagination": {"offset": 0, "limit": 5000, "total": 4, "sort": [{"name": "name", "order": "asc"}]} }""";
-		var options = new TagCategoryListOptions { Filter = "name:eq:Location", FilterType = "or", Limit = 5000 };
+		var options = new PlatformFilteredListOptions { Filters = ["name:eq:Location"], FilterType = "or", Limit = 5000 };
 		var call = await TestClient.CaptureAsync<TenableCloudClient>((c, ct) => c.Platform.Tags.ListCategoriesAsync(options, ct), response);
 		call.ShouldBe(HttpMethod.Get, "/tags/categories", "?f=name%3Aeq%3ALocation&ft=or&limit=5000");
 

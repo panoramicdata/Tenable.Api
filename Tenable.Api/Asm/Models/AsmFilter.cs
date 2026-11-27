@@ -20,6 +20,12 @@ public sealed class AsmFilter
 	[JsonPropertyName("value")]
 	public string? Value { get; init; }
 
+	/// <summary>
+	/// The unit of a relative date value (<c>endLabel</c>), such as <c>days ago</c> with <see cref="Value"/> <c>2</c>.
+	/// </summary>
+	[JsonPropertyName("endLabel")]
+	public string? EndLabel { get; init; }
+
 	/// <summary>Filters that must all match (<c>and</c>).</summary>
 	[JsonPropertyName("and")]
 	public IReadOnlyList<AsmFilter>? And { get; init; }

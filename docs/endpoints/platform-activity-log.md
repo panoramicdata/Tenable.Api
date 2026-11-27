@@ -4,4 +4,4 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `audit-log/v1/events` | | |
+| GET | `audit-log/v1/events` | `IPlatformActivityLog.ListAsync` | `PlatformActivityLogTests.List_SendsRepeatedFiltersAndOptions` |

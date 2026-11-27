@@ -1,10 +1,10 @@
 using Refit;
-using Tenable.Api.Platform.Models.Queries;
+using Tenable.Api.Platform.Models.Paging;
 
 namespace Tenable.Api.Platform.Models.Tags;
 
 /// <summary>Optional query parameters of <c>GET tags/values</c>.</summary>
-public sealed class TagValueListOptions : FilteredListOptionsBase
+public sealed class TagValueListOptions : PlatformFilteredListOptions
 {
 	/// <summary>Text to search for (<c>w</c>), in the fields <see cref="WildcardFields"/> names.</summary>
 	[AliasAs("w")]

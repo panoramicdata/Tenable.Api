@@ -1,4 +1,4 @@
-using Tenable.Api.Platform.Models.Connectors;
+using Tenable.Api.Platform.Models.Paging;
 using Tenable.Api.Platform.Models.RecastRules;
 using Tenable.Api.Platform.Models.Tags;
 
@@ -11,7 +11,7 @@ public class PlatformSettingsReadTests(TenableFixture fixture)
 	public async Task CloudConnectors_AreListedAndRead()
 	{
 		var ct = TestContext.Current.CancellationToken;
-		var list = await fixture.Cloud.Platform.CloudConnectors.ListAsync(new ConnectorListOptions { Limit = 5 }, ct);
+		var list = await fixture.Cloud.Platform.CloudConnectors.ListAsync(new PlatformListOptions { Limit = 5 }, ct);
 		list.Connectors.Should().HaveCountLessThanOrEqualTo(5);
 
 		if (list.Connectors.FirstOrDefault(c => c.Id is not null) is { } first)
@@ -40,7 +40,7 @@ public class PlatformSettingsReadTests(TenableFixture fixture)
 	public async Task Tags_AreListedAndRead()
 	{
 		var ct = TestContext.Current.CancellationToken;
-		var categories = await fixture.Cloud.Platform.Tags.ListCategoriesAsync(new TagCategoryListOptions { Limit = 5 }, ct);
+		var categories = await fixture.Cloud.Platform.Tags.ListCategoriesAsync(new PlatformFilteredListOptions { Limit = 5 }, ct);
 		if (categories.Categories.FirstOrDefault(c => c.Uuid is not null) is { } category)
 		{
 			(await fixture.Cloud.Platform.Tags.GetCategoryAsync(Guid.Parse(category.Uuid!), ct)).Uuid.Should().Be(category.Uuid);

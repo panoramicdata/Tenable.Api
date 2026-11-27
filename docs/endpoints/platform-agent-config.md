@@ -4,5 +4,5 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scanners/null/agents/config` | | |
-| PUT | `scanners/null/agents/config` | | |
+| GET | `scanners/null/agents/config` | `IPlatformAgentConfig.GetAsync` | `PlatformAgentConfigTests.Get_GetsAndReadsConfig` |
+| PUT | `scanners/null/agents/config` | `IPlatformAgentConfig.UpdateAsync` | `PlatformAgentConfigTests.Update_PutsOnlyTheSettingsGiven` |

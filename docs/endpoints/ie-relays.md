@@ -4,4 +4,4 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/relays/linking-key` | | |
+| GET | `api/relays/linking-key` | `IIdentityExposureRelays.GetLinkingKeyAsync` | `IdentityExposureRelaysTests.GetLinkingKey_SendsGetAndReadsKey` |

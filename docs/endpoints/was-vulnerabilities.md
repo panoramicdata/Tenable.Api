@@ -4,5 +4,5 @@ Client: `TenableCloudClient.WebAppScanning`. Source: the `web-app-scanning.json`
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `was/v2/vulnerabilities/{vuln_id}` | | |
-| POST | `was/v2/vulnerabilities/search` | | |
+| GET | `was/v2/vulnerabilities/{vuln_id}` | `IWasVulnerabilities.GetAsync` | `WasVulnerabilitiesTests.Get_ReadsVulnerability` |
+| POST | `was/v2/vulnerabilities/search` | `IWasVulnerabilities.SearchAsync` | `WasVulnerabilitiesTests.Search_PostsFilterAndIsAllowedWhenReadOnly` |

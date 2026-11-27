@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Refit;
 using Tenable.Api.Platform.Models.Connectors;
+using Tenable.Api.Platform.Models.Paging;
 
 namespace Tenable.Api.Platform.Interfaces;
 
@@ -15,7 +16,7 @@ public interface IPlatformCloudConnectors
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>One page of connectors.</returns>
 	[Get("settings/connectors")]
-	Task<ConnectorList> ListAsync([Query] ConnectorListOptions? options, CancellationToken cancellationToken);
+	Task<ConnectorList> ListAsync([Query] PlatformListOptions? options, CancellationToken cancellationToken);
 
 	/// <summary>Creates a cloud connector (<c>POST settings/connectors</c>).</summary>
 	/// <param name="request">The connector, with its account credentials.</param>

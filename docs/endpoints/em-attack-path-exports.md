@@ -4,8 +4,8 @@ Client: `TenableCloudClient.ExposureManagement`. Source: the `exposure-managemen
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/v1/export/{export_id}/download` | | |
-| GET | `api/v1/export/{export_id}/status` | | |
-| POST | `api/v1/export/attack-path` | | |
-| POST | `api/v1/export/attack-technique` | | |
-| POST | `api/v1/export/mitre-heatmap` | | |
+| GET | `api/v1/export/{export_id}/download` | `IExposureAttackPathExports.DownloadAsync` | `ExposureAttackPathExportsTests.Download_ReturnsTheFile` |
+| GET | `api/v1/export/{export_id}/status` | `IExposureAttackPathExports.GetStatusAsync` | `ExposureAttackPathExportsTests.GetStatus_ReadsStatus` |
+| POST | `api/v1/export/attack-path` | `IExposureAttackPathExports.ExportPathsAsync` | `ExposureAttackPathExportsTests.ExportPaths_PostsEveryFieldAndIsAllowedWhenReadOnly` |
+| POST | `api/v1/export/attack-technique` | `IExposureAttackPathExports.ExportTechniquesAsync` | `ExposureAttackPathExportsTests.ExportTechniques_PostsEveryFieldAndIsAllowedWhenReadOnly` |
+| POST | `api/v1/export/mitre-heatmap` | `IExposureAttackPathExports.ExportMitreHeatmapAsync` | `ExposureAttackPathExportsTests.ExportMitreHeatmap_PostsEveryFieldAndIsAllowedWhenReadOnly` |

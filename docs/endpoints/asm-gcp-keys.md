@@ -4,4 +4,4 @@ Client: `TenableAsmClient`. Source: the `asmcloudtenablecom-api-docs-oas3.json` 
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| POST | `business/gcp-keys/keyless` | | |
+| POST | `business/gcp-keys/keyless` | `IAsmGcpKeys.CreateKeylessAsync` | `AsmGcpKeysTests.CreateKeyless_PostsMultipart` |

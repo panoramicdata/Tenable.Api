@@ -1,6 +1,6 @@
 using System.Net;
 using Tenable.Api.Platform.Models.Networks;
-using Tenable.Api.Platform.Models.Queries;
+using Tenable.Api.Platform.Models.Paging;
 using Tenable.Api.Platform.Models.Scanners;
 using static Tenable.Api.Test.Support.PlatformScannersTestKit;
 
@@ -22,9 +22,9 @@ public class PlatformNetworksTests
 	public async Task List_SendsOptionsAndReadsNetworks()
 	{
 		var response = $$"""{"networks": [{{NetworkJson}}], "pagination": {"total": 2, "limit": 50, "offset": 0, "sort": [{"name": "name", "order": "asc"}]} }""";
-		var options = new NetworkListOptions { Filter = "name:match:office", FilterType = "and", Limit = 50, Offset = 10, Sort = "name:asc", IncludeDeleted = true };
+		var options = new NetworkListOptions { Filters = ["name:match:office", "name:match:hq"], FilterType = "and", Limit = 50, Offset = 10, Sort = "name:asc", IncludeDeleted = true };
 		var call = await TestClient.CaptureAsync<TenableCloudClient>((c, ct) => c.Platform.Networks.ListAsync(options, ct), response);
-		call.ShouldBe(HttpMethod.Get, "/networks", "?includeDeleted=true&f=name%3Amatch%3Aoffice&ft=and&limit=50&offset=10&sort=name%3Aasc");
+		call.ShouldBe(HttpMethod.Get, "/networks", "?includeDeleted=true&f=name%3Amatch%3Aoffice&f=name%3Amatch%3Ahq&ft=and&limit=50&offset=10&sort=name%3Aasc");
 
 		var list = await ReadWhenReadOnlyAsync<TenableCloudClient, NetworkList>((c, ct) => c.Platform.Networks.ListAsync(null, ct), response);
 		list.Pagination.Should().BeEquivalentTo(new ListPagination { Total = 2, Limit = 50, Offset = 0, Sort = [new ListSort { Name = "name", Order = "asc" }] });

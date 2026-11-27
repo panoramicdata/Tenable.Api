@@ -1,4 +1,5 @@
 using Refit;
+using Tenable.Api.Platform.Models.Paging;
 using Tenable.Api.Platform.Models.Tags;
 
 namespace Tenable.Api.Platform.Interfaces;
@@ -34,7 +35,7 @@ public interface IPlatformTags
 	/// <param name="cancellationToken">A cancellation token.</param>
 	/// <returns>One page of categories.</returns>
 	[Get("tags/categories")]
-	Task<TagCategoryList> ListCategoriesAsync([Query] TagCategoryListOptions? options, CancellationToken cancellationToken);
+	Task<TagCategoryList> ListCategoriesAsync([Query] PlatformFilteredListOptions? options, CancellationToken cancellationToken);
 
 	/// <summary>Creates a tag category (<c>POST tags/categories</c>).</summary>
 	/// <param name="request">The category.</param>

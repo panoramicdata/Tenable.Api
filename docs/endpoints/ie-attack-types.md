@@ -4,4 +4,4 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/attack-types` | | |
+| GET | `api/attack-types` | `IIdentityExposureAttackTypes.ListAsync` | `IdentityExposureAttackTypesTests.List_SendsGetAndReadsAttackTypes` |

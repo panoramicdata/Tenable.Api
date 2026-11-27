@@ -4,5 +4,5 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `server/properties` | | |
-| GET | `server/status` | | |
+| GET | `server/properties` | `IPlatformServer.GetPropertiesAsync` | `PlatformServerTests.GetProperties_GetsAndReadsEveryField` |
+| GET | `server/status` | `IPlatformServer.GetStatusAsync` | `PlatformServerTests.GetStatus_GetsAndReadsStatus` |
