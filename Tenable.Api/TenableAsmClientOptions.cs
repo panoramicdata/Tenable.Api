@@ -31,6 +31,6 @@ public sealed partial class TenableAsmClientOptions : TenableClientOptions
 
 	private protected override void ValidateCredentials() => Require(ApiKey, nameof(ApiKey));
 
-	[GeneratedRegex(@"^(assets|assets/export/(csv|json|xlsx)|dashboard|export/download|hiddenassets|inventory|source/(?!add$)[^/]+|sources/export/(csv|xlsx)|suggestions/(count|list)|tags/search|txt-records/search|user-action-logs)$", RegexOptions.CultureInvariant)]
+	[GeneratedRegex(@"^(assets|assets/export/(csv|json|xlsx)|dashboard|export/download|hiddenassets|inventory|source/[0-9]+|sources/export/(csv|xlsx)|suggestions/(count|list)|tags/search|txt-records/search|user-action-logs)$", RegexOptions.CultureInvariant)]
 	private static partial Regex ReadOnlyPosts();
 }

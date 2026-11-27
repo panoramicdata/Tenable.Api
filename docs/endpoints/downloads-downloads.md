@@ -4,6 +4,6 @@ Client: `TenableDownloadsClient`. Source: the `downloads-api.json` OpenAPI defin
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `pages` | | |
-| GET | `pages/{slug}` | | |
-| GET | `pages/{slug}/files/{file}` | | |
+| GET | `pages` | `IDownloadsPages.ListAsync` | `DownloadsPagesTests.List_ReadsPages` |
+| GET | `pages/{slug}` | `IDownloadsPages.GetFilesAsync` | `DownloadsPagesTests.GetFiles_ReadsReleases` |
+| GET | `pages/{slug}/files/{file}` | `IDownloadsPages.DownloadAsync` | `DownloadsPagesTests.Download_ReturnsFile` |

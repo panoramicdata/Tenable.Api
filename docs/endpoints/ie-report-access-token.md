@@ -4,5 +4,5 @@ Client: `TenableIdentityExposureClient`. Source: the `identity-exposure.json` Op
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `api/report-access-token` | | |
-| POST | `api/report-access-token/refresh` | | |
+| GET | `api/report-access-token` | `IIdentityExposureReportAccessToken.GetAsync` | `IdentityExposureReportAccessTokenTests.Get_SendsGetAndReadsToken` |
+| POST | `api/report-access-token/refresh` | `IIdentityExposureReportAccessToken.RefreshAsync` | `IdentityExposureReportAccessTokenTests.Refresh_PostsAndReadsTheNewTokenOrNothing` |
