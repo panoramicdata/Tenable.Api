@@ -4,6 +4,6 @@ Client: `TenableCloudClient.Platform`. Source: the `tenable-platform-settings.js
 
 | Method | Path | Client method | Test |
 |---|---|---|---|
-| GET | `scanners/request-status/{request_status_id}` | | |
-| POST | `scanners/scanners/bulkAssignToProfile` | | |
-| DELETE | `scanners/scanners/bulkAssignToProfile` | | |
+| GET | `scanners/request-status/{request_status_id}` | `IPlatformScannerProfiles.GetRequestStatusAsync` | `PlatformScannerProfilesTests.GetRequestStatus_ReadsStatus` |
+| POST | `scanners/scanners/bulkAssignToProfile` | `IPlatformScannerProfiles.AssignAsync` | `PlatformScannerProfilesTests.Assign_PostsScanners` |
+| DELETE | `scanners/scanners/bulkAssignToProfile` | `IPlatformScannerProfiles.UnassignAsync` | `PlatformScannerProfilesTests.Unassign_DeletesWithBody` |

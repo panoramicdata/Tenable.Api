@@ -85,15 +85,8 @@ platform-agents
 platform-cloud-connectors
 platform-credentials
 platform-exclusions
-platform-networks
-platform-ot-connectors
 platform-permissions
-platform-profiles
 platform-recast-rules
-platform-scanner-groups
-platform-scanner-profiles
-platform-scanner-tasks
-platform-scanners
 platform-server
 platform-tags
 platform-target-groups
