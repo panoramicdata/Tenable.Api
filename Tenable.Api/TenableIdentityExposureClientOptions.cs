@@ -6,10 +6,10 @@ namespace Tenable.Api;
 /// Configuration for <see cref="TenableIdentityExposureClient"/>, the Tenable Identity Exposure API of one instance.
 /// </summary>
 /// <remarks>
-/// Set <see cref="TenableClientOptionsBase.BaseUrl"/> to the instance, such as <c>https://contoso.tenable.ad</c>, and
+/// Set <see cref="TenableClientOptions.BaseUrl"/> to the instance, such as <c>https://contoso.tenable.ad</c>, and
 /// authenticate with an API key (My Account, API Key), sent as the <c>x-api-key</c> header.
 /// </remarks>
-public sealed class TenableIdentityExposureClientOptions : TenableClientOptionsBase
+public sealed class TenableIdentityExposureClientOptions : TenableClientOptions
 {
 	/// <summary>The Identity Exposure API key.</summary>
 	public string? ApiKey { get; set; }

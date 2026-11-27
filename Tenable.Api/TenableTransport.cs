@@ -17,7 +17,7 @@ internal static class TenableTransport
 	/// <summary>How long any pooled connection is kept, so DNS changes (for example a load balancer move) are picked up.</summary>
 	internal static readonly TimeSpan PooledConnectionLifetime = TimeSpan.FromMinutes(5);
 
-	internal static SocketsHttpHandler Create(TenableClientOptionsBase options)
+	internal static SocketsHttpHandler Create(TenableClientOptions options)
 	{
 		ArgumentNullException.ThrowIfNull(options);
 		return Create(options.ServerCertificateValidationCallback, options.TrustedServerCertificateThumbprint);

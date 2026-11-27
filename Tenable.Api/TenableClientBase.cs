@@ -18,7 +18,7 @@ public abstract class TenableClientBase : IDisposable
 	private readonly HttpMessageHandler _pipeline;
 	private readonly HttpClient _httpClient;
 
-	private protected TenableClientBase(TenableClientOptionsBase options, HttpMessageHandler innerHandler)
+	private protected TenableClientBase(TenableClientOptions options, HttpMessageHandler innerHandler)
 	{
 		ArgumentNullException.ThrowIfNull(innerHandler);
 		Validated(options);
@@ -63,7 +63,7 @@ public abstract class TenableClientBase : IDisposable
 
 	// Validation comes before the transport is created, so invalid options do not leave an undisposed network handler.
 	private protected static TOptions Validated<TOptions>(TOptions options)
-		where TOptions : TenableClientOptionsBase
+		where TOptions : TenableClientOptions
 	{
 		ArgumentNullException.ThrowIfNull(options);
 		options.Validate();
@@ -72,7 +72,7 @@ public abstract class TenableClientBase : IDisposable
 
 	private static Uri CreateBaseAddress(string baseUrl) => new(baseUrl.EndsWith('/') ? baseUrl : baseUrl + "/");
 
-	private static HttpMessageHandler CreatePipeline(TenableClientOptionsBase options, Uri baseAddress, HttpMessageHandler innerHandler)
+	private static HttpMessageHandler CreatePipeline(TenableClientOptions options, Uri baseAddress, HttpMessageHandler innerHandler)
 	{
 		HttpMessageHandler handler = new RetryHandler(options) { InnerHandler = innerHandler };
 		handler = new AuthenticationHandler(options.AuthenticationHeaders()) { InnerHandler = handler };

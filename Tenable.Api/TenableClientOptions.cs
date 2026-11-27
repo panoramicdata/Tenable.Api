@@ -11,11 +11,11 @@ namespace Tenable.Api;
 /// client is constructed; changing this object afterwards does not affect an existing client.
 /// </summary>
 [SuppressMessage("Major Bug", "S3928:Parameter names used into ArgumentException constructors should match an existing one", Justification = "The options object is the argument: Validate names the invalid option property in ParamName, a contract OptionsTests pin.")]
-public abstract class TenableClientOptionsBase
+public abstract class TenableClientOptions
 {
 	private static readonly TimeSpan MaxTimerDuration = TimeSpan.FromMilliseconds(int.MaxValue);
 
-	private protected TenableClientOptionsBase()
+	private protected TenableClientOptions()
 	{
 	}
 

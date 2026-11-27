@@ -13,10 +13,10 @@ namespace Tenable.Api;
 /// </summary>
 /// <remarks>
 /// Authenticate with an API key pair (Settings, My Account, API Keys), sent as
-/// <c>X-ApiKeys: accessKey=&lt;access key&gt;;secretKey=&lt;secret key&gt;</c>. Set <see cref="TenableClientOptionsBase.BaseUrl"/>
+/// <c>X-ApiKeys: accessKey=&lt;access key&gt;;secretKey=&lt;secret key&gt;</c>. Set <see cref="TenableClientOptions.BaseUrl"/>
 /// for another region or FedRAMP (<c>https://fedcloud.tenable.com</c>).
 /// </remarks>
-public sealed class TenableCloudClientOptions : TenableClientOptionsBase
+public sealed class TenableCloudClientOptions : TenableClientOptions
 {
 	/// <summary>The base URL of the Tenable cloud.</summary>
 	public static string DefaultCloudBaseUrl { get; } = "https://cloud.tenable.com/";

@@ -7,10 +7,10 @@ namespace Tenable.Api;
 /// Enclave platform) of one deployment.
 /// </summary>
 /// <remarks>
-/// Set <see cref="TenableClientOptionsBase.BaseUrl"/> to the deployment's full server URL and authenticate with an API
+/// Set <see cref="TenableClientOptions.BaseUrl"/> to the deployment's full server URL and authenticate with an API
 /// key, sent as the <c>x-apikey</c> header.
 /// </remarks>
-public sealed class TenableEnclaveClientOptions : TenableClientOptionsBase
+public sealed class TenableEnclaveClientOptions : TenableClientOptions
 {
 	/// <summary>The Enclave API key.</summary>
 	public string? ApiKey { get; set; }

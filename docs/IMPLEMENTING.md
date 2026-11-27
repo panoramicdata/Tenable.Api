@@ -20,7 +20,7 @@ categories are the worked example: `Asm/Interfaces/IAsmTags.cs`, `IAsmGlobal.cs`
 | Enclave (Container Security and platform) | `TenableEnclaveClient.<Group>` | `enclave-` | `IEnclave` | `Enclave` |
 | Downloads | `TenableDownloadsClient.<Group>` | `downloads-` | `IDownloads` | `Downloads` |
 
-All five clients share one core (`TenableClientBase`, `TenableClientOptionsBase`, `Handlers/`, `Serialization/`, the
+All five clients share one core (`TenableClientBase`, `TenableClientOptions`, `Handlers/`, `Serialization/`, the
 exceptions and the error mapper): authentication headers, retries, read-only mode and error mapping are already done.
 
 ## Source of truth

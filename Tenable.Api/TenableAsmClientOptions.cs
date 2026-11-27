@@ -10,7 +10,7 @@ namespace Tenable.Api;
 /// Authenticate with an ASM API key (Settings, API Key in the ASM console), sent as the bare value of the
 /// <c>Authorization</c> header. It never travels in the URL.
 /// </remarks>
-public sealed partial class TenableAsmClientOptions : TenableClientOptionsBase
+public sealed partial class TenableAsmClientOptions : TenableClientOptions
 {
 	/// <summary>The base URL of the Tenable ASM API.</summary>
 	public static string DefaultAsmBaseUrl { get; } = "https://asm.cloud.tenable.com/api/1.0/";

@@ -8,7 +8,7 @@ namespace Tenable.Api;
 /// Authenticate with a Downloads API bearer token (from the Tenable Downloads site), sent as
 /// <c>Authorization: Bearer &lt;token&gt;</c>.
 /// </remarks>
-public sealed class TenableDownloadsClientOptions : TenableClientOptionsBase
+public sealed class TenableDownloadsClientOptions : TenableClientOptions
 {
 	/// <summary>The base URL of the Tenable Downloads API.</summary>
 	public static string DefaultDownloadsBaseUrl { get; } = "https://www.tenable.com/downloads/api/v2/";
