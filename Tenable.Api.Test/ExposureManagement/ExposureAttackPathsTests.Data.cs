@@ -4,16 +4,16 @@ using Tenable.Api.ExposureManagement.Models;
 
 namespace Tenable.Api.Test.ExposureManagement;
 
-public partial class ExposureAttackPathsTests
+internal static class ExposureAttackPathsTestsData
 {
-	private const string NodeJson = """
+	internal const string NodeJson = """
 		{"name": "host01", "description": "A Windows host", "_builtin": false, "whencreated": 1780792345, "acr": 7.5, "aes": 812, "avr": 6.1,
 		"apa_aes": 790, "asset_id": "a1b2c3d4-0000-4000-8000-000000000002", "last_scanned": 1782649050, "last_observed": 1782649051,
 		"last_licensed": 1782649052, "sensors": ["NESSUS"], "sources": [{"name": "host01", "fullname": "host01.example.com", "id": "3854",
 		"labels": ["Asset"], "isCrownJewel": true, "vulnerability_id": "CVE-2013-3900", "asset_id": "a1b2c3d4-0000-4000-8000-000000000002"}]}
 		""";
 
-	private static readonly string VectorJson = $$$"""
+	internal static readonly string VectorJson = $$$"""
 		{"vector_id": "F5DF0174D274CDB976CF6B83B9725829", "name": "Attacker gains access to a Domain Administrator account",
 		"summary": "An attacker escalates privileges.", "is_new": true, "priority": 10, "path_status": "to_do", "first_aes": 812, "last_acr": 10,
 		"findings_names": ["SMB Signing not required"],
@@ -33,7 +33,7 @@ public partial class ExposureAttackPathsTests
 		"mitigations": [{"name": "Disable WMI"}]}
 		""";
 
-	private const string TechniqueJson = """
+	internal const string TechniqueJson = """
 		{"serial_id": 24041, "mitre_id": "T1021.001", "name": "Remote Desktop Protocol", "technique_name": "Remote Desktop Protocol-24041",
 		"priority": "high", "state": "open", "status": "to_do", "created": "2025-04-15T20:32:54Z", "last_updated_at": "2026-02-10T12:48:31.387",
 		"vector_count": 43, "total_vector_count": 95, "critical_assets_count": 22, "total_critical_assets_count": 23, "tactics": ["Lateral Movement"],
@@ -49,12 +49,12 @@ public partial class ExposureAttackPathsTests
 				"isCrownJewel": true, "rbac_restricted": false, "vulnerability_id": "CVE-2013-3900"}]}}
 		""";
 
-	private static EquivalencyOptions<T> WithoutJsonElements<T>(EquivalencyOptions<T> options)
+	internal static EquivalencyOptions<T> WithoutJsonElements<T>(EquivalencyOptions<T> options)
 		=> options.Excluding(m => m.Type == typeof(JsonElement?) || m.Type == typeof(IReadOnlyList<JsonElement>));
 
-	private static DateTimeOffset Epoch(long seconds) => DateTimeOffset.FromUnixTimeSeconds(seconds);
+	internal static DateTimeOffset Epoch(long seconds) => DateTimeOffset.FromUnixTimeSeconds(seconds);
 
-	private static AttackGraphNode ExpectedNode() => new()
+	internal static AttackGraphNode ExpectedNode() => new()
 	{
 		Name = "host01",
 		Description = "A Windows host",
@@ -84,7 +84,7 @@ public partial class ExposureAttackPathsTests
 		]
 	};
 
-	private static AttackPathVector ExpectedVector() => new()
+	internal static AttackPathVector ExpectedVector() => new()
 	{
 		VectorId = "F5DF0174D274CDB976CF6B83B9725829",
 		Name = "Attacker gains access to a Domain Administrator account",
@@ -156,7 +156,7 @@ public partial class ExposureAttackPathsTests
 		}
 	};
 
-	private static AttackTechnique ExpectedTechnique() => new()
+	internal static AttackTechnique ExpectedTechnique() => new()
 	{
 		SerialId = 24041,
 		MitreId = "T1021.001",
@@ -179,39 +179,40 @@ public partial class ExposureAttackPathsTests
 		AssetIds = ["a1"],
 		DetectionIds = ["NESSUS:71246"],
 		WeaknessIds = ["CVE-2013-3900"],
-		SourceInformation =
+		SourceInformation = [ExpectedTechniqueSource()],
+		RelatedNodes = ExpectedRelatedNodes()
+	};
+
+	internal static AttackTechniqueSource ExpectedTechniqueSource() => new()
+	{
+		Id = "nessus:71246",
+		Type = "nessus plugin",
+		AssetId = "a1",
+		ProviderCode = "NESSUS",
+		ProviderDetectionId = "71246",
+		PluginName = "Enumerate Local Group Memberships",
+		DetectionCode = "ELGM",
+		ReasonId = "r1",
+		ReasonCodeName = "Membership"
+	};
+
+	internal static AttackTechniqueRelatedNodes ExpectedRelatedNodes() => new()
+	{
+		Cause = new AttackTechniqueNode { Id = "24041", Name = "Administrators", Labels = ["Local", "Group"], Sources = ["T.IO"], IsCrownJewel = false, RbacRestricted = false },
+		Sources = [new AttackTechniqueNode { Id = "9350", Name = "user01", Labels = ["Asset"], Sources = ["T.IO"], IsCrownJewel = false, RbacRestricted = true }],
+		Targets =
 		[
-			new AttackTechniqueSource
+			new AttackTechniqueNode
 			{
-				Id = "nessus:71246",
-				Type = "nessus plugin",
-				AssetId = "a1",
-				ProviderCode = "NESSUS",
-				ProviderDetectionId = "71246",
-				PluginName = "Enumerate Local Group Memberships",
-				DetectionCode = "ELGM",
-				ReasonId = "r1",
-				ReasonCodeName = "Membership"
+				Id = "7775",
+				Name = "host01",
+				FullName = "host01.example.com",
+				AssetId = "a2",
+				Labels = ["Asset"],
+				IsCrownJewel = true,
+				RbacRestricted = false,
+				VulnerabilityId = "CVE-2013-3900"
 			}
-		],
-		RelatedNodes = new AttackTechniqueRelatedNodes
-		{
-			Cause = new AttackTechniqueNode { Id = "24041", Name = "Administrators", Labels = ["Local", "Group"], Sources = ["T.IO"], IsCrownJewel = false, RbacRestricted = false },
-			Sources = [new AttackTechniqueNode { Id = "9350", Name = "user01", Labels = ["Asset"], Sources = ["T.IO"], IsCrownJewel = false, RbacRestricted = true }],
-			Targets =
-			[
-				new AttackTechniqueNode
-				{
-					Id = "7775",
-					Name = "host01",
-					FullName = "host01.example.com",
-					AssetId = "a2",
-					Labels = ["Asset"],
-					IsCrownJewel = true,
-					RbacRestricted = false,
-					VulnerabilityId = "CVE-2013-3900"
-				}
-			]
-		}
+		]
 	};
 }

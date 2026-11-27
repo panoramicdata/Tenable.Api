@@ -144,5 +144,5 @@ public class EnclaveImagesTests
 			"""{"error": "Forbidden", "message": "Missing permConSecViewApp"}""",
 			"Missing permConSecViewApp");
 
-	private static DateTimeOffset Day(int day) => new(2026, 10, day, 0, 0, 0, TimeSpan.Zero);
+	private static DateTimeOffset Day(int dayOfMonth) => new(2026, 10, dayOfMonth, 0, 0, 0, TimeSpan.Zero);
 }

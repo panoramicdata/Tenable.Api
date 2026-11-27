@@ -13,7 +13,10 @@ public class ClientTests
 		public bool Disposed { get; private set; }
 
 		protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-			=> Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("""{"name":"x"}"""), RequestMessage = request });
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("""{"name":"x"}"""), RequestMessage = request });
+		}
 
 		protected override void Dispose(bool disposing)
 		{

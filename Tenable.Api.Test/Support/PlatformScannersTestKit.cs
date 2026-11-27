@@ -103,21 +103,20 @@ internal static class PlatformScannersTestKit
 		ProfileUuid = "00000000-0000-0000-0000-000000000000",
 		ProfileName = "Default",
 		SupportsRemoteSettings = true,
-		RemoteSettings =
-		[
-			new RemoteSetting
-			{
-				Name = "Nessus Scanner Log Level",
-				Setting = "backend_log_level",
-				Type = "select",
-				Description = "Backend logging level.",
-				BackendReload = true,
-				Status = "unknown",
-				Value = "normal",
-				Default = "normal",
-				AllowableValues = [new RemoteSettingValue { Value = "verbose" }, new RemoteSettingValue { Value = "normal" }],
-				Min = 0
-			}
-		]
+		RemoteSettings = [LogLevelSetting()]
+	};
+
+	private static RemoteSetting LogLevelSetting() => new()
+	{
+		Name = "Nessus Scanner Log Level",
+		Setting = "backend_log_level",
+		Type = "select",
+		Description = "Backend logging level.",
+		BackendReload = true,
+		Status = "unknown",
+		Value = "normal",
+		Default = "normal",
+		AllowableValues = [new RemoteSettingValue { Value = "verbose" }, new RemoteSettingValue { Value = "normal" }],
+		Min = 0
 	};
 }

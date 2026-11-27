@@ -4,31 +4,31 @@ using static Tenable.Api.Test.WebAppScanning.WasTestData;
 
 namespace Tenable.Api.Test.WebAppScanning;
 
-public partial class WasConfigsTests
+internal static class WasConfigsTestsData
 {
-	private const string ScheduleJson = """{"rrule":"FREQ=WEEKLY;INTERVAL=1;BYDAY=MO","starttime":"20261102T090000","timezone":"Europe/London","enabled":true,"launch":"WEEKLY"}""";
+	internal const string ScheduleJson = """{"rrule":"FREQ=WEEKLY;INTERVAL=1;BYDAY=MO","starttime":"20261102T090000","timezone":"Europe/London","enabled":true,"launch":"WEEKLY"}""";
 
-	private const string PauseJson = """{"enabled":true,"timezone":"Europe/London","pause_window_schedule":{"sunday":{"start":"00:00","end":"23:59"},"monday":{"start":"09:00","end":"17:00"},"tuesday":{"start":"09:00","end":"17:00"},"wednesday":{"start":"09:00","end":"17:00"},"thursday":{"start":"09:00","end":"17:00"},"friday":{"start":"09:00","end":"17:00"},"saturday":{"start":"00:00","end":"23:59"}}}""";
+	internal const string PauseJson = """{"enabled":true,"timezone":"Europe/London","pause_window_schedule":{"sunday":{"start":"00:00","end":"23:59"},"monday":{"start":"09:00","end":"17:00"},"tuesday":{"start":"09:00","end":"17:00"},"wednesday":{"start":"09:00","end":"17:00"},"thursday":{"start":"09:00","end":"17:00"},"friday":{"start":"09:00","end":"17:00"},"saturday":{"start":"00:00","end":"23:59"}}}""";
 
-	private const string WindowsJson = """{"enabled":true,"time_zone":"Europe/London","windows":[{"type":"scan","start":{"day_of_week":"monday","time":"18:00"},"end":{"day_of_week":"tuesday","time":"06:00"}}]}""";
+	internal const string WindowsJson = """{"enabled":true,"time_zone":"Europe/London","windows":[{"type":"scan","start":{"day_of_week":"monday","time":"18:00"},"end":{"day_of_week":"tuesday","time":"06:00"}}]}""";
 
-	private const string PermissionJson = """{"entity":"user","entity_id":"77777777-8888-4999-8aaa-bbbbbbbbbbbb","level":"configure","permissions_id":"88888888-9999-4aaa-8bbb-cccccccccccc"}""";
+	internal const string PermissionJson = """{"entity":"user","entity_id":"77777777-8888-4999-8aaa-bbbbbbbbbbbb","level":"configure","permissions_id":"88888888-9999-4aaa-8bbb-cccccccccccc"}""";
 
-	private static readonly string CommonJson = $$$"""
+	internal static readonly string CommonJson = $$$"""
 		"description":"Weekly scan","tag_targets":["t1"],"applications":["a1"],"target":"https://www.example.com","user_template_id":"99999999-aaaa-4bbb-8ccc-dddddddddddd","schedule":{{{ScheduleJson}}},"pause_window":{{{PauseJson}}},"schedule_windows":{{{WindowsJson}}},"notifications":{"emails":["owner@example.com"]},"permissions":[{{{PermissionJson}}}],"results_visibility":"private","additional_properties":{"team":"web"},"settings":{{{SettingsJson}}}
 		""";
 
-	private static readonly Guid OwnerId = Guid.Parse("aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee");
+	internal static readonly Guid OwnerId = Guid.Parse("aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee");
 
-	private static readonly Guid TemplateId = Guid.Parse("bbbbbbbb-cccc-4ddd-8eee-ffffffffffff");
+	internal static readonly Guid TemplateId = Guid.Parse("bbbbbbbb-cccc-4ddd-8eee-ffffffffffff");
 
-	private static WasSchedule Schedule() => new() { RRule = "FREQ=WEEKLY;INTERVAL=1;BYDAY=MO", StartTime = "20261102T090000", TimeZone = "Europe/London", Enabled = true, Launch = "WEEKLY" };
+	internal static WasSchedule Schedule() => new() { RRule = "FREQ=WEEKLY;INTERVAL=1;BYDAY=MO", StartTime = "20261102T090000", TimeZone = "Europe/London", Enabled = true, Launch = "WEEKLY" };
 
-	private static WasTimeRange Weekday() => new() { Start = "09:00", End = "17:00" };
+	internal static WasTimeRange Weekday() => new() { Start = "09:00", End = "17:00" };
 
-	private static WasTimeRange AllDay() => new() { Start = "00:00", End = "23:59" };
+	internal static WasTimeRange AllDay() => new() { Start = "00:00", End = "23:59" };
 
-	private static WasPermissionGrant Permission() => new()
+	internal static WasPermissionGrant Permission() => new()
 	{
 		Entity = "user",
 		EntityId = Guid.Parse("77777777-8888-4999-8aaa-bbbbbbbbbbbb"),
@@ -36,7 +36,7 @@ public partial class WasConfigsTests
 		PermissionsId = Guid.Parse("88888888-9999-4aaa-8bbb-cccccccccccc")
 	};
 
-	private static WasScanConfigRequest FullRequest() => new()
+	internal static WasScanConfigRequest FullRequest() => new()
 	{
 		Name = "Example",
 		Targets = ["https://www.example.com"],
@@ -70,14 +70,14 @@ public partial class WasConfigsTests
 		Settings = Settings()
 	};
 
-	private static readonly string ConfigJson = $$$"""
+	internal static readonly string ConfigJson = $$$"""
 		{"config_id": "8e1b7a5a-1d0b-4c39-9d6e-2b3f4a5c6d7e", "container_id": "container-1", "owner_id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
 		"template_id": "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff", "name": "Example", "targets": ["https://www.example.com"], "scanner_id": 12,
 		"folder": {"folder_id": "cccccccc-dddd-4eee-8fff-000000000000", "name": "Production"}, "in_trash": false, "default_permissions": "no_access",
 		"in_remediation": true, "created_at": "2026-11-01T10:00:00Z", "updated_at": "2026-11-01T11:00:00Z", {{{CommonJson}}} }
 		""";
 
-	private static WasScanConfig ExpectedConfig() => new()
+	internal static WasScanConfig ExpectedConfig() => new()
 	{
 		ConfigId = ConfigId,
 		ContainerId = "container-1",
@@ -105,7 +105,7 @@ public partial class WasConfigsTests
 		ResultsVisibility = "private"
 	};
 
-	private static void ShouldMatchExpectedConfig(WasScanConfig config)
+	internal static void ShouldMatchExpectedConfig(WasScanConfig config)
 	{
 		config.Should().BeEquivalentTo(ExpectedConfig(), o => WithoutJsonElements(o).Excluding(c => c.Settings));
 		config.AdditionalProperties!.Value.GetRawText().Should().Be("""{"team":"web"}""");

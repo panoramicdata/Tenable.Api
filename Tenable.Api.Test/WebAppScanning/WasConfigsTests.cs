@@ -3,6 +3,8 @@ using Tenable.Api.WebAppScanning.Models;
 using static Tenable.Api.Test.Support.RecordedCallAssertions;
 using static Tenable.Api.Test.WebAppScanning.WasTestData;
 
+using static Tenable.Api.Test.WebAppScanning.WasConfigsTestsData;
+
 namespace Tenable.Api.Test.WebAppScanning;
 
 public partial class WasConfigsTests

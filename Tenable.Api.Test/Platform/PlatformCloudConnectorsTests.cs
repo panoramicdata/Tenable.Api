@@ -18,10 +18,10 @@ public class PlatformCloudConnectorsTests
 		 "last_run": "2025-12-31T17:00:00Z", "last_seen_updated": "2025-12-31T17:30:00Z",
 		 "network_uuid": "00000000-0000-0000-0000-000000000000", "enabled": true,
 		 "params": {"access_key": "AKIAIOSFODNN7EXAMPLE", "service": "aws", "import_config": true, "auto_discovery": false, "scan_all": false,
-		   "trails": [{"arn": "arn:aws:cloudtrail:us-east-1:111122223333:trail/Example", "name": "Example", "region": {"name": "All", "friendly_name": "All regions"}, "availability": "success"}],
+		   "trails": [{"arn": "arn:aws:cloudtrail:us-east-1:123456789012:trail/Example", "name": "Example", "region": {"name": "All", "friendly_name": "All regions"}, "availability": "success"}],
 		   "sub_accounts": [{"account_id": "123456789012", "role_arn": "arn:aws:iam::123456789012:role/tenable", "external_id": "ext-1", "trails": [], "incremental_mode": false}],
 		   "tags": [{"key": "env", "value": "prod"}], "tag": {"key": "TEST", "value": "EXAMPLE"},
-		   "account": {"account_id": "444455556666", "role_arn": "arn:aws:iam::444455556666:role/fa"},
+		   "account": {"account_id": "123456789012", "role_arn": "arn:aws:iam::123456789012:role/fa"},
 		   "targets": [{"resource_group": "rg-1", "tag_key": "k", "tag_value": "v"}], "application_id": "app-1", "tenant_id": "tenant-1",
 		   "subscription_id": "sub-1", "status": {"us-east-1": "ok"}}}
 		""";
@@ -110,15 +110,15 @@ public class PlatformCloudConnectorsTests
 	[Fact]
 	public async Task ListCloudTrails_PostsAccountAndIsAllowedWhenReadOnly()
 	{
-		const string Response = """{"trails": [{"arn": "arn:aws:cloudtrail:us-east-1:111122223333:trail/Example", "name": "Example", "region": {"name": "All", "friendly_name": "All"}, "availability": "error"}]}""";
-		var request = new CloudTrailListRequest { Region = [new AwsRegion { Name = "us-east-1", FriendlyName = "US East" }], Credentials = new AwsCredentials { AccessKey = "a", SecretKey = "fake-secret" }, AccountId = "111122223333" };
+		const string Response = """{"trails": [{"arn": "arn:aws:cloudtrail:us-east-1:123456789012:trail/Example", "name": "Example", "region": {"name": "All", "friendly_name": "All"}, "availability": "error"}]}""";
+		var request = new CloudTrailListRequest { Region = [new AwsRegion { Name = "us-east-1", FriendlyName = "US East" }], Credentials = new AwsCredentials { AccessKey = "a", SecretKey = "fake-secret" }, AccountId = "123456789012" };
 		var call = await TestClient.CaptureAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.ListCloudTrailsAsync(request, ct), Response);
-		call.ShouldBe(HttpMethod.Post, "/settings/connectors/aws/cloudtrails", body: """{"region":[{"name":"us-east-1","friendly_name":"US East"}],"credentials":{"access_key":"a","secret_key":"fake-secret"},"account_id":"111122223333"}""");
+		call.ShouldBe(HttpMethod.Post, "/settings/connectors/aws/cloudtrails", body: """{"region":[{"name":"us-east-1","friendly_name":"US East"}],"credentials":{"access_key":"a","secret_key":"fake-secret"},"account_id":"123456789012"}""");
 
 		var trails = await ReadWhenReadOnlyAsync<TenableCloudClient, CloudTrailList>((c, ct) => c.Platform.CloudConnectors.ListCloudTrailsAsync(request, ct), Response);
 		trails.Trails.Should().ContainSingle().Which.Should().BeEquivalentTo(new CloudTrail
 		{
-			Arn = "arn:aws:cloudtrail:us-east-1:111122223333:trail/Example",
+			Arn = "arn:aws:cloudtrail:us-east-1:123456789012:trail/Example",
 			Name = "Example",
 			Region = new AwsRegion { Name = "All", FriendlyName = "All" },
 			Availability = "error"
@@ -140,9 +140,9 @@ public class PlatformCloudConnectorsTests
 	public async Task GetCloudFormationTemplate_PostsRequestAndReadsTemplate()
 	{
 		const string Response = """{"template_content": "redacted", "tio_external_id": "bc738cae-114b-4cc1-9f15-17319a20e5a3", "tio_bucket_region": "us-east-1", "tio_site": "us-2b", "kms_arn": "arn:aws:kms:us-east-1:999988887777:key/1234"}""";
-		var request = new CloudFormationTemplateRequest { ConnectorId = Guid.Parse(ConnectorId), AccountId = "444455556666" };
+		var request = new CloudFormationTemplateRequest { ConnectorId = Guid.Parse(ConnectorId), AccountId = "123456789012" };
 		var call = await TestClient.CaptureAsync<TenableCloudClient>((c, ct) => c.Platform.CloudConnectors.GetCloudFormationTemplateAsync(request, ct), Response);
-		call.ShouldBe(HttpMethod.Post, "/settings/connectors/cloudformation-template", body: $$"""{"connector_id":"{{ConnectorId}}","account_id":"444455556666"}""");
+		call.ShouldBe(HttpMethod.Post, "/settings/connectors/cloudformation-template", body: $$"""{"connector_id":"{{ConnectorId}}","account_id":"123456789012"}""");
 
 		var template = await TestClient.ReadAsync<TenableCloudClient, CloudFormationTemplate>((c, ct) => c.Platform.CloudConnectors.GetCloudFormationTemplateAsync(request, ct), Response);
 		template.Should().BeEquivalentTo(new CloudFormationTemplate
@@ -208,11 +208,11 @@ public class PlatformCloudConnectorsTests
 					ImportConfig = true,
 					AutoDiscovery = false,
 					ScanAll = false,
-					Trails = [new CloudTrail { Arn = "arn:aws:cloudtrail:us-east-1:111122223333:trail/Example", Name = "Example", Region = new AwsRegion { Name = "All", FriendlyName = "All regions" }, Availability = "success" }],
+					Trails = [new CloudTrail { Arn = "arn:aws:cloudtrail:us-east-1:123456789012:trail/Example", Name = "Example", Region = new AwsRegion { Name = "All", FriendlyName = "All regions" }, Availability = "success" }],
 					SubAccounts = [new ConnectorSubAccount { AccountId = "123456789012", RoleArn = "arn:aws:iam::123456789012:role/tenable", ExternalId = "ext-1", Trails = [], IncrementalMode = false }],
 					Tags = [new ConnectorTag { Key = "env", Value = "prod" }],
 					Tag = new ConnectorTag { Key = "TEST", Value = "EXAMPLE" },
-					Account = new ConnectorAccount { AccountId = "444455556666", RoleArn = "arn:aws:iam::444455556666:role/fa" },
+					Account = new ConnectorAccount { AccountId = "123456789012", RoleArn = "arn:aws:iam::123456789012:role/fa" },
 					Targets = [new AzureTarget { ResourceGroup = "rg-1", TagKey = "k", TagValue = "v" }],
 					ApplicationId = "app-1",
 					TenantId = "tenant-1",

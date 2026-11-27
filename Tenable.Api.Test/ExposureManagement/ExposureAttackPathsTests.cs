@@ -2,6 +2,8 @@ using System.Net;
 using Tenable.Api.ExposureManagement.Models;
 using static Tenable.Api.Test.Support.RecordedCallAssertions;
 
+using static Tenable.Api.Test.ExposureManagement.ExposureAttackPathsTestsData;
+
 namespace Tenable.Api.Test.ExposureManagement;
 
 public partial class ExposureAttackPathsTests
